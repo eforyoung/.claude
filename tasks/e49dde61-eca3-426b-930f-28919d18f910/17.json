@@ -1,0 +1,9 @@
+{
+  "id": "17",
+  "subject": "Task 1: Confirm pre-change state and CE port mapping",
+  "description": "Verify LDP targeted sessions on hub, confirm no existing bridge-domain 1630, identify CE-facing ports at each C9300 site.",
+  "activeForm": "Verifying pre-change state",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

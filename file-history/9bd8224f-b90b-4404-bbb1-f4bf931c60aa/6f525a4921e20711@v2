@@ -1,0 +1,37 @@
+import { notFound }            from 'next/navigation'
+import { PortableText }        from '@portabletext/react'
+import { SectionLabel }        from '@/components/ui/SectionLabel'
+import { getBlogPostBySlug, getBlogPosts } from '@/lib/sanity/queries'
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts()
+  return posts.flatMap((p: any) =>
+    ['en', 'fr', 'es'].map(locale => ({ locale, slug: p.slug.current }))
+  )
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params
+  const post             = await getBlogPostBySlug(slug)
+  if (!post) notFound()
+
+  const loc   = locale as 'en' | 'fr' | 'es'
+  const title = post.title[loc]  ?? post.title.en
+  const body  = post.body?.[loc] ?? post.body?.en
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24 max-w-[760px] max-md:px-5 max-md:pt-28">
+      {post.category && <SectionLabel>{post.category}</SectionLabel>}
+      <h1 className="font-display font-extrabold leading-tight tracking-tight mb-4"
+          style={{ fontSize: 'clamp(28px, 3.5vw, 48px)' }}>{title}</h1>
+      {post.publishedAt && (
+        <p className="text-white/35 text-sm mb-10">{new Date(post.publishedAt).toLocaleDateString()}</p>
+      )}
+      {body && (
+        <div className="prose prose-invert prose-lg max-w-none text-white/70">
+          <PortableText value={body} />
+        </div>
+      )}
+    </div>
+  )
+}

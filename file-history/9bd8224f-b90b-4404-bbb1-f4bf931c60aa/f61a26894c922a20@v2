@@ -1,0 +1,19 @@
+import { createClient } from '@sanity/client'
+
+const client = createClient({
+  projectId: 'tvf435am',
+  dataset:   'production',
+  apiVersion: '2024-01-01',
+  token: process.env.SANITY_TOKEN,
+  useCdn: false,
+})
+
+const result = await client.patch('j9g7JJMAHYM019QXmrtZqn').set({
+  'title.en': 'The Death of Troubleshooting: Why We Stopped "Fixing" and Started Designing',
+  'title.fr': 'La Mort du Dépannage : Pourquoi Nous Avons Arrêté de «Corriger» pour Commencer à Concevoir',
+  'title.es': 'La Muerte de la Resolución de Problemas: Por Qué Dejamos de «Reparar» y Empezamos a Diseñar',
+  'slug.current': 'the-death-of-troubleshooting-why-we-stopped-fixing-and-started-designing',
+}).commit()
+
+console.log('✓ Title updated:', result._id)
+console.log('  New slug:', result.slug.current)

@@ -1,0 +1,90 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+USER = "admin"
+PASS = "Cisco123"
+
+
+def nxapi_show(host, command):
+    url = f"https://{host}/ins"
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": "cli_show",
+            "chunk": "0",
+            "sid": "1",
+            "input": command,
+            "output_format": "json"
+        }
+    }
+    r = requests.post(url, headers={"Content-Type": "application/json"},
+                      data=json.dumps(payload),
+                      auth=(USER, PASS),
+                      verify=False, timeout=10)
+    return r.json()
+
+
+def nxapi_config(host, commands):
+    url = f"https://{host}/ins"
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": "cli_conf",
+            "chunk": "0",
+            "sid": "1",
+            "input": " ; ".join(commands),
+            "output_format": "json"
+        }
+    }
+    r = requests.post(url, headers={"Content-Type": "application/json"},
+                      data=json.dumps(payload),
+                      auth=(USER, PASS),
+                      verify=False, timeout=10)
+    return r.json()
+
+
+def get_interface_state(host, intf_name):
+    result = nxapi_show(host, f"show interface {intf_name} brief")
+    try:
+        row = result["ins_api"]["outputs"]["output"]["body"]["TABLE_interface"]["ROW_interface"]
+        return {
+            "interface": row["interface"],
+            "state": row.get("state", "unknown"),
+            "description": row.get("name", "")
+        }
+    except (KeyError, TypeError):
+        return {"error": "Could not parse"}
+
+
+host = "192.168.1.10"
+intf = "Ethernet1/1"
+
+print("=== PRE-CHECK ===")
+pre = get_interface_state(host, intf)
+print(f"  Interface : {pre.get('interface')}")
+print(f"  State     : {pre.get('state')}")
+print(f"  Descr     : {pre.get('description')}")
+
+print("\n=== APPLYING CHANGE ===")
+nxapi_config(host, [
+    f"interface {intf}",
+    "description VERIFIED-BY-AUTOMATION"
+])
+print("  Change applied.")
+
+print("\n=== POST-CHECK ===")
+post = get_interface_state(host, intf)
+print(f"  Interface : {post.get('interface')}")
+print(f"  State     : {post.get('state')}")
+print(f"  Descr     : {post.get('description')}")
+
+print("\n=== DIFF ===")
+if pre.get("description") != post.get("description"):
+    print(f"  Description changed: '{pre.get('description')}' -> '{post.get('description')}'")
+if pre.get("state") != post.get("state"):
+    print(f"  State changed: '{pre.get('state')}' -> '{post.get('state')}'")
+else:
+    print(f"  Interface state unchanged: {post.get('state')}")

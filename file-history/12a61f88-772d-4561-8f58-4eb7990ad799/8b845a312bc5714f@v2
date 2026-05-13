@@ -1,0 +1,1192 @@
+<mxfile host="app.diagrams.net" modified="2026-04-24T00:00:00.000Z" agent="Claude Code" version="21.0.0" type="device">
+
+  <!-- ========== PAGE 1: PHY ========== -->
+  <diagram id="phy" name="PHY">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="730" as="geometry" />
+        </mxCell>
+
+        <!-- Management VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;Python | ncclient | requests"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="55" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Management Network Band -->
+        <mxCell id="4" value="&lt;b&gt;Management Network — 192.168.1.0/24&lt;/b&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="100" y="240" width="620" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- R1 CSR 1000v -->
+        <mxCell id="5" value="R1&#xa;Cisco CSR 1000v&#xa;IOS-XE 17.x"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="120" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- R2 CSR 1000v -->
+        <mxCell id="6" value="R2&#xa;Cisco CSR 1000v&#xa;IOS-XE 17.x"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="630" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: VM → Management Band -->
+        <mxCell id="7" value="" style="endArrow=none;html=1;strokeWidth=2;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R1 → Management Band -->
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=2;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R2 → Management Band -->
+        <mxCell id="11" value="" style="endArrow=none;html=1;strokeWidth=2;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R1 → R2 Point-to-Point Gi2 -->
+        <mxCell id="13" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;" edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Services Box: R1 -->
+        <mxCell id="16" value="NETCONF SSH:830&#xa;RESTCONF HTTPS:443&#xa;SSH:22"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=9;align=left;"
+          vertex="1" parent="1">
+          <mxGeometry x="50" y="570" width="165" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Services Box: R2 -->
+        <mxCell id="17" value="NETCONF SSH:830&#xa;RESTCONF HTTPS:443&#xa;SSH:22"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=9;align=left;"
+          vertex="1" parent="1">
+          <mxGeometry x="595" y="570" width="165" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="20" value="LEGEND"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value=""
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Cisco CSR 1000v (Router)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="52" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value=""
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="95" width="35" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Management VM (Server)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="102" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value=""
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#000000;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="153" as="sourcePoint" />
+            <mxPoint x="905" y="153" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="GigabitEthernet Link"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="143" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value=""
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="178" as="sourcePoint" />
+            <mxPoint x="905" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="Point-to-Point Link (Gi2)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="168" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Subnet / Network Segment"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=center;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="200" width="190" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PORT LABEL BOXES (PHY) ===== -->
+        <!-- VM → band: IP octet only (no named interface on VM) -->
+        <mxCell id="60" value=".100"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="405" y="118" width="50" height="16" as="geometry" />
+        </mxCell>
+        <!-- R1 management: [Gi1] [.1] side by side above R1 -->
+        <mxCell id="61" value="Gi1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="120" y="402" width="32" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="65" value=".1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="154" y="402" width="26" height="16" as="geometry" />
+        </mxCell>
+        <!-- R2 management: [Gi1] [.2] side by side above R2 -->
+        <mxCell id="62" value="Gi1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="630" y="402" width="32" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="66" value=".2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="664" y="402" width="26" height="16" as="geometry" />
+        </mxCell>
+        <!-- R1 P2P right side: Gi2 (interface only, no IP on P2P in PHY) -->
+        <mxCell id="63" value="Gi2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF6600;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;fontColor=#FF6600;"
+          vertex="1" parent="1">
+          <mxGeometry x="184" y="442" width="36" height="16" as="geometry" />
+        </mxCell>
+        <!-- R2 P2P left side: Gi2 -->
+        <mxCell id="64" value="Gi2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF6600;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;fontColor=#FF6600;"
+          vertex="1" parent="1">
+          <mxGeometry x="590" y="442" width="36" height="16" as="geometry" />
+        </mxCell>
+
+        <!-- ===== TITLE BLOCK (dark blue horizontal table) ===== -->
+        <mxCell id="40" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO-STUDIES-DIAGRAM — PHY&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;LOCATION&lt;/div&gt;Douala, Cameroon"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;DATE&lt;/div&gt;24-04-2026"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;DESCRIPTION&lt;/div&gt;Connectivity"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="45" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ========== PAGE 2: LOGICAL ========== -->
+  <diagram id="logical" name="LOGICAL">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="730" as="geometry" />
+        </mxCell>
+
+        <!-- Management VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;192.168.1.100/24"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Management Network Subnet Rectangle -->
+        <mxCell id="4" value="&lt;b&gt;192.168.1.0/24&lt;/b&gt;&#xa;Management Network"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="275" y="215" width="310" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- R1 CSR 1000v -->
+        <mxCell id="5" value="R1&#xa;Cisco CSR 1000v | IOS-XE 17.x&#xa;NETCONF :830 | RESTCONF :443"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="110" y="410" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- R2 CSR 1000v -->
+        <mxCell id="6" value="R2&#xa;Cisco CSR 1000v | IOS-XE 17.x&#xa;NETCONF :830 | RESTCONF :443"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="690" y="410" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: VM → Subnet -->
+        <mxCell id="7" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#0066CC;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R1 → Subnet -->
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#0066CC;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R2 → Subnet -->
+        <mxCell id="11" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#0066CC;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: R1 → R2 (Gi2 Point-to-Point) -->
+        <mxCell id="13" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;" edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- YANG Model Annotation -->
+        <mxCell id="16" value="YANG Models: ietf-interfaces | ietf-ip | Cisco-IOS-XE-native | openconfig-interfaces"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;align=center;"
+          vertex="1" parent="1">
+          <mxGeometry x="230" y="570" width="430" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="30" value="LEGEND"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value=""
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Cisco CSR 1000v (Router)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="52" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value=""
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="95" width="35" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Management VM (Server)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="102" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value=""
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#0066CC;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="153" as="sourcePoint" />
+            <mxPoint x="905" y="153" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="IP Connectivity (Gi1 + /24 address)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="143" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value=""
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="178" as="sourcePoint" />
+            <mxPoint x="905" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="Point-to-Point Link (Gi2)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="915" y="168" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="NETCONF SSH:830"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#00AA44;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="200" width="230" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="RESTCONF HTTPS:443"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#FF6600;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="218" width="230" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="YANG Model Annotation"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=9;align=center;"
+          vertex="1" parent="1">
+          <mxGeometry x="870" y="244" width="200" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PORT LABEL BOXES (LOGICAL) ===== -->
+        <!-- VM → subnet: IP octet only -->
+        <mxCell id="60" value=".100"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="405" y="113" width="50" height="16" as="geometry" />
+        </mxCell>
+        <!-- R1 management: [Gi1] [.1] side by side above R1 -->
+        <mxCell id="61" value="Gi1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="110" y="392" width="32" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="65" value=".1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="144" y="392" width="26" height="16" as="geometry" />
+        </mxCell>
+        <!-- R2 management: [Gi1] [.2] side by side above R2 -->
+        <mxCell id="62" value="Gi1"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="690" y="392" width="32" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="66" value=".2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="724" y="392" width="26" height="16" as="geometry" />
+        </mxCell>
+        <!-- R1 P2P right side: Gi2 -->
+        <mxCell id="63" value="Gi2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF6600;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;fontColor=#FF6600;"
+          vertex="1" parent="1">
+          <mxGeometry x="174" y="442" width="36" height="16" as="geometry" />
+        </mxCell>
+        <!-- R2 P2P left side: Gi2 -->
+        <mxCell id="64" value="Gi2"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF6600;fontSize=9;fontStyle=1;align=center;verticalAlign=middle;fontColor=#FF6600;"
+          vertex="1" parent="1">
+          <mxGeometry x="650" y="442" width="36" height="16" as="geometry" />
+        </mxCell>
+
+        <!-- ===== TITLE BLOCK (dark blue horizontal table) ===== -->
+        <mxCell id="50" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="51" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO-STUDIES-DIAGRAM — LOGICAL&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="52" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;LOCATION&lt;/div&gt;Douala, Cameroon"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="53" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;DATE&lt;/div&gt;24-04-2026"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="54" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;DESCRIPTION&lt;/div&gt;Connectivity"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="55" value="&lt;div style=&apos;font-size:8px;color:#AAAAAA;&apos;&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+
+  <!-- ========== PAGE 3: LAB1 - NX-API ========== -->
+  <diagram id="lab1-nxapi" name="LAB1 — NX-API">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="710" as="geometry"/>
+        </mxCell>
+
+        <!-- Alpine VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;Alpine Linux&#xa;Python | requests&#xa;192.168.1.100"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Management Network Band -->
+        <mxCell id="4" value="&lt;b&gt;Management Network — 192.168.1.0/24&lt;/b&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="235" width="680" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SW1 -->
+        <mxCell id="5" value="SW1&#xa;NX-OS 9K&#xa;192.168.1.1"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="155" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- SW2 -->
+        <mxCell id="6" value="SW2&#xa;NX-OS 9K&#xa;192.168.1.2"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="625" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- P2P link -->
+        <mxCell id="7" value="Eth1/1 ↔ Eth1/1 | 10.0.12.0/30"
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;fontSize=8;align=center;labelBackgroundColor=#FFFFFF;"
+          edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Management connections -->
+        <mxCell id="8" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- NX-API Request: Alpine → SW1 -->
+        <mxCell id="11" value="① HTTP POST /ins&#xa;   cli_show | cli_conf&#xa;   HTTPS:443"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#FF6600;fontColor=#FF6600;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFDE7;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="80"/>
+              <mxPoint x="185" y="80"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NX-API Response: SW1 → Alpine -->
+        <mxCell id="12" value="② JSON Response"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#FF6600;dashed=1;dashPattern=6 3;fontColor=#FF6600;fontSize=9;labelBackgroundColor=#FFFDE7;"
+          edge="1" source="5" target="3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="98"/>
+              <mxPoint x="290" y="98"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NX-API Request: Alpine → SW2 -->
+        <mxCell id="13" value="① HTTP POST /ins&#xa;   cli_show | cli_conf&#xa;   HTTPS:443"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#FF6600;fontColor=#FF6600;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFDE7;"
+          edge="1" source="3" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="80"/>
+              <mxPoint x="655" y="80"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NX-API Response: SW2 → Alpine -->
+        <mxCell id="14" value="② JSON Response"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#FF6600;dashed=1;dashPattern=6 3;fontColor=#FF6600;fontSize=9;labelBackgroundColor=#FFFDE7;"
+          edge="1" source="6" target="3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="98"/>
+              <mxPoint x="570" y="98"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Annotation: JSON Payload -->
+        <mxCell id="20" value="&lt;b&gt;NX-API Request Payload (JSON)&lt;/b&gt;&#xa;&#xa;POST https://192.168.1.1/ins&#xa;{&#xa;  &quot;ins_api&quot;: {&#xa;    &quot;version&quot;: &quot;1.0&quot;,&#xa;    &quot;type&quot;: &quot;cli_show&quot;,&#xa;    &quot;input&quot;: &quot;show version&quot;,&#xa;    &quot;output_format&quot;: &quot;json&quot;&#xa;  }&#xa;}"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FF6600;fontSize=9;align=left;verticalAlign=top;fontFamily=Courier New;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="535" width="240" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- Annotation: Lab Exercises -->
+        <mxCell id="21" value="&lt;b&gt;Lab Exercises&lt;/b&gt;&#xa;&#xa;Ex 1.1 — Read data&#xa;  show version, interfaces,&#xa;  ip interface brief&#xa;&#xa;Ex 1.2 — Push config&#xa;  Create loopback0,&#xa;  set descriptions&#xa;&#xa;Ex 1.3 — Error handling&#xa;  bad commands, unreachable host"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FF6600;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="290" y="535" width="215" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- Annotation: type field -->
+        <mxCell id="22" value="&lt;b&gt;type field reference&lt;/b&gt;&#xa;&#xa;cli_show&#xa;  → read-only show commands&#xa;  → output_format: json&#xa;&#xa;cli_conf&#xa;  → push configuration&#xa;  → multiple cmds via ; &#xa;&#xa;cli_show_ascii&#xa;  → returns plain text"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FF6600;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="525" y="535" width="210" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- IP Labels -->
+        <mxCell id="23" value=".100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="40" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value=".1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value=".2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="644" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="30" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="Alpine Linux (Mgmt VM)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="55" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="90" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="Cisco NX-OS 9K Switch" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="100" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="148" as="sourcePoint"/>
+            <mxPoint x="905" y="148" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="NX-API HTTP Request (solid)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="138" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#FF6600;dashed=1;dashPattern=6 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="172" as="sourcePoint"/>
+            <mxPoint x="905" y="172" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="JSON Response (dashed)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="162" width="200" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Title Block -->
+        <mxCell id="40" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO — LAB1: NX-API (HTTP POST / JSON)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;LOCATION&lt;/div&gt;Douala, Cameroon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DATE&lt;/div&gt;11-05-2026" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DESCRIPTION&lt;/div&gt;Protocol Flow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ========== PAGE 4: LAB2 - NETCONF ========== -->
+  <diagram id="lab2-netconf" name="LAB2 — NETCONF">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="710" as="geometry"/>
+        </mxCell>
+
+        <!-- Alpine VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;Alpine Linux&#xa;Python | ncclient&#xa;192.168.1.100"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Management Network Band -->
+        <mxCell id="4" value="&lt;b&gt;Management Network — 192.168.1.0/24&lt;/b&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="235" width="680" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SW1 (active) -->
+        <mxCell id="5" value="SW1&#xa;NX-OS 9K&#xa;192.168.1.1&#xa;NETCONF :830"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="370" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- SW2 (inactive/faded) -->
+        <mxCell id="6" value="SW2&#xa;NX-OS 9K&#xa;192.168.1.2&#xa;(not used)"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#F5F5F5;strokeColor=#AAAAAA;fontColor=#AAAAAA;"
+          vertex="1" parent="1">
+          <mxGeometry x="625" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- P2P link -->
+        <mxCell id="7" value="Eth1/1 ↔ Eth1/1"
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#AAAAAA;fontSize=8;fontColor=#AAAAAA;labelBackgroundColor=#FFFFFF;"
+          edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Management connections -->
+        <mxCell id="8" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#AAAAAA;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- NETCONF Session Arrow: Alpine → SW1 (solid green) -->
+        <mxCell id="11" value="SSH :830 | NETCONF Session&#xa;XML / YANG data"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=3;strokeColor=#00AA44;fontColor=#00AA44;fontStyle=1;fontSize=10;labelBackgroundColor=#F1FFF5;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="80"/>
+              <mxPoint x="400" y="80"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NETCONF Reply Arrow: SW1 → Alpine (dashed green) -->
+        <mxCell id="12" value="&lt;rpc-reply&gt; / &lt;data&gt; / &lt;ok&gt;"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#00AA44;dashed=1;dashPattern=6 3;fontColor=#00AA44;fontSize=9;labelBackgroundColor=#F1FFF5;"
+          edge="1" source="5" target="3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="98"/>
+              <mxPoint x="450" y="98"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NETCONF Session sequence box -->
+        <mxCell id="20" value="&lt;b&gt;NETCONF Session Sequence&lt;/b&gt;&#xa;&#xa;① TCP connect to port 830&#xa;② SSH handshake (auth)&#xa;③ &lt;hello&gt; capability exchange&#xa;④ lock(target=&quot;running&quot;)&#xa;⑤ get_config(source=&quot;running&quot;,&#xa;            filter=...)&#xa;⑥ edit_config(target=&quot;running&quot;,&#xa;             config=...)&#xa;⑦ unlock(target=&quot;running&quot;)&#xa;⑧ session closed"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FFF5;strokeColor=#00AA44;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="235" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- YANG Filter box -->
+        <mxCell id="21" value="&lt;b&gt;YANG Filter (get_config)&lt;/b&gt;&#xa;&#xa;&lt;filter type=&quot;subtree&quot;&gt;&#xa;  &lt;System xmlns=&quot;...cisco-&#xa;    nx-os-device&quot;&gt;&#xa;    &lt;intf-items&gt;&#xa;      &lt;phys-items&gt;&#xa;        &lt;PhysIf-list/&gt;&#xa;      &lt;/phys-items&gt;&#xa;    &lt;/intf-items&gt;&#xa;  &lt;/System&gt;&#xa;&lt;/filter&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FFF5;strokeColor=#00AA44;fontSize=9;align=left;verticalAlign=top;fontFamily=Courier New;"
+          vertex="1" parent="1">
+          <mxGeometry x="285" y="530" width="220" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- edit-config payload box -->
+        <mxCell id="22" value="&lt;b&gt;edit_config Payload (XML)&lt;/b&gt;&#xa;&#xa;&lt;config&gt;&#xa; &lt;System xmlns=&quot;...nx-os...&quot;&gt;&#xa;  &lt;intf-items&gt;&#xa;   &lt;phys-items&gt;&#xa;    &lt;PhysIf-list&gt;&#xa;     &lt;id&gt;eth1/1&lt;/id&gt;&#xa;     &lt;descr&gt;NETCONF-MANAGED&#xa;     &lt;/descr&gt;&#xa;     &lt;adminSt&gt;up&lt;/adminSt&gt;&#xa;    &lt;/PhysIf-list&gt;&#xa;   &lt;/phys-items&gt;&#xa;  &lt;/intf-items&gt;&#xa; &lt;/System&gt;&#xa;&lt;/config&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FFF5;strokeColor=#00AA44;fontSize=9;align=left;verticalAlign=top;fontFamily=Courier New;"
+          vertex="1" parent="1">
+          <mxGeometry x="525" y="530" width="220" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- IP Labels -->
+        <mxCell id="23" value=".100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="40" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value=".1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="378" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="30" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="Alpine Linux (Mgmt VM)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="55" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="90" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="NX-OS 9K (active)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="100" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#F5F5F5;strokeColor=#AAAAAA;fontColor=#AAAAAA;" vertex="1" parent="1">
+          <mxGeometry x="870" y="130" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="NX-OS 9K (not used in lab)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#AAAAAA;" vertex="1" parent="1">
+          <mxGeometry x="915" y="140" width="210" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=3;strokeColor=#00AA44;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="188" as="sourcePoint"/>
+            <mxPoint x="905" y="188" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="NETCONF Request (SSH:830)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="178" width="210" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#00AA44;dashed=1;dashPattern=6 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="210" as="sourcePoint"/>
+            <mxPoint x="905" y="210" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50" value="rpc-reply / data (dashed)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="200" width="210" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Title Block -->
+        <mxCell id="40" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO — LAB2: NETCONF (SSH:830 / XML / YANG)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;LOCATION&lt;/div&gt;Douala, Cameroon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DATE&lt;/div&gt;11-05-2026" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DESCRIPTION&lt;/div&gt;Protocol Flow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ========== PAGE 5: LAB3 - RESTCONF ========== -->
+  <diagram id="lab3-restconf" name="LAB3 — RESTCONF">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="710" as="geometry"/>
+        </mxCell>
+
+        <!-- Alpine VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;Alpine Linux&#xa;Python | requests&#xa;192.168.1.100"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Management Network Band -->
+        <mxCell id="4" value="&lt;b&gt;Management Network — 192.168.1.0/24&lt;/b&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="235" width="680" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SW1 (active) -->
+        <mxCell id="5" value="SW1&#xa;NX-OS 9K&#xa;192.168.1.1&#xa;RESTCONF :443"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="370" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- SW2 (inactive/faded) -->
+        <mxCell id="6" value="SW2&#xa;NX-OS 9K&#xa;192.168.1.2&#xa;(not used)"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#F5F5F5;strokeColor=#AAAAAA;fontColor=#AAAAAA;"
+          vertex="1" parent="1">
+          <mxGeometry x="625" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- P2P link (faded) -->
+        <mxCell id="7" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#AAAAAA;" edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Management connections -->
+        <mxCell id="8" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#AAAAAA;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- GET Arrow: Alpine → SW1 -->
+        <mxCell id="11" value="GET /restconf/data/...&#xa;→ 200 OK + JSON body"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#0066CC;fontColor=#0066CC;fontStyle=1;fontSize=9;labelBackgroundColor=#E8F4FF;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="75"/>
+              <mxPoint x="400" y="75"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PATCH Arrow: Alpine → SW1 -->
+        <mxCell id="12" value="PATCH /restconf/data/...&#xa;→ 204 No Content"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#FF8C00;fontColor=#FF8C00;fontStyle=1;fontSize=9;labelBackgroundColor=#FFF5E6;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="92"/>
+              <mxPoint x="400" y="92"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DELETE Arrow: Alpine → SW1 -->
+        <mxCell id="13" value="DELETE /restconf/data/...&#xa;→ 204 No Content"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#CC0000;fontColor=#CC0000;fontStyle=1;fontSize=9;labelBackgroundColor=#FFEEEE;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="108"/>
+              <mxPoint x="400" y="108"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- URL Structure box -->
+        <mxCell id="20" value="&lt;b&gt;RESTCONF URL Structure&lt;/b&gt;&#xa;&#xa;https://192.168.1.1/restconf/data/&#xa;  Cisco-NX-OS-device:System/&#xa;    intf-items/&#xa;      phys-items/&#xa;        PhysIf-list=eth1%2F1&#xa;&#xa;Note: / in interface names&#xa;must be URL-encoded as %2F&#xa;&#xa;eth1/1  →  eth1%2F1"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F4FF;strokeColor=#0066CC;fontSize=9;align=left;verticalAlign=top;fontFamily=Courier New;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="250" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- REST Methods box -->
+        <mxCell id="21" value="&lt;b&gt;HTTP Methods Used&lt;/b&gt;&#xa;&#xa;GET&#xa;  Read config or state&#xa;  Returns: 200 OK + JSON&#xa;&#xa;PATCH&#xa;  Update specific field(s)&#xa;  Returns: 204 No Content&#xa;&#xa;DELETE&#xa;  Remove a resource&#xa;  Returns: 204 No Content&#xa;&#xa;PUT&#xa;  Replace resource fully&#xa;  Returns: 201 / 204"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F4FF;strokeColor=#0066CC;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="300" y="530" width="200" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- Lab Exercises box -->
+        <mxCell id="22" value="&lt;b&gt;Lab Exercises&lt;/b&gt;&#xa;&#xa;Ex 3.1 — GET&#xa;  Read hostname,&#xa;  interfaces, single intf&#xa;&#xa;Ex 3.2 — PATCH&#xa;  Update Eth1/1 description&#xa;  Verify change after PATCH&#xa;&#xa;Ex 3.3 — DELETE&#xa;  Delete loopback0&#xa;  Check 404 if not found"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F4FF;strokeColor=#0066CC;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="520" y="530" width="210" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- IP Label -->
+        <mxCell id="23" value=".100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="40" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value=".1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="378" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="30" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="Alpine Linux (Mgmt VM)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="55" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#0066CC;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="105" as="sourcePoint"/>
+            <mxPoint x="905" y="105" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="GET — 200 OK" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#0066CC;" vertex="1" parent="1">
+          <mxGeometry x="915" y="95" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#FF8C00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="128" as="sourcePoint"/>
+            <mxPoint x="905" y="128" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="PATCH — 204 No Content" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#FF8C00;" vertex="1" parent="1">
+          <mxGeometry x="915" y="118" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#CC0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="151" as="sourcePoint"/>
+            <mxPoint x="905" y="151" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="DELETE — 204 No Content" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#CC0000;" vertex="1" parent="1">
+          <mxGeometry x="915" y="141" width="200" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Title Block -->
+        <mxCell id="40" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO — LAB3: RESTCONF (HTTPS:443 / JSON / YANG)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;LOCATION&lt;/div&gt;Douala, Cameroon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DATE&lt;/div&gt;11-05-2026" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DESCRIPTION&lt;/div&gt;Protocol Flow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ========== PAGE 6: LAB4 - MULTI-DEVICE ========== -->
+  <diagram id="lab4-multi" name="LAB4 — MULTI-DEVICE">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- EVE-NG Boundary -->
+        <mxCell id="2" value="EVE-NG Lab Environment"
+          style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#0066CC;fillColor=none;verticalAlign=top;fontSize=13;fontStyle=1;strokeWidth=2;fontColor=#0066CC;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="820" height="710" as="geometry"/>
+        </mxCell>
+
+        <!-- Alpine VM -->
+        <mxCell id="3" value="MANAGEMENT-VM&#xa;Alpine Linux&#xa;ThreadPoolExecutor&#xa;192.168.1.100"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Management Network Band -->
+        <mxCell id="4" value="&lt;b&gt;Management Network — 192.168.1.0/24&lt;/b&gt;"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="235" width="680" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SW1 (active) -->
+        <mxCell id="5" value="SW1&#xa;NX-OS 9K&#xa;192.168.1.1&#xa;loopback0: 1.1.1.1/32"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="155" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- SW2 (active) -->
+        <mxCell id="6" value="SW2&#xa;NX-OS 9K&#xa;192.168.1.2&#xa;loopback0: 2.2.2.2/32"
+          style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;"
+          vertex="1" parent="1">
+          <mxGeometry x="625" y="390" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- P2P link -->
+        <mxCell id="7" value="Eth1/1 ↔ Eth1/1 | 10.0.12.0/30"
+          style="endArrow=none;html=1;strokeWidth=2;strokeColor=#FF6600;fontSize=8;labelBackgroundColor=#FFFFFF;"
+          edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Management connections -->
+        <mxCell id="8" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="3" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="5" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6c8ebf;" edge="1" source="6" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Parallel Request: Alpine → SW1 -->
+        <mxCell id="11" value="NX-API HTTPS:443&#xa;[PARALLEL Thread 1]"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#7B2FBE;fontColor=#7B2FBE;fontStyle=1;fontSize=9;labelBackgroundColor=#F5EEFF;"
+          edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="80"/>
+              <mxPoint x="185" y="80"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Response: SW1 → Alpine -->
+        <mxCell id="12" value="[OK] / [FAIL]"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#7B2FBE;dashed=1;dashPattern=6 3;fontColor=#7B2FBE;fontSize=9;labelBackgroundColor=#F5EEFF;"
+          edge="1" source="5" target="3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="98"/>
+              <mxPoint x="290" y="98"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Parallel Request: Alpine → SW2 -->
+        <mxCell id="13" value="NX-API HTTPS:443&#xa;[PARALLEL Thread 2]"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#7B2FBE;fontColor=#7B2FBE;fontStyle=1;fontSize=9;labelBackgroundColor=#F5EEFF;"
+          edge="1" source="3" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="80"/>
+              <mxPoint x="655" y="80"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Response: SW2 → Alpine -->
+        <mxCell id="14" value="[OK] / [FAIL]"
+          style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#7B2FBE;dashed=1;dashPattern=6 3;fontColor=#7B2FBE;fontSize=9;labelBackgroundColor=#F5EEFF;"
+          edge="1" source="6" target="3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="98"/>
+              <mxPoint x="570" y="98"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Inventory box -->
+        <mxCell id="20" value="&lt;b&gt;Inventory (Ex 4.1)&lt;/b&gt;&#xa;&#xa;INVENTORY = [&#xa;  {&#xa;    name: SW1,&#xa;    host: 192.168.1.1,&#xa;    loopback: 1.1.1.1/32,&#xa;    p2p_descr: P2P-TO-SW2&#xa;  },&#xa;  {&#xa;    name: SW2,&#xa;    host: 192.168.1.2,&#xa;    loopback: 2.2.2.2/32,&#xa;    p2p_descr: P2P-TO-SW1&#xa;  }&#xa;]"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EEFF;strokeColor=#7B2FBE;fontSize=9;align=left;verticalAlign=top;fontFamily=Courier New;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ThreadPoolExecutor box -->
+        <mxCell id="21" value="&lt;b&gt;Parallel Execution (Ex 4.1)&lt;/b&gt;&#xa;&#xa;ThreadPoolExecutor runs&#xa;configure_device() for each&#xa;switch simultaneously —&#xa;not one after the other.&#xa;&#xa;Time to configure 2 devices:&#xa;≈ same as configuring 1.&#xa;&#xa;Scales to 100+ devices&#xa;with the same code."
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EEFF;strokeColor=#7B2FBE;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="530" width="220" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- Pre/Post + Report box -->
+        <mxCell id="22" value="&lt;b&gt;Pre/Post Verification (Ex 4.2)&lt;/b&gt;&#xa;&#xa;① PRE-CHECK&#xa;  Read interface state before change&#xa;&#xa;② APPLY CHANGE&#xa;  Push config via NX-API&#xa;&#xa;③ POST-CHECK&#xa;  Read interface state after change&#xa;&#xa;④ DIFF&#xa;  Compare pre vs post&#xa;  Report what changed&#xa;&#xa;=== REPORT ===&#xa;[OK  ] SW1 (192.168.1.1)&#xa;[OK  ] SW2 (192.168.1.2)&#xa;Passed: 2/2  Failed: 0/2"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EEFF;strokeColor=#7B2FBE;fontSize=9;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="520" y="530" width="225" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- IP Labels -->
+        <mxCell id="23" value=".100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="40" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value=".1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value=".2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#005073;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="644" y="374" width="28" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="30" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="15" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=server;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="45" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="Alpine Linux (Mgmt VM)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="55" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;shape=mxgraph.cisco19.rect;prIcon=l3-switch;fillColor=#FAFAFA;strokeColor=#005073;" vertex="1" parent="1">
+          <mxGeometry x="870" y="90" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="Cisco NX-OS 9K (both active)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="915" y="100" width="210" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=2.5;strokeColor=#7B2FBE;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="148" as="sourcePoint"/>
+            <mxPoint x="905" y="148" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="Parallel NX-API Request" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#7B2FBE;" vertex="1" parent="1">
+          <mxGeometry x="915" y="138" width="210" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="" style="endArrow=open;endFill=1;html=1;strokeWidth=1.5;strokeColor=#7B2FBE;dashed=1;dashPattern=6 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="172" as="sourcePoint"/>
+            <mxPoint x="905" y="172" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="OK / FAIL result (dashed)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#7B2FBE;" vertex="1" parent="1">
+          <mxGeometry x="915" y="162" width="210" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- Title Block -->
+        <mxCell id="40" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;CLIENT&lt;/div&gt;&lt;b&gt;JENEUS-STUDIES&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;TITLE&lt;/div&gt;&lt;b&gt;CCNP-AUTO — LAB4: MULTI-DEVICE (Parallel / Pre-Post / Inventory)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="757" width="420" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;LOCATION&lt;/div&gt;Douala, Cameroon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="757" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DATE&lt;/div&gt;11-05-2026" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;DESCRIPTION&lt;/div&gt;Protocol Flow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="757" width="149" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="&lt;div style='font-size:8px;color:#AAAAAA;'&gt;VERSION&lt;/div&gt;&lt;b&gt;01&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#023d6b;strokeColor=#FFFFFF;strokeWidth=1;fontSize=16;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1029" y="757" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>

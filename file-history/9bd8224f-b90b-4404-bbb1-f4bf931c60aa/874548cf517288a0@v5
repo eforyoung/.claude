@@ -1,0 +1,153 @@
+'use client'
+import { useState, useRef, useEffect } from 'react'
+
+type Message = { role: 'bot' | 'user'; text: string }
+
+const BOT_RESPONSES: Record<string, string[]> = {
+  'I need IT support':               ["I'm sorry to hear you're having trouble. Could you describe the issue? Is it a network outage, hardware fault, or software problem?"],
+  "I'm interested in your services": ["JENEUS offers 7 service pillars — from AI-Powered IP-PBX and Cybersecurity to IoT Automation and Corporate AI Training. Which area interests you most?"],
+  'I need a quote':                  ["Happy to help! What service are you interested in, and roughly how many users or devices are involved?"],
+  'I have a network problem':        ["Network issues need fast attention. Is this affecting your entire office or specific users? And did it just start or is it ongoing?"],
+  'I want AI integration':           ["Excellent! We work with Claude, ChatGPT, Gemini, and custom-trained models. What business process are you looking to automate?"],
+  'I need cybersecurity help':       ["Are you dealing with an active threat, or looking to strengthen defences proactively? Either way, our team can help."],
+}
+
+const QUICK_REPLIES = [
+  { label: '🔧 IT Support',     text: 'I need IT support' },
+  { label: '📋 Our Services',   text: "I'm interested in your services" },
+  { label: '💰 Get a Quote',    text: 'I need a quote' },
+  { label: '📡 Network Issue',  text: 'I have a network problem' },
+  { label: '🤖 AI Integration', text: 'I want AI integration' },
+  { label: '🛡️ Cybersecurity',  text: 'I need cybersecurity help' },
+]
+
+export function ChatbotWidget() {
+  const [open, setOpen]               = useState(false)
+  const [messages, setMessages]       = useState<Message[]>([
+    { role: 'bot', text: "Hello! 👋 Welcome to jeneustech. I'm here to help you find the right solution. What can I help you with today?" },
+  ])
+  const [showReplies, setShowReplies] = useState(true)
+  const [input, setInput]             = useState('')
+  const bottomRef                     = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
+
+  function addMessage(msg: Message) {
+    setMessages(prev => [...prev, msg])
+  }
+
+  function handleQuickReply(text: string) {
+    setShowReplies(false)
+    addMessage({ role: 'user', text })
+    const replies = BOT_RESPONSES[text] ?? ["Thanks for that. Could you share your email or phone so our team can follow up?"]
+    replies.forEach((r, i) => setTimeout(() => addMessage({ role: 'bot', text: r }), 600 + i * 900))
+    setTimeout(() => addMessage({ role: 'bot', text: "To get back to you quickly — please type your name and email address." }), 600 + replies.length * 900)
+  }
+
+  function handleSend() {
+    const text = input.trim()
+    if (!text) return
+    addMessage({ role: 'user', text })
+    setInput('')
+
+    const emailMatch = text.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/)
+    if (emailMatch) {
+      const transcript = messages.map(m => `${m.role === 'bot' ? 'Bot' : 'Visitor'}: ${m.text}`).join('\n')
+      window.location.href = `mailto:foryoungeustace@jeneustech.com?subject=${encodeURIComponent('Chatbot Enquiry — ' + emailMatch[0])}&body=${encodeURIComponent('Visitor: ' + emailMatch[0] + '\n\n' + transcript)}`
+      setTimeout(() => addMessage({ role: 'bot', text: "Got it! I've logged your conversation. foryoungeustace@jeneustech.com will follow up with you shortly." }), 700)
+    } else {
+      setTimeout(() => addMessage({ role: 'bot', text: "Thanks for sharing that. To confirm your follow-up, could you type your email address?" }), 700)
+    }
+  }
+
+  return (
+    <>
+      {/* Chat panel */}
+      <div
+        aria-hidden={!open}
+        className={`fixed bottom-[88px] left-1/2 -translate-x-1/2 z-50 w-[380px] rounded-xl overflow-hidden flex flex-col
+                    transition-all duration-200 max-sm:w-[calc(100vw-24px)]
+                    ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
+        style={{
+          background: '#0a1628',
+          border: '1px solid rgba(13,148,136,0.25)',
+          boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
+          maxHeight: '520px',
+        }}>
+        <div className="px-5 py-4 flex items-center gap-3 border-b border-white/[0.07]"
+             style={{ background: '#0D2B45' }}>
+          <div className="w-9 h-9 rounded-full bg-teal flex items-center justify-center text-lg shrink-0">🤖</div>
+          <div>
+            <div className="text-[14px] font-bold">jeneustech.bot</div>
+            <div className="text-[11px] text-green-400 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+              Online — ready to help
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3.5">
+          {messages.map((m, i) => (
+            <div key={i} className={`flex gap-2.5 items-end ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
+              {m.role === 'bot' && (
+                <div className="w-7 h-7 rounded-full bg-teal flex items-center justify-center text-sm shrink-0">🤖</div>
+              )}
+              <div className={`max-w-[75%] px-3.5 py-2.5 rounded-xl text-[13.5px] leading-snug
+                              ${m.role === 'bot'
+                                ? 'bg-white/[0.07] text-white/85 rounded-bl-sm'
+                                : 'bg-teal text-white rounded-br-sm'}`}>
+                {m.text}
+              </div>
+            </div>
+          ))}
+          <div ref={bottomRef} />
+        </div>
+
+        {showReplies && (
+          <div className="px-4 pb-3.5 flex flex-wrap gap-2">
+            {QUICK_REPLIES.map(r => (
+              <button key={r.text} onClick={() => handleQuickReply(r.text)}
+                      className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer transition-all
+                                 hover:bg-teal hover:text-white hover:border-teal"
+                      style={{ border: '1px solid rgba(13,148,136,0.4)', background: 'rgba(13,148,136,0.08)', color: '#0D9488' }}>
+                {r.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2.5 items-center">
+          <input value={input} onChange={e => setInput(e.target.value)}
+                 onKeyDown={e => e.key === 'Enter' && handleSend()}
+                 placeholder="Type your question…"
+                 className="flex-1 rounded-full px-4 py-2 text-[13px] text-white/85 outline-none transition-colors placeholder:text-white/25"
+                 style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }} />
+          <button onClick={handleSend}
+                  className="w-9 h-9 rounded-full bg-teal hover:bg-teal-dark flex items-center justify-center text-white transition-colors shrink-0 cursor-pointer border-0">
+            ➤
+          </button>
+        </div>
+
+        <div className="text-center py-2 text-[10px] text-white/20 border-t border-white/[0.05]">
+          Powered by JENEUS AI · jeneustech.com
+        </div>
+      </div>
+
+      {/* Toggle button — centered pill */}
+      <button
+        aria-label={open ? 'Close chat' : 'Chat with us'}
+        onClick={() => setOpen(o => !o)}
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-6 h-[52px] rounded-full bg-teal cursor-pointer
+                   hover:bg-teal-dark hover:scale-105 transition-all border-0 text-white font-bold text-[14px] tracking-wide whitespace-nowrap"
+        style={{ boxShadow: '0 4px 28px rgba(13,148,136,0.55)' }}>
+        <span className="text-xl">{open ? '✕' : '💬'}</span>
+        <span>{open ? 'Close' : 'Chat with us'}</span>
+        {!open && (
+          <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse" />
+        )}
+      </button>
+    </>
+  )
+}

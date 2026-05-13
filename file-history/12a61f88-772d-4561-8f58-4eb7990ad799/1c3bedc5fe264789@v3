@@ -1,0 +1,85 @@
+import requests
+import json
+import urllib3
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+urllib3.disable_warnings()
+
+INVENTORY = [
+    {
+        "name": "LEAF-1",
+        "host": "192.168.1.10",
+        "loopback_ip": "1.1.1.1/32",
+        "p2p_interface": "Ethernet1/1",
+        "p2p_description": "P2P-TO-LEAF-2"
+    },
+    {
+        "name": "LEAF-2",
+        "host": "192.168.1.20",
+        "loopback_ip": "2.2.2.2/32",
+        "p2p_interface": "Ethernet1/1",
+        "p2p_description": "P2P-TO-LEAF-1"
+    }
+]
+
+USER = "admin"
+PASS = "Cisco123"
+
+
+def nxapi(host, commands, cmd_type="cli_conf"):
+    url = f"https://{host}/ins"
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": cmd_type,
+            "chunk": "0",
+            "sid": "1",
+            "input": " ; ".join(commands),
+            "output_format": "json"
+        }
+    }
+    try:
+        r = requests.post(url, headers={"Content-Type": "application/json"},
+                          data=json.dumps(payload),
+                          auth=(USER, PASS),
+                          verify=False, timeout=10)
+        r.raise_for_status()
+        return True, r.json()
+    except Exception as e:
+        return False, str(e)
+
+
+def configure_device(device):
+    name = device["name"]
+    host = device["host"]
+    commands = [
+        "interface loopback0",
+        f"ip address {device['loopback_ip']}",
+        f"description LOOPBACK-{name}",
+        f"interface {device['p2p_interface']}",
+        f"description {device['p2p_description']}"
+    ]
+    success, result = nxapi(host, commands)
+    return name, host, success, result
+
+
+print("Starting multi-device configuration...\n")
+results = []
+
+with ThreadPoolExecutor(max_workers=5) as executor:
+    futures = {executor.submit(configure_device, dev): dev for dev in INVENTORY}
+    for future in as_completed(futures):
+        name, host, success, result = future.result()
+        results.append((name, host, success))
+
+print("=" * 50)
+print("CONFIGURATION REPORT")
+print("=" * 50)
+for name, host, success in results:
+    status = "OK  " if success else "FAIL"
+    print(f"  [{status}] {name} ({host})")
+print("=" * 50)
+
+passed = sum(1 for _, _, s in results if s)
+failed = len(results) - passed
+print(f"\n  Passed: {passed}/{len(results)}   Failed: {failed}/{len(results)}")

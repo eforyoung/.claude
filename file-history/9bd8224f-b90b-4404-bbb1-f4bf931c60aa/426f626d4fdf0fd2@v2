@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!en|fr|es|api|_next|studio|.*\\..*).*)", "destination": "/en/$1" }
+  ]
+}

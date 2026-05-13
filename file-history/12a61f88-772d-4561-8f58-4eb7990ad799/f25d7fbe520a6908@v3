@@ -1,0 +1,67 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+LEAF1 = "192.168.1.10"
+USER = "admin"
+PASS = "Cisco123"
+
+
+def nxapi_config(host, commands):
+    url = f"https://{host}/ins"
+    headers = {"Content-Type": "application/json"}
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": "cli_conf",
+            "chunk": "0",
+            "sid": "1",
+            "input": " ; ".join(commands),
+            "output_format": "json"
+        }
+    }
+    r = requests.post(url, headers=headers, data=json.dumps(payload),
+                      auth=(USER, PASS), verify=False)
+    return r.json()
+
+
+def nxapi_show(host, command):
+    url = f"https://{host}/ins"
+    headers = {"Content-Type": "application/json"}
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": "cli_show",
+            "chunk": "0",
+            "sid": "1",
+            "input": command,
+            "output_format": "json"
+        }
+    }
+    r = requests.post(url, headers=headers, data=json.dumps(payload),
+                      auth=(USER, PASS), verify=False)
+    return r.json()
+
+
+config_commands = [
+    "interface loopback0",
+    "ip address 1.1.1.1/32",
+    "description AUTOMATED-LOOPBACK"
+]
+
+print("Pushing config to LEAF-1...")
+result = nxapi_config(LEAF1, config_commands)
+
+outputs = result["ins_api"]["outputs"]["output"]
+if isinstance(outputs, list):
+    for out in outputs:
+        print(f"  Command result: {out.get('code')} — {out.get('msg')}")
+else:
+    print(f"  Result: {outputs.get('code')} — {outputs.get('msg')}")
+
+print("\nVerifying loopback...")
+result = nxapi_show(LEAF1, "show interface loopback0 brief")
+body = result["ins_api"]["outputs"]["output"]["body"]
+print(json.dumps(body, indent=2))

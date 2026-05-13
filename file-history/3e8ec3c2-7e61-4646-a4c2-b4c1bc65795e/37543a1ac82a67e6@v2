@@ -1,0 +1,421 @@
+# CCNP Automation Lab: NETCONF & RESTCONF with Cisco ASR 1000v in EVE-NG
+
+**Exam Track:** CCNP Enterprise — ENAUTO (300-435)  
+**Topics:** NETCONF, RESTCONF, YANG Models, Python ncclient, IOS-XE Programmability
+
+---
+
+## Lab Overview
+
+| Item | Detail |
+|---|---|
+| Platform | Cisco ASR 1000v / CSR 1000v (IOS-XE) |
+| Emulator | EVE-NG (Community or Pro) |
+| Protocols | NETCONF (SSH port 830), RESTCONF (HTTPS port 443) |
+| Data Model | YANG (Cisco Native, IETF, OpenConfig) |
+| Automation | Python (ncclient, requests) |
+
+> **Note:** The ASR 1000v is not a native EVE-NG image. Use the **CSR 1000v (IOS-XE)** as its direct virtual equivalent — same OS, same programmability stack. The CSR 1000v is the supported EVE-NG image.
+
+---
+
+## Part 1 — EVE-NG Setup
+
+### 1.1 Prerequisites
+
+- EVE-NG installed (bare metal, VMware, or cloud)
+- Cisco CSR 1000v image (IOS-XE 16.x or 17.x) — requires valid Cisco license or DevNet Sandbox
+- Python 3.x with libraries: `ncclient`, `requests`, `xmltodict`
+- A Linux/Windows management VM connected to EVE-NG management network
+
+### 1.2 Adding CSR 1000v to EVE-NG
+
+1. Download the CSR 1000v `.iso` or `.qcow2` image from Cisco (valid CCO account required)
+2. Upload to EVE-NG:
+   ```bash
+   # SSH into EVE-NG server
+   mkdir -p /opt/unetlab/addons/qemu/csr1000vng-universalk9-17.xx.xx/
+   mv csr1000v-universalk9.17.xx.xx.qcow2 /opt/unetlab/addons/qemu/csr1000vng-universalk9-17.xx.xx/hda.qcow2
+   /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
+   ```
+3. Reference: [EVE-NG CSR 1000v How-To](https://www.eve-ng.net/index.php/documentation/howtos/howto-add-cisco-csrv1000-16-x-denali-everest-fuji/)
+
+### 1.3 Lab Topology
+
+```
++------------------+          Management Network (192.168.1.0/24)
+|  Management VM   |------------------------------------------+
+|  (Python scripts)|                                          |
++------------------+                                          |
+                                                              |
+                         +--------------------+               |
+                         |   CSR 1000v (R1)   |---------------+
+                         |   IOS-XE 17.x      |  Gi1: 192.168.1.1/24
+                         |   NETCONF: 830     |
+                         |   RESTCONF: 443    |
+                         +--------------------+
+                                  |
+                         +--------+--------+
+                         |   CSR 1000v (R2)|
+                         |   IOS-XE 17.x   |
+                         |  Gi1: 192.168.1.2/24
+                         +-----------------+
+```
+
+---
+
+## Part 2 — IOS-XE Device Configuration
+
+### 2.1 Base Configuration (R1)
+
+```ios
+hostname R1
+!
+! --- Management interface ---
+interface GigabitEthernet1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+! --- Enable SSH ---
+ip domain-name lab.local
+crypto key generate rsa modulus 2048
+ip ssh version 2
+!
+! --- VTY lines for NETCONF SSH transport ---
+line vty 0 15
+ login local
+ transport input ssh
+!
+! --- Local credentials ---
+username admin privilege 15 secret Cisco123!
+!
+! --- Enable NETCONF (port 830) ---
+netconf-yang
+!
+! --- Enable RESTCONF (HTTPS port 443) ---
+restconf
+ip http secure-server
+ip http authentication local
+!
+! --- Enable HTTPS certificate (self-signed) ---
+ip http secure-server
+```
+
+### 2.2 Verify NETCONF and RESTCONF
+
+```ios
+R1# show netconf-yang status
+R1# show platform software yang-management process
+```
+
+Expected output shows `confd`, `nesd`, `syncfd`, and `ncsshd` processes all **Running**.
+
+```ios
+R1# show ip http server status
+```
+
+Confirms HTTPS (RESTCONF) server is active on port 443.
+
+---
+
+## Part 3 — NETCONF Lab (Python + ncclient)
+
+### 3.1 Install ncclient
+
+```bash
+pip install ncclient xmltodict
+```
+
+### 3.2 Connect and Get Device Capabilities
+
+```python
+from ncclient import manager
+import xmltodict, json
+
+R1 = {
+    "host": "192.168.1.1",
+    "port": 830,
+    "username": "admin",
+    "password": "Cisco123!",
+    "hostkey_verify": False,
+    "device_params": {"name": "iosxe"}
+}
+
+with manager.connect(**R1) as m:
+    print("NETCONF session established!")
+    print(f"Session ID: {m.session_id}")
+    for cap in m.server_capabilities:
+        print(cap)
+```
+
+### 3.3 GET — Retrieve Interface Configuration
+
+```python
+from ncclient import manager
+import xmltodict, json
+
+FILTER = """
+<filter>
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+    <interface>
+      <name>GigabitEthernet1</name>
+    </interface>
+  </interfaces>
+</filter>
+"""
+
+with manager.connect(**R1) as m:
+    response = m.get_config(source="running", filter=FILTER)
+    data = xmltodict.parse(response.xml)
+    print(json.dumps(data, indent=2))
+```
+
+### 3.4 EDIT-CONFIG — Configure a Loopback Interface
+
+```python
+from ncclient import manager
+
+CONFIG = """
+<config>
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+    <interface>
+      <name>Loopback100</name>
+      <description>NETCONF-configured</description>
+      <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">
+        ianaift:softwareLoopback
+      </type>
+      <enabled>true</enabled>
+      <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+        <address>
+          <ip>10.100.100.1</ip>
+          <prefix-length>32</prefix-length>
+        </address>
+      </ipv4>
+    </interface>
+  </interfaces>
+</config>
+"""
+
+with manager.connect(**R1) as m:
+    response = m.edit_config(target="running", config=CONFIG)
+    print(response)
+```
+
+### 3.5 EDIT-CONFIG — Delete a Loopback Interface
+
+```python
+from ncclient import manager
+
+DELETE_CONFIG = """
+<config>
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+    <interface operation="delete">
+      <name>Loopback100</name>
+    </interface>
+  </interfaces>
+</config>
+"""
+
+with manager.connect(**R1) as m:
+    response = m.edit_config(target="running", config=DELETE_CONFIG)
+    print(response)
+```
+
+---
+
+## Part 4 — RESTCONF Lab (Python + requests)
+
+### 4.1 Install requests
+
+```bash
+pip install requests
+```
+
+### 4.2 RESTCONF Base URL and Headers
+
+```python
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()  # Suppress self-signed cert warnings
+
+BASE_URL = "https://192.168.1.1/restconf/data"
+HEADERS = {
+    "Content-Type": "application/yang-data+json",
+    "Accept": "application/yang-data+json"
+}
+AUTH = ("admin", "Cisco123!")
+```
+
+### 4.3 GET — Retrieve Interface Information
+
+```python
+url = f"{BASE_URL}/ietf-interfaces:interfaces"
+response = requests.get(url, headers=HEADERS, auth=AUTH, verify=False)
+
+print(f"Status: {response.status_code}")
+print(json.dumps(response.json(), indent=2))
+```
+
+### 4.4 GET — Retrieve a Specific Interface
+
+```python
+url = f"{BASE_URL}/ietf-interfaces:interfaces/interface=GigabitEthernet1"
+response = requests.get(url, headers=HEADERS, auth=AUTH, verify=False)
+print(json.dumps(response.json(), indent=2))
+```
+
+### 4.5 PUT — Configure a Loopback Interface
+
+```python
+url = f"{BASE_URL}/ietf-interfaces:interfaces/interface=Loopback200"
+
+payload = {
+    "ietf-interfaces:interface": {
+        "name": "Loopback200",
+        "description": "RESTCONF-configured",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": True,
+        "ietf-ip:ipv4": {
+            "address": [
+                {
+                    "ip": "10.200.200.1",
+                    "prefix-length": 32
+                }
+            ]
+        }
+    }
+}
+
+response = requests.put(url, headers=HEADERS, auth=AUTH,
+                        data=json.dumps(payload), verify=False)
+print(f"Status: {response.status_code}")
+```
+
+### 4.6 DELETE — Remove a Loopback Interface
+
+```python
+url = f"{BASE_URL}/ietf-interfaces:interfaces/interface=Loopback200"
+response = requests.delete(url, headers=HEADERS, auth=AUTH, verify=False)
+print(f"Status: {response.status_code}")  # Expect 204 No Content
+```
+
+### 4.7 PATCH — Update Interface Description Only
+
+```python
+url = f"{BASE_URL}/ietf-interfaces:interfaces/interface=GigabitEthernet1"
+
+payload = {
+    "ietf-interfaces:interface": {
+        "name": "GigabitEthernet1",
+        "description": "Updated via RESTCONF PATCH"
+    }
+}
+
+response = requests.patch(url, headers=HEADERS, auth=AUTH,
+                          data=json.dumps(payload), verify=False)
+print(f"Status: {response.status_code}")
+```
+
+---
+
+## Part 5 — YANG Model Exploration
+
+### 5.1 Key YANG Models for IOS-XE
+
+| Model | Use Case |
+|---|---|
+| `ietf-interfaces` | Interface config/state |
+| `ietf-ip` | IPv4/IPv6 addressing |
+| `Cisco-IOS-XE-native` | Full IOS-XE native config |
+| `Cisco-IOS-XE-bgp` | BGP configuration |
+| `Cisco-IOS-XE-ospf` | OSPF configuration |
+| `openconfig-interfaces` | Vendor-neutral interface config |
+
+### 5.2 Explore YANG Models via RESTCONF
+
+```python
+# List all available YANG modules on the device
+url = "https://192.168.1.1/restconf/data/ietf-yang-library:modules-state"
+response = requests.get(url, headers=HEADERS, auth=AUTH, verify=False)
+modules = response.json()
+
+for mod in modules["ietf-yang-library:modules-state"]["module"]:
+    print(f"{mod['name']} — revision: {mod.get('revision', 'N/A')}")
+```
+
+### 5.3 Cisco YANG Suite (Optional Tool)
+
+YANG Suite is a browser-based tool from Cisco to:
+- Browse YANG models
+- Build NETCONF/RESTCONF payloads visually
+- Test operations without writing code
+
+Install: [YANG Suite on GitHub](https://github.com/CiscoDevNet/yangsuite)
+
+---
+
+## Part 6 — Protocol Comparison (ENAUTO Exam Focus)
+
+| Feature | NETCONF | RESTCONF |
+|---|---|---|
+| Transport | SSH (port 830) | HTTPS (port 443) |
+| Data Format | XML only | JSON or XML |
+| Operations | get, get-config, edit-config, lock, unlock, commit | GET, POST, PUT, PATCH, DELETE |
+| Datastores | running, startup, candidate | running only |
+| Transactions | Full (lock/commit/rollback) | Limited |
+| Use Case | Complex, transactional changes | Simple REST-style ops, scripting |
+| YANG Mapping | Direct | Via RESTCONF URL path |
+
+---
+
+## Part 7 — Lab Tasks Checklist
+
+- [ ] Deploy CSR 1000v topology in EVE-NG (2 routers minimum)
+- [ ] Configure base IP addressing and SSH
+- [ ] Enable `netconf-yang` and `restconf` on both routers
+- [ ] Verify with `show platform software yang-management process`
+- [ ] Connect via Python ncclient and print server capabilities
+- [ ] Retrieve interface config via NETCONF GET
+- [ ] Configure Loopback100 via NETCONF EDIT-CONFIG
+- [ ] Verify Loopback100 on IOS-XE CLI
+- [ ] Delete Loopback100 via NETCONF
+- [ ] Retrieve interfaces via RESTCONF GET
+- [ ] Configure Loopback200 via RESTCONF PUT
+- [ ] Update description via RESTCONF PATCH
+- [ ] Delete Loopback200 via RESTCONF DELETE
+- [ ] List available YANG modules on the device
+- [ ] Compare NETCONF vs RESTCONF behavior and use cases
+
+---
+
+## Part 8 — Official Resources
+
+### Cisco Lab Guides (ENAUTO)
+- [Lab 28.1.4 — Use NETCONF to Access an IOS-XE Device](https://itexamanswers.net/28-1-4-lab-use-netconf-to-access-a-ios-xe-device-answers.html)
+- [Lab 28.1.5 — Use RESTCONF to Access an IOS-XE Device](https://itexamanswers.net/28-1-5-lab-use-restconf-to-access-an-ios-xe-device-answers.html)
+
+### Cisco Documentation
+- [RESTCONF Protocol Config Guide — IOS-XE 17.18.x](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/m_1718_prog_restconf.html)
+- [Configure NETCONF/YANG — IOS-XE 16.x](https://www.cisco.com/c/en/us/support/docs/storage-networking/management/200933-YANG-NETCONF-Configuration-Validation.html)
+- [ENAUTO Course Official Page](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/enauto.html)
+
+### DevNet Learning Labs
+- [Python + ncclient NETCONF Lab — Cisco DevNet](https://developer.cisco.com/learning/labs/intro-netconf/python-says-hello-with-ncclient/)
+- [Cisco Standard Network Devices (DevNet)](https://developer.cisco.com/site/standard-network-devices/)
+
+### EVE-NG Image Setup
+- [EVE-NG CSR 1000v 16.x/17.x Setup](https://www.eve-ng.net/index.php/documentation/howtos/howto-add-cisco-csrv1000-16-x-denali-everest-fuji/)
+- [EVE-NG Supported Images](https://www.eve-ng.net/index.php/documentation/supported-images/)
+- [NetworkHunt — Add CSR 1000v to EVE-NG](https://networkhunt.com/how-to-add-cisco-cloud-service-router-csr1000v-to-eve-ng/)
+
+### GitHub Repos
+- [CiscoDevNet/ncc — ncclient scripts](https://github.com/CiscoDevNet/ncc)
+- [vnetman/netconf-yang-recipes](https://github.com/vnetman/netconf-yang-recipes)
+- [jeremycohoe NETCONF YANG Lab Module 3](https://github.com/jeremycohoe/cisco-ios-xe-programmability-lab-module-3-neconf-yang)
+- [Cisco Images for GNS3/EVE-NG (community)](https://github.com/hegdepavankumar/Cisco-Images-for-GNS3-and-EVE-NG)
+
+---
+
+*Lab reference compiled for CCNP ENAUTO (300-435) — April 2026*

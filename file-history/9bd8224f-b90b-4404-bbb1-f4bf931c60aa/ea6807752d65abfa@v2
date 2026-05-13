@@ -1,0 +1,31 @@
+import { SectionLabel } from '@/components/ui/SectionLabel'
+
+const reasons = [
+  { icon: '🚀', title: 'AI-First by Design',    body: 'Every solution is architected with AI augmentation from day one — not retrofitted as an afterthought.' },
+  { icon: '🌐', title: 'Trilingual Delivery',    body: 'Full service and support in English, French, and Spanish — built for the African continent and beyond.' },
+  { icon: '🔒', title: 'Security at the Core',   body: 'Cybersecurity is not a service line — it is a design principle embedded in every network and system we build.' },
+  { icon: '⚡', title: '24/7 Emergency Support', body: 'Round-the-clock managed IT with rapid-response SLAs, because your business does not stop at 5pm.' },
+]
+
+export function WhyJeneus() {
+  return (
+    <section className="bg-dark px-14 py-24 max-md:px-5 max-md:py-16">
+      <SectionLabel>Why Choose Us</SectionLabel>
+      <h2 className="font-display font-extrabold leading-[1.12] tracking-tight"
+          style={{ fontSize: 'clamp(28px, 3vw, 44px)' }}>
+        The JENEUS Difference
+      </h2>
+      <div className="grid grid-cols-4 gap-px bg-white/[0.07] border border-white/[0.07] mt-12
+                      max-md:grid-cols-1">
+        {reasons.map(r => (
+          <div key={r.title}
+               className="bg-dark p-9 text-center hover:bg-teal/[0.03] transition-colors max-md:p-6">
+            <span className="text-[30px] mb-3.5 block">{r.icon}</span>
+            <h3 className="font-display font-bold text-[15px] mb-2.5">{r.title}</h3>
+            <p className="text-[13px] text-white/45 leading-relaxed">{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

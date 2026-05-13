@@ -1,0 +1,354 @@
+# SWECOM VXLAN EVPN-BGP Design — Client ABN L2 Connectivity
+
+**Date:** 2026-04-20
+**Scope:** Deploy EVPN-VXLAN L2 fabric across four MPLS PE sites (Akwa, Deido, Bonapriso, Kotto) to provide flat L2 connectivity for client ABN on subnet 192.168.10.0/24 using VLAN 245 / VNI 10245.
+**Devices:** ASR 1001-X (Akwa hub), C9300-24T × 3 (Deido, Bonapriso, Kotto)
+**BGP:** iBGP AS 327820, `l2vpn evpn` address family added to existing IBGP-PEERS full-mesh
+
+---
+
+## 1. Architecture
+
+All four PE devices act as VTEPs in a full-mesh EVPN-VXLAN fabric. The existing MPLS backbone (OSPF + SR-MPLS) is the underlay — no underlay changes required. VXLAN outer packets are forwarded using existing PE loopback reachability.
+
+### VTEP Reference
+
+| Device | Hostname | Role | VTEP Source | VTEP IP |
+|--------|----------|------|-------------|---------|
+| ASR 1001-X | cmr-dla-akw-mpls-asr01.swecom.cm | VTEP | Loopback2 | 10.22.255.254 |
+| C9300 | cmr-dla-dei-mpls-sw01.swecom.cm | VTEP | Loopback1 | 10.22.255.253 |
+| C9300 | cmr-dla-bpi-mpls-sw01.swecom.cm | VTEP | Loopback1 | 10.22.255.252 |
+| C9300 | cmr-dla-kot-mpls-sw01.swecom.cm | VTEP | Loopback1 | 10.22.255.251 |
+
+### Service Parameters
+
+| Parameter | Value |
+|-----------|-------|
+| Client | ABN |
+| VLAN | 245 |
+| VNI | 10245 |
+| EVI | 245 (vlan-based) |
+| Route Target (all sites) | 327820:10245 (export + import) |
+| Client subnet | 192.168.10.0/24 (flat L2 — no gateway on PE) |
+| BUM replication | Ingress replication (no multicast in underlay) |
+
+### Control Plane
+
+The existing iBGP full-mesh (AS 327820, IBGP-PEERS peer group) is extended with the `l2vpn evpn` address family. BGP advertises:
+- **Type-2 (MAC/IP)** routes — MAC address → VTEP IP binding for known unicast forwarding
+- **Type-3 (IMET)** routes — inclusive multicast tunnel for BUM flooding list
+
+### Data Plane
+
+Known unicast: VXLAN-encapsulated directly to target VTEP using BGP-learnt MAC→VTEP binding.
+BUM traffic: Ingress-replicated to all VTEPs in EVI 245 (flood list built from Type-3 routes).
+
+### Client Attachment
+
+MikroTik CE devices at each site connect to the PE on VLAN 245 access port (Gi1/0/23 on C9300s, Gi0/0/5 service-instance 245 on ASR). No L3 gateway on the PE — pure L2 bridging across VXLAN.
+
+---
+
+## 2. Pre-condition — SDM Template (C9300s Only)
+
+**Mandatory before any EVPN-VXLAN config is applied. Requires a reload per switch.**
+
+Apply on Deido, Bonapriso, and Kotto:
+
+```
+sdm prefer advanced
+write memory
+reload
+```
+
+Verify after reload:
+```
+show sdm prefer
+! Expected: "The current template is the advanced template."
+```
+
+The ASR 1001-X does not use SDM templates — no action required there.
+
+---
+
+## 3. Configuration Change Blocks
+
+Apply in order: Block 0 (pre-condition) → Block 1 → Block 2 → Block 3 (ASR only) → Block 4 (C9300 only) → Block 5.
+
+---
+
+### Block 1 — L2VPN EVPN Global + EVI (All Devices)
+
+**ASR 1001-X (Akwa):**
+```
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback2
+
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.254:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+```
+
+**C9300 Deido:**
+```
+vlan 245
+
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.253:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+```
+
+**C9300 Bonapriso:**
+```
+vlan 245
+
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.252:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+```
+
+**C9300 Kotto:**
+```
+vlan 245
+
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.251:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+```
+
+---
+
+### Block 2 — NVE Interface (All Devices)
+
+**ASR 1001-X:**
+```
+interface nve1
+ no ip address
+ source-interface Loopback2
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+```
+
+**C9300 Deido / Bonapriso / Kotto** (identical on all three):
+```
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+```
+
+---
+
+### Block 3 — Bridge-Domain 245 (ASR 1001-X Only)
+
+The service-instance 245 on Gi0/0/5 is already configured on the live device. Bind it to bridge-domain 245 with VNI member:
+
+```
+bridge-domain 245
+ member GigabitEthernet0/0/5 service-instance 245
+ member vni 10245
+```
+
+---
+
+### Block 4 — CE-Facing Access Port (C9300s Only)
+
+**Deido / Bonapriso / Kotto:**
+```
+interface GigabitEthernet1/0/23
+ switchport access vlan 245
+ switchport mode access
+```
+
+> **Note:** Verify the CE-facing port at Kotto with `show cdp neighbors` before applying — confirm Gi1/0/23 is the MikroTik-connected port at that site.
+
+---
+
+### Block 5 — BGP EVPN Address Family (All Devices)
+
+**ASR 1001-X:**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.253 activate
+ exit-address-family
+```
+
+**C9300 Deido:**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+```
+
+**C9300 Bonapriso:**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.253 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+```
+
+**C9300 Kotto:**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.253 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+```
+
+---
+
+## 4. Verification
+
+### After Block 0 (SDM)
+```
+show sdm prefer
+! Expected: "The current template is the advanced template."
+```
+
+### After Block 1 (EVPN global + EVI)
+```
+show l2vpn evpn summary
+show l2vpn evpn instance 245 vlan-based detail
+! Expected: EVI 245 shown, encapsulation VXLAN, RD and RT populated
+```
+
+### After Block 2 (NVE)
+```
+show nve interface nve1
+show nve vni
+! Expected: NVE1 up, VNI 10245 listed, state BD Active or L2 VNI Up
+```
+
+### After Block 3 (ASR bridge-domain)
+```
+show bridge-domain 245
+! Expected: Gi0/0/5 service-instance 245 and VNI 10245 shown as members
+```
+
+### After Block 4 (CE-facing port)
+```
+show interfaces GigabitEthernet1/0/23 trunk
+show vlan id 245
+! Expected: VLAN 245 active, port in access mode
+```
+
+### After Block 5 (BGP EVPN)
+```
+show bgp l2vpn evpn summary
+! Expected: All 3 remote peers Established on every device
+```
+
+### End-to-End
+```
+show bgp l2vpn evpn
+show l2vpn evpn mac-ip
+show nve peers
+! Expected: Type-2 and Type-3 routes from all 4 VTEPs visible
+! show nve peers: 3 remote VTEPs listed per device, all UP
+
+! After client traffic:
+show mac address-table vlan 245          ! C9300
+show bridge-domain 245 mac              ! ASR
+```
+
+---
+
+## 5. Rollback
+
+**BGP (non-disruptive):**
+```
+router bgp 327820
+ no address-family l2vpn evpn
+```
+
+**NVE:**
+```
+no interface nve1
+```
+
+**EVI:**
+```
+no l2vpn evpn instance 245 vlan-based
+no l2vpn evpn
+```
+
+**ASR bridge-domain:**
+```
+no bridge-domain 245
+```
+
+**C9300 VLAN:**
+```
+no vlan configuration 245
+no vlan 245
+```
+
+**SDM rollback (requires reload):**
+```
+sdm prefer default
+write memory
+reload
+```
+
+---
+
+## 6. Device Verification Results (Pre-Deployment)
+
+Verified live on 2026-04-20 via SSH to 102.132.16.1 (ASR public IP):
+
+| Device | IOS-XE | License | EVPN Ready | NVE Ready | SDM Action |
+|--------|--------|---------|-----------|-----------|------------|
+| ASR 1001-X | 17.9.8 | adventerprise + throughput_20g | ✅ `l2vpn evpn summary` returns valid output | ✅ `show nve peers` returns valid header | None required |
+| C9300 Deido | 17.15 | network-advantage + dna-advantage | ✅ | ✅ | `sdm prefer advanced` + reload |
+| C9300 Bonapriso | 17.15 | network-advantage + dna-advantage | ✅ | ✅ | `sdm prefer advanced` + reload |
+| C9300 Kotto | 17.15 | network-advantage + dna-advantage | ✅ | ✅ | `sdm prefer advanced` + reload |

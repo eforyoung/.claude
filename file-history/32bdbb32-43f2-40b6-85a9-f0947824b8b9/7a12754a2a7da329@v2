@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Title Block -->
+    <mxCell id="title-bg" value="" style="rectangle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="20" y="500" width="350" height="140" as="geometry"/>
+    </mxCell>
+    <mxCell id="title" value="TITLE:       LAB 3 MULTI-SITE FABRIC" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="510" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="530" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="550" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="version" value="VERSION:     01" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="570" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="desc" value="DESCRIPTION: Multi-site fabric with inter-site WAN connectivity" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="590" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="location" value="LOCATION:    CCIE LAB (SITE A + SITE B)" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="610" width="330" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="client" value="CLIENT:      INTERNAL SWECOM" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="630" width="330" height="15" as="geometry"/>
+    </mxCell>
+
+    <!-- SITE A (Left) -->
+    <mxCell id="site-a-label" value="SITE A" style="text;fontSize=12;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="30" width="150" height="20" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-a-spines" value="SITE-A-SPINE-1/2" style="shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="60" y="70" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-a-leafs" value="SITE-A-LEAF-1/2" style="shape=mxgraph.cisco_16.switches.layer_3_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="60" y="180" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-a-internal" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="site-a-spines" target="site-a-leafs">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="site-a-internal-label" value="Fabric Links" style="text;fontSize=8;align=center;" vertex="1" parent="1">
+      <mxGeometry x="50" y="135" width="50" height="15" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="wan-router-a" value="WAN-ROUTER-A" style="shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#AE4132;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=8;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="60" y="310" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-a-to-wan" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="site-a-leafs" target="wan-router-a">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- SITE B (Right) -->
+    <mxCell id="site-b-label" value="SITE B" style="text;fontSize=12;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="270" y="30" width="150" height="20" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-b-spines" value="SITE-B-SPINE-1/2" style="shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="290" y="70" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-b-leafs" value="SITE-B-LEAF-1/2" style="shape=mxgraph.cisco_16.switches.layer_3_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="290" y="180" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-b-internal" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor:#000000;strokeWidth=2;" edge="1" parent="1" source="site-b-spines" target="site-b-leafs">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="site-b-internal-label" value="Fabric Links" style="text;fontSize=8;align=center;" vertex="1" parent="1">
+      <mxGeometry x="280" y="135" width="50" height="15" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="wan-router-b" value="WAN-ROUTER-B" style="shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#AE4132;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=8;fontColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="290" y="310" width="70" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="site-b-to-wan" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="site-b-leafs" target="wan-router-b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- WAN Link -->
+    <mxCell id="wan-link" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#FF0000;strokeWidth=3;dashed=1;" edge="1" parent="1" source="wan-router-a" target="wan-router-b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="wan-link-label" value="WAN LINK" style="text;fontSize=9;fontStyle=bold;align=center;fillColor=#ffffff;" vertex="1" parent="1">
+      <mxGeometry x="165" y="330" width="60" height="15" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

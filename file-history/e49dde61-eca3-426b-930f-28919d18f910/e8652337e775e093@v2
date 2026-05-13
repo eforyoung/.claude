@@ -1,0 +1,383 @@
+# ABN H-VPLS Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Deploy a working any-to-any H-VPLS service for client ABN across Akwa (hub), Deido, Bonapriso, and Kotto using VC ID 1630.
+
+**Architecture:** The ASR 1001-X at Akwa (10.22.255.254) acts as N-PE hub with bridge-domain 1630 containing the local CE attachment circuit (Gi0/0/5, service-instance 1630) and three pseudowire members (to Deido 10.22.255.253, Bonapriso 10.22.255.252, Kotto 10.22.255.251). Each C9300 spoke runs a single targeted-LDP xconnect to the hub on VC 1630. Split horizon does not apply because spoke pseudowires are bridge-domain members — any-to-any traffic flows through the hub.
+
+**Note:** VXLAN EVPN was evaluated and rejected — C9300-24T SDM templates (`access`, `nat` only) do not include the `advanced` template required for VXLAN NVE hardware tables. H-VPLS uses existing LDP/MPLS infrastructure with no hardware constraints.
+
+**Tech Stack:** Cisco IOS-XE 17.9 (ASR 1001-X hub), Cisco IOS-XE 17.15 (C9300 spokes), MPLS LDP (targeted, for PW signalling), SR-MPLS (data-plane forwarding, already in place).
+
+**Spec:** `docs/superpowers/specs/2026-04-20-abn-h-vpls-design.md`
+
+---
+
+## Device Reference
+
+| Device | Hostname | Loopback1 | Role |
+|--------|----------|-----------|------|
+| Hub ASR | cmr-dla-akw-mpls-asr01.swecom.cm | 10.22.255.254 | N-PE |
+| Deido C9300 | cmr-dla-dei-mpls-sw01.swecom.cm | 10.22.255.253 | U-PE spoke |
+| Bonapriso C9300 | cmr-dla-bpi-mpls-sw01.swecom.cm | 10.22.255.252 | U-PE spoke |
+| Kotto C9300 | cmr-dla-kot-mpls-sw01.swecom.cm | 10.22.255.251 | U-PE spoke |
+
+---
+
+## Files
+
+- Save: `cmr-dla-akw-mpls-asr01-post-abn-vpls-change.txt` — hub running config after change
+- Save: `cmr-dla-dei-mpls-sw01-post-abn-vpls-change.txt` — Deido running config after change
+- Save: `cmr-dla-bpi-mpls-sw01-post-abn-vpls-change.txt` — Bonapriso running config after change
+- Save: `cmr-dla-kot-mpls-sw01-post-abn-vpls-change.txt` — Kotto running config after change
+
+---
+
+### Task 1: Confirm Pre-Change State and CE Port Mapping
+
+**Purpose:** Verify LDP targeted sessions are active and identify the actual CE-facing port at each C9300 site before pushing config. The CE port placeholder in the design (`GigabitEthernet1/0/23`) must be replaced with the real interface.
+
+- [ ] **Step 1: Verify hub targeted-LDP neighbors**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm` and run:
+```
+show mpls ldp neighbor
+show mpls l2transport vc
+show bridge-domain
+```
+Expected: targeted-LDP neighbors include 10.22.255.253, 10.22.255.252, and 10.22.255.251. Save output as rollback reference.
+
+- [ ] **Step 2: Confirm no existing bridge-domain 1630 on hub**
+
+```
+show bridge-domain 1630
+```
+Expected: `% Bridge-domain 1630 not found`. If it exists, document the current state before proceeding.
+
+- [ ] **Step 3: Confirm CE port at Deido**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm` and run:
+```
+show interfaces status
+show cdp neighbors
+show run | section interface
+```
+Identify the physical port connected to ABN's CE device at Deido. Note the interface name (e.g., `GigabitEthernet1/0/X`).
+
+- [ ] **Step 4: Confirm CE port at Bonapriso**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm` and run:
+```
+show interfaces status
+show cdp neighbors
+show run | section interface
+```
+Identify the physical port connected to ABN's CE device at Bonapriso.
+
+- [ ] **Step 5: Confirm CE port at Kotto**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm` and run:
+```
+show interfaces status
+show cdp neighbors
+show run | section interface
+```
+Identify the physical port connected to ABN's CE device at Kotto.
+
+---
+
+### Task 2: Hub ASR — Build Bridge-Domain 1630
+
+**Purpose:** Configure the CE-facing attachment circuit using the EFP service-instance model, and build bridge-domain 1630 with all three spoke pseudowires as members.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm` and enter config mode:
+```
+conf t
+interface GigabitEthernet0/0/5
+ no shutdown
+ service instance 1630 ethernet
+  encapsulation dot1q 1630
+  rewrite ingress tag pop 1 symmetric
+  bridge-domain 1630
+ exit
+exit
+bridge-domain 1630
+ member GigabitEthernet0/0/5 service-instance 1630
+ member 10.22.255.253 1630 encapsulation mpls
+ member 10.22.255.252 1630 encapsulation mpls
+ member 10.22.255.251 1630 encapsulation mpls
+end
+```
+
+- [ ] **Step 2: Verify bridge-domain is built**
+
+```
+show bridge-domain 1630
+```
+Expected: bridge-domain 1630 shown with `GigabitEthernet0/0/5 service-instance 1630` as AC member, and three pseudowire members (10.22.255.253, 10.22.255.252, 10.22.255.251 — all VC 1630). All PWs will show `DOWN` at this stage — expected.
+
+- [ ] **Step 3: Verify pseudowire signalling has started**
+
+```
+show mpls l2transport vc
+```
+Expected: three entries for VC 1630, all in `DOWN` state with local label assigned. If no entries appear, confirm `mpls ldp discovery targeted-hello accept` is present (`show run | include targeted`).
+
+- [ ] **Step 4: Save config**
+
+```
+write memory
+```
+
+---
+
+### Task 3: Deido C9300 — Configure VLAN 1630 and xconnect
+
+**Purpose:** Create VLAN 1630, configure the SVI xconnect to the hub on VC 1630, and assign the CE-facing access port.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm` and enter config mode. Replace `GigabitEthernet1/0/23` with the actual CE port identified in Task 1 Step 3:
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+```
+
+- [ ] **Step 2: Verify xconnect is up on Deido**
+
+```
+show mpls l2transport vc
+```
+Expected: one entry — peer 10.22.255.254, VC 1630, state `UP`. If state is `DOWN`, check:
+1. `show mpls ldp neighbor` — confirm 10.22.255.254 is present as a targeted-LDP neighbor
+2. `show mpls ldp discovery` — confirm targeted hello is being sent to 10.22.255.254
+
+- [ ] **Step 3: Verify hub sees Deido VC as UP**
+
+On hub ASR:
+```
+show mpls l2transport vc
+```
+Expected: VC 1630 toward 10.22.255.253 shows `UP`.
+
+- [ ] **Step 4: Save config**
+
+On Deido:
+```
+write memory
+```
+
+---
+
+### Task 4: Bonapriso C9300 — Configure VLAN 1630 and xconnect
+
+**Purpose:** Create VLAN 1630, configure the SVI xconnect to the hub on VC 1630, and assign the CE-facing access port.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm` and enter config mode. Replace `GigabitEthernet1/0/23` with the actual CE port identified in Task 1 Step 4:
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+```
+
+- [ ] **Step 2: Verify xconnect is up on Bonapriso**
+
+```
+show mpls l2transport vc
+```
+Expected: one entry — peer 10.22.255.254, VC 1630, state `UP`. If state is `DOWN`, check:
+1. `show mpls ldp neighbor` — confirm 10.22.255.254 is present as a targeted-LDP neighbor
+2. `show mpls ldp discovery` — confirm targeted hello is being sent to 10.22.255.254
+
+- [ ] **Step 3: Verify hub sees Bonapriso VC as UP**
+
+On hub ASR:
+```
+show mpls l2transport vc
+```
+Expected: VC 1630 toward 10.22.255.252 shows `UP`.
+
+- [ ] **Step 4: Save config**
+
+On Bonapriso:
+```
+write memory
+```
+
+---
+
+### Task 5: Kotto C9300 — Configure VLAN 1630 and xconnect
+
+**Purpose:** Create VLAN 1630, configure the SVI xconnect to the hub on VC 1630, and assign the CE-facing access port.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm` and enter config mode. Replace `GigabitEthernet1/0/23` with the actual CE port identified in Task 1 Step 5:
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+```
+
+- [ ] **Step 2: Verify xconnect is up on Kotto**
+
+```
+show mpls l2transport vc
+```
+Expected: one entry — peer 10.22.255.254, VC 1630, state `UP`. If state is `DOWN`, check:
+1. `show mpls ldp neighbor` — confirm 10.22.255.254 is present as a targeted-LDP neighbor
+2. `show mpls ldp discovery` — confirm targeted hello is being sent to 10.22.255.254
+
+- [ ] **Step 3: Verify hub sees all three VCs as UP**
+
+On hub ASR:
+```
+show mpls l2transport vc
+show bridge-domain 1630
+```
+Expected: all three VC 1630 entries (10.22.255.253, 10.22.255.252, 10.22.255.251) show `UP`. Bridge-domain 1630 shows AC and all three PW members as `UP`.
+
+- [ ] **Step 4: Save config**
+
+On Kotto:
+```
+write memory
+```
+
+---
+
+### Task 6: End-to-End Verification
+
+**Purpose:** Confirm the data plane is forwarding across all four sites.
+
+- [ ] **Step 1: Check bridge-domain detail on hub**
+
+On hub ASR:
+```
+show bridge-domain 1630 detail
+```
+Expected: AC (`GigabitEthernet0/0/5 service-instance 1630`) and all three PWs shown as UP. MAC address table may be empty if no CE traffic has flowed yet — normal.
+
+- [ ] **Step 2: Generate test traffic (if CE is accessible)**
+
+If a CE device is reachable on VLAN 1630 at any site, ping across sites to generate MAC learning:
+```
+ping <ip-of-CE-at-other-site>
+```
+Then re-check:
+```
+show mac address-table bridge-domain 1630
+```
+Expected: MAC addresses from at least two sites visible.
+
+- [ ] **Step 3: Confirm Gi0/0/5 physical status**
+
+On hub ASR:
+```
+show interface GigabitEthernet0/0/5
+```
+If output shows `GigabitEthernet0/0/5 is down, line protocol is down` — the physical link to the Akwa CE switch has not been brought up yet. The L2VPN config is correct; the service activates once the physical is restored.
+
+- [ ] **Step 4: Save final running configs to project files**
+
+SSH to each device and capture `show run`, saving to:
+- `cmr-dla-akw-mpls-asr01-post-abn-vpls-change.txt`
+- `cmr-dla-dei-mpls-sw01-post-abn-vpls-change.txt`
+- `cmr-dla-bpi-mpls-sw01-post-abn-vpls-change.txt`
+- `cmr-dla-kot-mpls-sw01-post-abn-vpls-change.txt`
+
+---
+
+### Task 7: Rollback (Execute Only If Needed)
+
+**Purpose:** Restore pre-change state if any step fails unrecoverably.
+
+- [ ] **Deido rollback**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+conf t
+interface Vlan1630
+ no xconnect 10.22.255.254 1630 encapsulation mpls
+no interface Vlan1630
+no vlan 1630
+end
+write memory
+```
+
+- [ ] **Bonapriso rollback**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+conf t
+interface Vlan1630
+ no xconnect 10.22.255.254 1630 encapsulation mpls
+no interface Vlan1630
+no vlan 1630
+end
+write memory
+```
+
+- [ ] **Kotto rollback**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm`:
+```
+conf t
+interface Vlan1630
+ no xconnect 10.22.255.254 1630 encapsulation mpls
+no interface Vlan1630
+no vlan 1630
+end
+write memory
+```
+
+- [ ] **Hub rollback**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm`:
+```
+conf t
+no bridge-domain 1630
+interface GigabitEthernet0/0/5
+ no service instance 1630 ethernet
+end
+write memory
+```

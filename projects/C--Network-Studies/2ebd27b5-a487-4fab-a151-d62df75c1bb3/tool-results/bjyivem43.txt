@@ -1,0 +1,2731 @@
+Pages: 19
+--- Page: SWE-PHY-NET-DES
+Shape: SWECOM CORE & DISTRIBUTION NETWORK EXISTING PHYSICAL SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: ISR Router | Style: Text Only
+Shape: BRAS Device | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM CORE DISTRIBUTION NETWORK EXISTING PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te0/0/0 | Style: Text Only
+Shape: Port31 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Port32 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: FORTIGATE-CORE | Style: Text Only
+Shape: CORE-SWITCH-AKWA | Style: Text Only
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: BRAS-PPPOE | Style: Text Only
+Shape: BRAS-CORP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SW-AKWA-DIST_2 | Style: Text Only
+Shape: G1/0/14 | Style: Text Only
+Shape: G2/0/38 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/22 | Style: Text Only
+Shape: G2/0/22 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Port20 | Style: Text Only
+Shape: Port21 | Style: Text Only
+Shape: G2/0/33 | Style: Text Only
+Shape: G2/0/41 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G0/0/0 | Style: Text Only
+Shape: G0/0/3 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: ETHER3 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: ETHER10 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: ETHER5 | Style: Text Only
+Shape: G2/0/10 | Style: Text Only
+Shape: ETHER8 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_old_3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_BONAPRISO | Style: Text Only
+Shape: SWITCH_DEIDO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: MIKROTIK-AKWA-MPLS-TEST1 | Style: Text Only
+Shape: MIKROTIK-AKWA-MPLS-TEST2 | Style: Text Only
+Shape: MIKROTIK-AKWA-XX | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/26 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G2/0/25 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te3/0/1 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape: SWECOM_MTN-SWITCH | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/11 | Style: Text Only
+Shape: EHTER 3 | Style: Text Only
+Shape: EHTER 7 | Style: Text Only
+Shape: EHTER 5 | Style: Text Only
+Shape: EHTER 1 | Style: Text Only
+Shape: GE 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_KUMBA | Style: Text Only
+Shape: SWITCH_ESSENGE | Style: Text Only
+Shape: G2/0/3 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G2/0/27 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_MAETURE | Style: Text Only
+Shape: SWITCH_KOTTO | Style: Text Only
+Shape: SWITCH_BONABERI_1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_TERMINUS_ST_MICHEL | Style: Text Only
+Shape: SWITCH_MALANGE | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G3/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G3/0/1 | Style: Text Only
+Shape: F0/1 | Style: Text Only
+Shape: OLD_SWITCH_DEIDO | Style: Text Only
+Shape: G3/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te3/0/2 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te2/0/2 | Style: Text Only
+Shape: Te2/0/2 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: SWITCH_YOUPWE | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_ENEO_NDOKOTI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G3/0/20 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/12 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/6 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_NYALLA | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_YASSA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/7 | Style: Text Only
+Shape: G0/3 | Style: Text Only
+Shape: G0/4 | Style: Text Only
+Shape: G2/0/6 | Style: Text Only
+Shape: G0/5 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: G2/0/23 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_BONABERI_2 | Style: Text Only
+Shape: SWITCH_BONABERI_3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/3 | Style: Text Only
+Shape: G0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_NDOGPASSI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/3 | Style: Text Only
+Shape: G2/0/24 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G0/6 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G1/0/2 | Style: Text Only
+Shape: CORE_SWITCH_YDE | Style: Text Only
+Shape: SWITCH_7NEWS | Style: Text Only
+Shape: SWITCH_ELIG-ESSONO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G2/0/7 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape: G1/0/15 | Style: Text Only
+Shape: BRAS_YDE_WAN | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/2 | Style: Text Only
+Shape: G1/0/18 | Style: Text Only
+Shape: G1/0/21 | Style: Text Only
+Shape: SWITCH_BUEA | Style: Text Only
+Shape: SWITCH_TIKO | Style: Text Only
+Shape: SWITCH_MUTENGENE | Style: Text Only
+Shape: SWITCH_LIMBE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape: G2/0/24 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/3 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G1/0/24 | Style: Text Only
+Shape: G1/0/13 | Style: Text Only
+Shape: Fa1/0/23 | Style: Text Only
+Shape: G1/0/6 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G2/0/1 | Style: Text Only
+Shape: G1/0/15 | Style: Text Only
+--- Page: SWE-L2-POP-DES
+Shape: SWECOM CORE & DISTRIBUTION NETWORK EXISTING PHYSICAL SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: ISR Router | Style: Text Only
+Shape: BRAS Device | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM CORE DISTRIBUTION NETWORK EXISTING PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SW-AKWA-DIST_2 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_old_3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_BONAPRISO | Style: Text Only
+Shape: SWITCH_DEIDO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G2/0/26 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G2/0/25 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te3/0/1 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape: SWECOM_MTN-SWITCH | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_KUMBA | Style: Text Only
+Shape: SWITCH_ESSENGE | Style: Text Only
+Shape: G2/0/3 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G2/0/27 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_MAETURE | Style: Text Only
+Shape: SWITCH_KOTTO | Style: Text Only
+Shape: SWITCH_BONABERI_1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_TERMINUS_ST_MICHEL | Style: Text Only
+Shape: SWITCH_MALANGE | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G3/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G3/0/1 | Style: Text Only
+Shape: F0/1 | Style: Text Only
+Shape: OLD_SWITCH_DEIDO | Style: Text Only
+Shape: G3/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te3/0/2 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te2/0/2 | Style: Text Only
+Shape: Te2/0/2 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: SWITCH_YOUPWE | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_ENEO_NDOKOTI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G3/0/20 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te1/0/2 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/12 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/6 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_NYALLA | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_YASSA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/7 | Style: Text Only
+Shape: G0/3 | Style: Text Only
+Shape: G0/4 | Style: Text Only
+Shape: G2/0/6 | Style: Text Only
+Shape: G0/5 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/3 | Style: Text Only
+Shape: G2/0/23 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_BONABERI_2 | Style: Text Only
+Shape: SWITCH_BONABERI_3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/3 | Style: Text Only
+Shape: G0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_NDOGPASSI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/3 | Style: Text Only
+Shape: G2/0/24 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G0/6 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: CORE_SWITCH_YDE | Style: Text Only
+Shape: SWITCH_7NEWS | Style: Text Only
+Shape: SWITCH_ELIG-ESSONO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G1/0/10 | Style: Text Only
+Shape: G1/0/15 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/2 | Style: Text Only
+Shape: G1/0/18 | Style: Text Only
+Shape: G1/0/21 | Style: Text Only
+Shape: SWITCH_BUEA | Style: Text Only
+Shape: SWITCH_TIKO | Style: Text Only
+Shape: SWITCH_MUTENGENE | Style: Text Only
+Shape: SWITCH_LIMBE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape: G2/0/24 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/3 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/21 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G1/0/24 | Style: Text Only
+Shape: G1/0/13 | Style: Text Only
+Shape: Fa1/0/23 | Style: Text Only
+Shape: G1/0/6 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/1 | Style: Text Only
+Shape: G1/0/15 | Style: Text Only
+--- Page: SWE-HLD
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWECOM EXISTING POP NETWOR HIGH LEVEL DESIGN | Style: Net Normal
+Shape:  | Style: Basic
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM POP EXISTING NETWORK HIGH LEVEL DESIGN | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SW-AKWA-DIST_2 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_old_3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_BONAPRISO | Style: Text Only
+Shape: SWITCH_DEIDO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWECOM_MTN-SWITCH | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_KUMBA | Style: Text Only
+Shape: SWITCH_ESSENGUE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH_MAETURE | Style: Text Only
+Shape: SWITCH_KOTTO | Style: Text Only
+Shape: SWITCH_BONABERI_1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_TERMINUS_ST_MICHEL | Style: Text Only
+Shape: SWITCH_MALANGE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: OLD_SWITCH_DEIDO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH_YOUPWE | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_ENEO_NDOKOTI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_NYALLA | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH_YASSA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_BONABERI_2 | Style: Text Only
+Shape: SWITCH_BONABERI_3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SWITCH_NDOGPASSI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: CORE_SWITCH_YDE | Style: Text Only
+Shape: SWITCH_7NEWS | Style: Text Only
+Shape: SWITCH_ELIG-ESSONO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH_BUEA | Style: Text Only
+Shape: SWITCH_TIKO | Style: Text Only
+Shape: SWITCH_MUTENGENE | Style: Text Only
+Shape: SWITCH_LIMBE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: BUEA | Style: Text Only
+Shape: ESSENGUE | Style: Text Only
+Shape: BONABERI | Style: Text Only
+Shape: TIKO | Style: Text Only
+Shape: MUTENGENE | Style: Text Only
+Shape: LIMBE | Style: Text Only
+Shape: DLA AKWA | Style: Text Only
+Shape: KUMBA | Style: Text Only
+Shape: DLA GUCE | Style: Text Only
+Shape: DLA YOUPWE | Style: Text Only
+Shape: DLA BONAPRISO | Style: Text Only
+Shape: DLA TERMINUS ST MICHEL | Style: Text Only
+Shape: DLA DEIDO | Style: Text Only
+Shape: DLA KOTTO | Style: Text Only
+Shape: DLA NDOGPASSI | Style: Text Only
+Shape: YDE MVAN | Style: Text Only
+Shape: DLA YASSA | Style: Text Only
+Shape: DLA MALANGUE | Style: Text Only
+Shape: DLA NYALLA | Style: Text Only
+Shape: DLA ENEO NDOKOTTI | Style: Text Only
+Shape: YDE ELIG-ESSONO | Style: Text Only
+Shape: YDE 7NEWS | Style: Text Only
+Shape: DLA BONAMOUSSADI | Style: Text Only
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape: Town | Style: Text Only
+Shape: In Douala | Style: Text Only
+Shape: Town | Style: Text Only
+Shape: In Yaounde | Style: Text Only
+Shape: Town | Style: Text Only
+Shape: In South West | Style: Text Only
+Shape:  | Style: Net Normal
+--- Page: SWECOM-AKWA-CORE-PHY
+Shape: SWECOM AKWA EXISTING NETWORK PHYSICAL SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: ISR Router | Style: Text Only
+Shape: BRAS Device | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM AKWA EXISTING PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te0/0/0 | Style: Text Only
+Shape: Port31 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Port32 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: FORTIGATE-CORE | Style: Text Only
+Shape: CORE-SWITCH-AKWA | Style: Text Only
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: BRAS-PPPOE | Style: Text Only
+Shape: BRAS-CORP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SW-AKWA-DIST_2 | Style: Text Only
+Shape: G1/0/14 | Style: Text Only
+Shape: G2/0/38 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/22 | Style: Text Only
+Shape: G2/0/22 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Port20 | Style: Text Only
+Shape: Port21 | Style: Text Only
+Shape: G2/0/33 | Style: Text Only
+Shape: G2/0/41 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G0/0/0 | Style: Text Only
+Shape: G0/0/3 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: ETHER3 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: ETHER10 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: ETHER5 | Style: Text Only
+Shape: G2/0/10 | Style: Text Only
+Shape: ETHER8 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_old_3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: MIKROTIK-AKWA-MPLS-TEST1 | Style: Text Only
+Shape: MIKROTIK-AKWA-MPLS-TEST2 | Style: Text Only
+Shape: MIKROTIK-AKWA-XX | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/26 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G2/0/25 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape: SWECOM_MTN-SWITCH | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/11 | Style: Text Only
+Shape: EHTER 3 | Style: Text Only
+Shape: EHTER 7 | Style: Text Only
+Shape: EHTER 5 | Style: Text Only
+Shape: EHTER 1 | Style: Text Only
+Shape: GE 5 | Style: Text Only
+Shape:  | Style: None
+Shape: G2/0/28 | Style: Text Only
+Shape:  | Style: Net Normal
+--- Page: MPLS CLIENT ABN PRE
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: ABN INTERCO PRE-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: BRAS Device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: ABN PRE-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: ABN | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: ABN AKWA | Style: Text Only
+Shape: ABN BONAPRISO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: ABN BONABERI | Style: Text Only
+Shape: 172.22.34.139/29 | Style: Text Only
+Shape: Vlan403 | Style: Text Only
+Shape: Vlan403 | Style: Text Only
+Shape: 172.22.34.140/29 | Style: Text Only
+Shape: 172.22.34.138/29 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Router | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Router | Style: Text Only
+Shape: OLT-BONABERI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan403 | Style: Text Only
+Shape: OLT-BONAPRISO | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+--- Page: MPLS FORCE TYRE PRE
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: FORCE TYRE INTERCO PRE-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: Optical Transmission Device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: FORCE TYRE PRE-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: FORCE TYRE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: FORCE TYRE AKWA | Style: Text Only
+Shape: FORCE TYRE GUCE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape: Vlan403 | Style: Text Only
+Shape: 172.22.33.35/29 | Style: Text Only
+Shape: 172.22.33.34/29 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Switch | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan403 | Style: Text Only
+Shape: OLT-GUCE | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+--- Page: MPLS SORESTO PRE
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SORESTO INTERCO PRE-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: Optical Transmission Device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SORESTO PRE-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: SORESTO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SORESTO BONAPRISO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape: 172.22.33.130/29 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Switch | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan403 | Style: Text Only
+Shape: OLT-BONAPRISO | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan403 | Style: Text Only
+Shape: 172.22.33.131/29 | Style: Text Only
+Shape: SORESTO YOUPWE | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+--- Page: MPLS SORESTO POST
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SORESTO INTERCO POST-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: Optical Transmission Device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SORESTO POST-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: SORESTO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SORESTO BONAPRISO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape: 192.168.22.22/30 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Switch | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan1632 | Style: Text Only
+Shape: OLT-BONAPRISO | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan1632 | Style: Text Only
+Shape: SORESTO YOUPWE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: 192.168.22.21/30 | Style: Text Only
+Shape: 192.168.22.26/30 | Style: Text Only
+Shape: 192.168.22.25/30 | Style: Text Only
+Shape:  | Style: Connector
+Shape: MPLS Path | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+--- Page: MPLS FORCE TYRE POST
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: FORCE TYRE INTERCO POST-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: Optical Transmission Device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: FORCE TYRE POST-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: FORCE TYRE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: FORCE TYRE AKWA | Style: Text Only
+Shape: FORCE TYRE GUCE | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape: Vlan1631 | Style: Text Only
+Shape: 192.168.22.14/30 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Switch | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan1631 | Style: Text Only
+Shape: OLT-GUCE | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH GUCE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape:  | Style: None
+Shape: 192.168.22.13/30 | Style: Text Only
+Shape: 192.168.22.18/30 | Style: Text Only
+Shape: 192.168.22.17/30 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: MPLS Path | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+Shape:  | Style: Net Normal
+--- Page: MPLS ABN POST
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: ABN INTERCO POST-MIGRATION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: CE Router | Style: Text Only
+Shape: Optical Transmission device | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: ABN POST-MIGRATION SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: ABN | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: SW_AKWA_Dist_2 | Style: Text Only
+Shape: SW_AKWA-DIST | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-BONAPRISO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape:  | Style: None
+Shape: SWITCH-KOTTO | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/4 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: ABN AKWA | Style: Text Only
+Shape: ABN BONAPRISO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH-BONABERI I | Style: Text Only
+Shape: SWITCH-BONABERI II | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: ABN BONABERI | Style: Text Only
+Shape: 192.168.22.6/30 | Style: Text Only
+Shape: Vlan1630 | Style: Text Only
+Shape: Vlan1630 | Style: Text Only
+Shape: 192.168.22.10/30 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: L3 Switch | Style: Text Only
+Shape:  | Style: None
+Shape: L2 Switch | Style: Text Only
+Shape: OLT-BONABERI | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan403 | Style: Text Only
+Shape: OLT-BONAPRISO | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: ETHER 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH-MPLS- KOTTO | Style: Text Only
+Shape: SWITCH-MPLS-DEIDO | Style: Text Only
+Shape: SWITCH-MPLS- BONAPRISO | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/24 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: 192.168.22.5/30 | Style: Text Only
+Shape: 192.168.22.2/30 | Style: Text Only
+Shape: 192.168.22.1/30 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: 192.168.22.9/30 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: MPLS Path | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10G Ring | Style: Text Only
+--- Page: SWECOM TRANSMISSION
+Shape:  | Style: Net Normal
+Shape: SWECOM DOUALA EXISTING TRANSMISSION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: L2 Switch | Style: Text Only
+Shape: Cisco Core Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM DOUALA EXISTING TRANSMISSION PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/0/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Malangue 9200 | Style: Text Only
+Shape: Kotto 9200 | Style: Text Only
+Shape: Deido 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: ENEO 9200 | Style: Text Only
+Shape: Terminus 9200 | Style: Text Only
+Shape: Bonapriso 9200 | Style: Text Only
+Shape: Akwa 9300 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: PAD 9200 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Bonaberi I 9200 | Style: Text Only
+Shape: Bonaberi II 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Bonaberi III 9200 | Style: Text Only
+Shape: Bikoko 9200 | Style: Text Only
+Shape: Yato 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Onj 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Bonanjo II 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Bonamoussadi 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Logpom 9200 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Nyalla 9200 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Yassa 9200 | Style: Text Only
+Shape: Village 9200 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/2 | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10 G Ethernet Ring | Style: Text Only
+Shape:  | Style: None
+--- Page: SWECOM MPLSNEW
+Shape:  | Style: Net Normal
+Shape: SWECOM DOUALA EXISTING TRANSMISSION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: L2 Switch | Style: Text Only
+Shape: L3 Switch | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM DOUALA EXISTING TRANSMISSION PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Malangue 9200 | Style: Text Only
+Shape: Kotto 9200 | Style: Text Only
+Shape: Switch-Deido 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: ENEO 9200 | Style: Text Only
+Shape: Terminus 9200 | Style: Text Only
+Shape: Bonapriso 9200 | Style: Text Only
+Shape: Switch-Akwa-Dist 9300 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: GUCE 3750 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Bonaberi I 3750 | Style: Text Only
+Shape: Bonaberi II 3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Bonaberi III 2960 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: SW-Akwa-Dist2 3850 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Ndogpassi 3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Bonamoussadi 3750 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Yassa 3750 | Style: Text Only
+Shape: Nyalla 2960 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Te1/0/2 | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10 G Ethernet Ring | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Deido 9300 | Style: Text Only
+Shape: Terminus 9300 | Style: Text Only
+Shape: Bonapriso 9300 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/1/4 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Kotto 9300 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/1/3 | Style: Text Only
+Shape: G0/4 | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape: G2/0/23 | Style: Text Only
+Shape: G2/0/24 | Style: Text Only
+Shape: G2/0/3 | Style: Text Only
+Shape: G0/3 | Style: Text Only
+Shape: G2/0/7 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Kotto 3850 | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape: Te1/1/4 | Style: Text Only
+Shape:  | Style: None
+Shape: Switch-Deido 2960 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/1 | Style: Text Only
+Shape: Fa 0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: YOUPWE 3850 | Style: Text Only
+Shape: G1/0/12 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te2/1/4 | Style: Text Only
+Shape: G2/0/28 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G2/0/21 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: G2/0/26 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: SW-Akwa-old | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te2/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Core-Switch-Akwa-9300 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/4 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/3 | Style: Text Only
+Shape: G0/1 | Style: Text Only
+Shape: G1/0/1 | Style: Text Only
+Shape: G0/6 | Style: Text Only
+--- Page: Page-7
+Shape:  | Style: Net Normal
+Shape: SWECOM DOUALA EXISTING TRANSMISSION SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: L2 Switch | Style: Text Only
+Shape: L3 Switch | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM DOUALA EXISTING TRANSMISSION PHYSICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/0/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Malangue 9200 | Style: Text Only
+Shape: Kotto 9200 | Style: Text Only
+Shape: Switch-Deido 9200 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: ENEO 9200 | Style: Text Only
+Shape: Terminus 9200 | Style: Text Only
+Shape: Bonapriso 9200 | Style: Text Only
+Shape: Switch-Akwa-Dist 9300 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Te1/0/2 | Style: Text Only
+Shape:  | Style: Connector
+Shape: 10 G Ethernet Ring | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Cmr-dla-dei-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Cmr-dla-ter-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Cmr-dla-bpi-mpls-sw01.swecom.cm | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/1/4 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Cmr-dla-kot-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te0/0/1 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/2 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape: Te1/1/1 | Style: Text Only
+Shape:  | Style: None
+Shape: ASR 1001-MPLS | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+Shape: Trunk (230-240) | Style: Text Only
+--- Page: SWECOM-AKW-CORE-LOGI
+Shape: SWECOM AKWA EXISTING CORE & DISTRIBUTION LOGICAL SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: ISR Router | Style: Text Only
+Shape: BRAS Device | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM AKWA EXISTING CORE & DIST LOGICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te0/0/0 | Style: Text Only
+Shape: Port31 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Port32 | Style: Text Only
+Shape: Te1/1/3 | Style: Text Only
+Shape: FORTIGATE-CORE | Style: Text Only
+Shape: CORE-SWITCH-AKWA | Style: Text Only
+Shape: DOUALA-IGW | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: BRAS-PPPOE | Style: Text Only
+Shape: BRAS-CORP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SW-AKWA-DIST_2 | Style: Text Only
+Shape: G1/0/14 | Style: Text Only
+Shape: G2/0/38 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/22 | Style: Text Only
+Shape: G2/0/22 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Port20 | Style: Text Only
+Shape: Port22 | Style: Text Only
+Shape: G2/0/33 | Style: Text Only
+Shape: G2/0/41 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: G0/0/0 | Style: Text Only
+Shape: G0/0/3 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: SFP1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: ETHER3 | Style: Text Only
+Shape: G1/0/6 | Style: Text Only
+Shape: ETHER10 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: ETHER5 | Style: Text Only
+Shape: G2/0/10 | Style: Text Only
+Shape: ETHER8 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_old_3750 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: MIKROTIK-AKWA-MPLS-TEST1 | Style: Text Only
+Shape: MIKROTIK-AKWA-MPLS-TEST2 | Style: Text Only
+Shape: MIKROTIK-AKWA-CAMTEL | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: OLT-AKWA | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G2/0/25 | Style: Text Only
+Shape: G2/0/1 | Style: Text Only
+Shape: G2/0/2 | Style: Text Only
+Shape: G2/0/26 | Style: Text Only
+Shape: G2/0/4 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Te1/0/1 | Style: Text Only
+Shape: Te2/0/1 | Style: Text Only
+Shape: SWECOM_MTN-SWITCH | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: G1/0/1 | Style: Text Only
+Shape: G1/0/2 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: G1/0/11 | Style: Text Only
+Shape: EHTER 3 | Style: Text Only
+Shape: EHTER 7 | Style: Text Only
+Shape: EHTER 5 | Style: Text Only
+Shape: EHTER 1 | Style: Text Only
+Shape: GE 5 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: 102.132.16.36/30 | Style: Text Only
+Shape: .38 | Style: Text Only
+Shape: .37 | Style: Text Only
+Shape: 102.132.16.40/30 | Style: Text Only
+Shape: .41 | Style: Text Only
+Shape: .42 | Style: Text Only
+Shape: 102.132.16.44/30 | Style: Text Only
+Shape: .45 | Style: Text Only
+Shape: .46 | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Vlan57 | Style: Text Only
+Shape: Vlan57 | Style: Text Only
+Shape: Vlan57 | Style: Text Only
+Shape: Vlan57 | Style: Text Only
+Shape: Vlan129 | Style: Text Only
+Shape: 172.22.255.254/24 | Style: Text Only
+Shape: 172.22.255.254/24 | Style: Text Only
+Shape: Vlan219 | Style: Text Only
+Shape: Vlan135 | Style: Text Only
+Shape: 172.22.255.212/24 | Style: Text Only
+Shape: 102.132.16.46/30 | Style: Text Only
+Shape: 102.132.16.42/30 | Style: Text Only
+Shape: Vlan2979 | Style: Text Only
+Shape: Vlan310 | Style: Text Only
+Shape: Vlan 57: 172.22.255.122/24 | Style: Text Only
+Shape: Vlan 57: 172.22.255.113/24 | Style: Text Only
+Shape: Vlan 8: 10.91.0.1/23 | Style: Text Only
+Shape: Vlan 57: 172.22.255.113/24 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Vlan100 | Style: Text Only
+Shape: Vlan8 | Style: Text Only
+Shape: Vlan 100: 102.132.19.74/30 | Style: Text Only
+Shape: MIKROTIK-AKWA-LAN-WIFI | Style: Text Only
+Shape: G2/0/3 | Style: Text Only
+Shape: G2/0/36 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Vlan6 | Style: Text Only
+Shape: G2/0/39 | Style: Text Only
+Shape: Vlan 6: 192.168.10.42/30 | Style: Text Only
+Shape: Vlan2647 | Style: Text Only
+Shape: 169.255.7.36/30 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: ETHER10 | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: .37 | Style: Text Only
+Shape: .38 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Vlan310 | Style: Text Only
+Shape: G2/0/40 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CAMTEL IPT?750Mbps | Style: Text Only
+Shape: CAMTELMedia Converter | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Vlan129 | Style: Text Only
+Shape: Vlan2979 | Style: Text Only
+Shape: MTN IPT?400Mbps | Style: Text Only
+Shape: BTMEDIA IPT?600Mbps | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: 41.205.5.0/29 | Style: Text Only
+Shape: .2 | Style: Text Only
+Shape: .3 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: 129.0.69.0/30 | Style: Text Only
+Shape: .2 | Style: Text Only
+Shape: .1 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: 195.24.212.164/30 | Style: Text Only
+Shape: .165 | Style: Text Only
+Shape: .166 | Style: Text Only
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape: CAMTEL IPT | Style: Text Only
+Shape: BTMEDIA IPT | Style: Text Only
+Shape: MTN IPT | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: ETHER4 | Style: Text Only
+Shape: G1/0/10 | Style: Text Only
+Shape: Trunk | Style: Text Only
+--- Page: MPLS DLA SR SWECM
+Shape: SWECOM MPLS LOGICAL SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: L3 Core Switch | Style: Text Only
+Shape: ASR Core Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Inter link | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM LOGICAL SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Te1/1/1.234 | Style: Text Only
+Shape: Cmr-dla-dei-mpls-sw01.swecom.cm | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Lo 2: 10.22.255.254/32 | Style: Text Only
+Shape: 10.22.45.0/30 | Style: Text Only
+Shape: .2 | Style: Text Only
+Shape:  | Style: Connector
+Shape: Planned link | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: Cmr-dla-kot-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Cmr-dla-ter-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Cmr-dla-bpi-mpls-sw01.swecom.cm | Style: Text Only
+Shape: Cmr-dla-akw-mpls-asr02.swecom.cm | Style: Text Only
+Shape: Cmr-yde-eli-mpls-asr01.swecom.cm | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Lo 1: 10.22.255.252/32 | Style: Text Only
+Shape: Lo 1: 10.22.255.253/32 | Style: Text Only
+Shape: .1 | Style: Text Only
+Shape: Te0/0/1.230 | Style: Text Only
+Shape: Te1/1/1.230 | Style: Text Only
+Shape: Lo 1: 10.22.255.251/32 | Style: Text Only
+Shape: Lo 1: 10.22.255.250/32 | Style: Text Only
+Shape: Lo 1: 10.25.255.254/32 | Style: Text Only
+Shape: 10.22.45.4/30 | Style: Text Only
+Shape: 10.22.45.32/30 | Style: Text Only
+Shape: 10.22.45.24/30 | Style: Text Only
+Shape: 10.22.45.20/30 | Style: Text Only
+Shape: 10.22.45.36/30 | Style: Text Only
+Shape: 10.22.45.8/30 | Style: Text Only
+Shape: 10.22.45.28/30 | Style: Text Only
+Shape: 10.22.45.16/30 | Style: Text Only
+Shape: 10.22.45.12/30 | Style: Text Only
+Shape: .9 | Style: Text Only
+Shape: .13 | Style: Text Only
+Shape: .5 | Style: Text Only
+Shape: .17 | Style: Text Only
+Shape: .25 | Style: Text Only
+Shape: .21 | Style: Text Only
+Shape: 10.22.45.40/30 | Style: Text Only
+Shape: .41 | Style: Text Only
+Shape: .42 | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: Trunk | Style: Text Only
+Shape: .22 | Style: Text Only
+Shape: .10 | Style: Text Only
+Shape: .30 | Style: Text Only
+Shape: .37 | Style: Text Only
+Shape: .38 | Style: Text Only
+Shape: .26 | Style: Text Only
+Shape: .14 | Style: Text Only
+Shape: .34 | Style: Text Only
+Shape: .33 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape: Future connection Link | Style: Text Only
+Shape: Te0/0/1.232 | Style: Text Only
+Shape: Te0/0/1.233 | Style: Text Only
+Shape: Te0/0/1.231 | Style: Text Only
+Shape: Te1/1/1.234 | Style: Text Only
+Shape: .6 | Style: Text Only
+Shape: .18 | Style: Text Only
+Shape: .29 | Style: Text Only
+Shape: Te1/1/1.235 | Style: Text Only
+Shape: Te1/1/1.236 | Style: Text Only
+Shape: G1/0/1.235 | Style: Text Only
+Shape: G1/0/1.232 | Style: Text Only
+Shape: G1/0/1.236 | Style: Text Only
+Shape: G1/0/1.233 | Style: Text Only
+Shape: G1/0/1.239 | Style: Text Only
+Shape: G1/0/1.239 | Style: Text Only
+Shape: G1/0/1.237 | Style: Text Only
+Shape: Te1/1/1.237 | Style: Text Only
+Shape: Te1/1/1.231 | Style: Text Only
+Shape: G1/0/1.238 | Style: Text Only
+Shape: Te1/1/1.238 | Style: Text Only
+Shape: Te0/0/1.240 | Style: Text Only
+--- Page: SWE-EXI-HLD
+Shape: SWECOM EXISTING HLD | Style: Net Normal
+Shape:  | Style: Basic
+Shape: BRAS Router | Style: Text Only
+Shape: Media Converter | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM EXISTING HIGH LEVEL DESIGN | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape: CAMTEL IPT | Style: Text Only
+Shape: BTMEDIA IPT | Style: Text Only
+Shape: MTN IPT | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CAMTEL IPT | Style: Text Only
+Shape: BTMEDIA IPT | Style: Text Only
+Shape: MTN IPT | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Camtel Media Converter | Style: Text Only
+Shape: Fortigate 800 Firewall | Style: Text Only
+Shape: Douala_IGW | Style: Text Only
+Shape: CORE-SWITCH-AKWA | Style: Text Only
+Shape: SWITCH DEIDO | Style: Text Only
+Shape: OLT DEIDO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: BRAS CORP | Style: Text Only
+Shape: BRAS PPPOE | Style: Text Only
+Shape: HEADQUARTER AKWA | Style: Text Only
+Shape: DEIDO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH KOTTO | Style: Text Only
+Shape: OLT KOTTO | Style: Text Only
+Shape: KOTTO | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH MVAN YDE | Style: Text Only
+Shape: OLT MVAN YDE | Style: Text Only
+Shape: YAOUNDE MVAN | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: SWITCH_AKWA_OLD_3750 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH | Style: Text Only
+Shape:  | Style: None
+Shape: Internet  | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: OLT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: L2 DLA-YDE | Style: Text Only
+Shape: L3 DLA-YDE | Style: Text Only
+Shape: SWECOM MTN SWITCH | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: L3 TUNNEL  DLA-YDE | Style: Text Only
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape: L2 MTN DLA-YDE | Style: Text Only
+Shape: L3 MTN DLA-YDE | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Indirect Link | Style: Text Only
+--- Page: SWE-TAR-HLD
+Shape: SWECOM TARGET HLD | Style: Net Normal
+Shape:  | Style: Basic
+Shape: BRAS Router | Style: Text Only
+Shape: Media Converter | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM TARGET MPLS INTERNET HIGH LEVEL DESIGN | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape: SAIL IPT | Style: Text Only
+Shape: MTN IPT | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: LIMBE POP | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: DOUALA AKWA POP | Style: Text Only
+Shape: DOUALA DEIDO POP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH | Style: Text Only
+Shape:  | Style: None
+Shape: Internet  | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: OLT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-LIM-TWN-P01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-INT-01 | Style: Text Only
+Shape: WACS-10G | Style: Text Only
+Shape:  | Style: None
+Shape: CMR-SWE-DOU-AKW-PE01 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: KRIBI POP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-KRI-TWN-P01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-INT-01 | Style: Text Only
+Shape: SAIL-2.5G | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-KRI-TWN-PE01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-SW01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-BRAS01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-PE01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-SW01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-BRAS01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-SW01 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-AKW-BR-CORP-01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-BR-PPPOE-01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-FW-01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: DLA KOTTO POP  | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: CMR-SWE-DOU-KOT-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-KOT-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-KOT-FW-01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-DEI-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-DEI-OLT01 | Style: Text Only
+Shape: CMR-SWE-DOU-DEI-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: DOUAL A BONAPRISO POP | Style: Text Only
+Shape:  | Style: None
+Shape: CMR-SWE-DOU-BNP-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-BNP-OLT01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: YDE MVAN POP | Style: Text Only
+Shape:  | Style: None
+Shape: CMR-SWE-YDE-MVA-SW01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-OLT01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-BRAS-01 | Style: Text Only
+Shape: CMR-SWE-DOU-BNP-PE01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-AKW-BM-01 | Style: Text Only
+Shape: CMR-SWE-DOU-KOT-BM-01 | Style: Text Only
+Shape:  | Style: None
+Shape: Bandwidth management  | Style: Text Only
+--- Page: SWE-TAR-HLD2
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWECOM TARGET HLD | Style: Net Normal
+Shape:  | Style: Basic
+Shape: BRAS Router | Style: Text Only
+Shape: Media Converter | Style: Text Only
+Shape: Core ISP Router | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM TARGET MPLS INTERNET HIGH LEVEL DESIGN | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape: Firewall | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape:  | Style: Connector
+Shape: SAIL IPT | Style: Text Only
+Shape: WACS IPT | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: LIMBE POP | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: DOUALA AKWA POP | Style: Text Only
+Shape: DOUALA DEIDO POP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: SWITCH | Style: Text Only
+Shape:  | Style: None
+Shape: Internet  | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: OLT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-LIM-TWN-P01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-INT-01 | Style: Text Only
+Shape: WACS-10G | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-PE01 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-LIM-TWN-PE01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-SW01 | Style: Text Only
+Shape: CMR-SWE-LIM-TWN-BRAS01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-SW01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-AKW-BR-CORP-01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-BR-PPPOE-01 | Style: Text Only
+Shape: CMR-SWE-DOU-AKW-FW-01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: DLA KOTTO POP  | Style: Text Only
+Shape:  | Style: None
+Shape: CMR-SWE-DOU-KOT-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-KOT-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-KOT-FW-01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-DEI-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-DEI-OLT01 | Style: Text Only
+Shape: CMR-SWE-DOU-DEI-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: DOUAL A BONAPRISO POP | Style: Text Only
+Shape: CMR-SWE-DOU-BNP-SW01 | Style: Text Only
+Shape: CMR-SWE-DOU-BNP-OLT01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: YDE MVAN POP | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-SW01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-OLT01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-BRAS-01 | Style: Text Only
+Shape: CMR-SWE-DOU-BNP-PE01 | Style: Text Only
+Shape: CMR-SWE-YDE-MVA-PE01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-AKW-BM-01 | Style: Text Only
+Shape: CMR-SWE-DOU-KOT-BM-01 | Style: Text Only
+Shape:  | Style: None
+Shape: Bandwidth management  | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: KRIBI POP | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-KRI-TWN-P01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-INT-01 | Style: Text Only
+Shape: SAIL-2.5G | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-KRI-TWN-PE01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-SW01 | Style: Text Only
+Shape: CMR-SWE-KRI-TWN-BRAS01 | Style: Text Only
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: CMR-SWE-DOU-MTN-SW01 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: CMR-SWE-DOU-MTN-P01 | Style: Text Only
+Shape: CMR-SWE-DOU-MTN-INT-01 | Style: Text Only
+Shape: BTMEDIA 600Mbps | Style: Text Only
+Shape:  | Style: Net Normal
+Shape: BTMEDIA IPT | Style: Text Only
+Shape: MTN SWITCH POP DOUALA | Style: Text Only
+Shape:  | Style: Net Normal
+--- Page: Phase I MPLS IP Transit
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: SWECOM MPLS IP TRANSIT PHASE I SOLUTION DIAGRAM | Style: Net Normal
+Shape:  | Style: Basic
+Shape: Cisco ASR 1002-X router | Style: Text Only
+Shape: Cisco 9300 Layer 3 Switch | Style: Text Only
+Shape:  | Style: Connector
+Shape: Ethernet cable | Style: Text Only
+Shape:  | Style: Connector
+Shape: TITLE: SWECOM MPLS IP TRANSIT PHASE I SOLUTION DIAGRAM | Style: Text Only
+Shape: DATE: ? | Style: Text Only
+Shape: CREATED BY: FORYOUNG EUSTACE  | Style: Text Only
+Shape: Version: 01 | Style: Text Only
+Shape: DESCRIPTION: ALL SERVICES | Style: Text Only
+Shape: LOCATION: DOUALA | Style: Text Only
+Shape: CLIENT: INTERNAL SWECOM | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: None
+Shape: Internet  | Style: Text Only
+Shape:  | Style: None
+Shape: Connection to Internet | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Cmr-dou-akw-ppe-01 | Style: Text Only
+Shape: Cmr-dou-akw-core-sw01 | Style: Text Only
+Shape: Cmr-dou-bps-core-sw01 | Style: Text Only
+Shape: Cmr-dou-bps-ppe-01 | Style: Text Only
+Shape: Cmr-dou-kto-core-sw01 | Style: Text Only
+Shape: Cmr-dou-kto-ppe-01 | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Connector
+Shape:  | Style: None
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape:  | Style: Net Normal
+Shape: Cmr-dou-akw-bras-corp-01 | Style: Text Only
+Shape: Cmr-dou-akw-bras-pppoe-01 | Style: Text Only
+Shape: CAMTEL IP TRANSIT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: BT MEDIA IP TRANSIT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: MTN IP TRANSIT | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: Net Normal
+Shape: Cmr-dou-akw-fw-01 | Style: Text Only
+Shape: SWECOM KOTTO | Style: Text Only
+Shape: SWECOM AKWA | Style: Text Only
+Shape: SWECOM BONAPRISO | Style: Text Only
+Shape:  | Style: None
+Shape:  | Style: None
+Shape: Mikrotik Router BRAS | Style: Text Only
+Shape: Fortigate Firewall | Style: Text Only

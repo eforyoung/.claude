@@ -1,0 +1,149 @@
+<mxfile host="Google Drive" modified="2026-04-29T00:00:00.000Z" agent="Mozilla/5.0" version="24.2.0" type="google">
+  <diagram name="Lab 6A - ACI Fabric" id="lab-6a">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title Block -->
+        <mxCell id="title-bg" value="" style="rectangle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="420" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="TITLE:       LAB 6A ACI FABRIC DESIGN" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="665" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="690" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="715" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="version" value="VERSION:     01" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="740" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc" value="DESCRIPTION: ACI fabric with APIC controller and policy infrastructure" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="765" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="location" value="LOCATION:    CCIE LAB" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="790" width="390" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- Control Plane -->
+        <mxCell id="ctrl-label" value="CONTROL PLANE (Policy)" style="text;fontSize=11;fontStyle=bold;align=center;fontColor=#F57C00;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- APIC Controller -->
+        <mxCell id="apic" value="APIC-CONTROLLER&#10;v5.2.x&#10;(Management)" style="shape=rectangle;fillColor=#FFD700;strokeColor=#F57C00;strokeWidth=2;fontColor=#000000;fontSize=9;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="70" width="120" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Plane -->
+        <mxCell id="data-label" value="FABRIC (Data Plane)" style="text;fontSize=11;fontStyle=bold;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine 1 -->
+        <mxCell id="aci-spine-1" value="ACI-SPINE-1&#10;Nexus 9000v&#10;(ACI Mode)" style="shape=rectangle;fillColor=#1F77B4;strokeColor=#0d47a1;strokeWidth=2;fontColor=#ffffff;fontSize=9;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine 2 -->
+        <mxCell id="aci-spine-2" value="ACI-SPINE-2&#10;Nexus 9000v&#10;(ACI Mode)" style="shape=rectangle;fillColor=#1F77B4;strokeColor=#0d47a1;strokeWidth=2;fontColor=#ffffff;fontSize=9;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="320" y="250" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf 1 -->
+        <mxCell id="aci-leaf-1" value="ACI-LEAF-1&#10;Nexus 9000v&#10;(ACI Mode)" style="shape=rectangle;fillColor=#2E86AB;strokeColor=#1a4d7a;strokeWidth=2;fontColor=#ffffff;fontSize=9;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf 2 -->
+        <mxCell id="aci-leaf-2" value="ACI-LEAF-2&#10;Nexus 9000v&#10;(ACI Mode)" style="shape=rectangle;fillColor=#2E86AB;strokeColor=#1a4d7a;strokeWidth=2;fontColor=#ffffff;fontSize=9;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="320" y="400" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- APIC to Spines (Management) -->
+        <mxCell id="apic-spine1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#FFD700;strokeWidth=2;dashed=1;" edge="1" parent="1" source="apic" target="aci-spine-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="apic-spine1-label" value="Management" style="text;fontSize=8;align=center;fontColor=#FFD700;" vertex="1" parent="1">
+          <mxGeometry x="110" y="170" width="60" height="15" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="apic-spine2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#FFD700;strokeWidth=2;dashed=1;" edge="1" parent="1" source="apic" target="aci-spine-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="apic-spine2-label" value="Management" style="text;fontSize=8;align=center;fontColor=#FFD700;" vertex="1" parent="1">
+          <mxGeometry x="310" y="170" width="60" height="15" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine to Leaf Links -->
+        <mxCell id="spine1-leaf1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="aci-spine-1" target="aci-leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine1-leaf1-label" value="Data Plane" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="50" height="15" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine1-leaf2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="aci-spine-1" target="aci-leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine2-leaf1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="aci-spine-2" target="aci-leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine2-leaf2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="aci-spine-2" target="aci-leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine2-leaf2-label" value="Data Plane" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="320" y="350" width="50" height="15" as="geometry"/>
+        </mxCell>
+
+        <!-- Endpoints/EPGs -->
+        <mxCell id="epg-label" value="ENDPOINT GROUPS (Tenants)" style="text;fontSize=10;fontStyle=bold;align=center;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="100" y="530" width="250" height="15" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="epg-1" value="TENANT-1&#10;EPG (VRF-1)" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="80" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="epg-2" value="TENANT-2&#10;EPG (VRF-2)" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="560" width="80" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf to EPG -->
+        <mxCell id="leaf1-epg1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="aci-leaf-1" target="epg-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leaf2-epg2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="aci-leaf-2" target="epg-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend-bg" value="" style="rectangle;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="650" width="280" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;fontSize=11;fontStyle=bold;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="660" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-apic" value="■ APIC Controller" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="690" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-spine" value="■ ACI Spine Routers" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="715" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-leaf" value="■ ACI Leaf Switches" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="740" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-epg" value="■ Endpoint Groups" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="765" width="250" height="18" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

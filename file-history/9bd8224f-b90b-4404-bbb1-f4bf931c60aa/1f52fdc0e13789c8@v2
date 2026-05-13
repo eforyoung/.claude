@@ -1,0 +1,22 @@
+import { Button } from '@/components/ui/Button'
+
+export function CtaBand({ locale }: { locale: string }) {
+  return (
+    <div className="bg-navy border-y border-teal/[0.15] px-14 py-20 flex items-center justify-between gap-10 relative overflow-hidden
+                    max-md:flex-col max-md:text-center max-md:px-5 max-md:py-14 max-md:gap-7">
+      <div className="absolute right-[-24px] top-[-36px] font-display font-black text-teal/[0.04] leading-none tracking-[-0.05em] pointer-events-none select-none"
+           style={{ fontSize: '180px' }}>
+        JENEUS
+      </div>
+      <h2 className="font-display font-extrabold max-w-[540px] leading-[1.18]"
+          style={{ fontSize: 'clamp(26px, 3vw, 40px)' }}>
+        Ready to build your{' '}
+        <span className="text-teal">intelligent infrastructure?</span>
+      </h2>
+      <Button href={`/${locale}/contact`} variant="primary"
+              className="shrink-0 text-[15px] px-9 py-4 max-md:w-full max-md:justify-center">
+        Start a Conversation
+      </Button>
+    </div>
+  )
+}

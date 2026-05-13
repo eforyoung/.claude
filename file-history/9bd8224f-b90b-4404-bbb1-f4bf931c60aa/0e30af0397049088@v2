@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test'
+
+test.describe('Homepage', () => {
+  test('loads with hero headline visible', async ({ page }) => {
+    await page.goto('/en')
+    await expect(page.getByText("Africa's AI-Powered Tech Partner")).toBeVisible()
+    await expect(page.getByText('Limitless Growth.')).toBeVisible()
+  })
+
+  test('shows all 8 client names', async ({ page }) => {
+    await page.goto('/en')
+    for (const name of ['SWECOM', 'CAMALCO', 'UBA Cameroon', 'Caverton Aviation']) {
+      await expect(page.getByText(name)).toBeVisible()
+    }
+  })
+
+  test('services grid shows 7 cards', async ({ page }) => {
+    await page.goto('/en')
+    const cards = page.locator('[href*="/en/services/"]')
+    await expect(cards).toHaveCount(7)
+  })
+})

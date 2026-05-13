@@ -1,0 +1,328 @@
+# SWECOM VXLAN EVPN-BGP Design — Client ABN L2 Connectivity
+
+**Date:** 2026-04-20
+**Scope:** Deploy EVPN-VXLAN L2 fabric across four MPLS PE sites (Akwa, Deido, Bonapriso, Kotto) to provide flat L2 connectivity for client ABN on subnet 192.168.10.0/24 using VLAN 1630 / VNI 11630.
+**Devices:** ASR 1001-X (Akwa hub), C9300-24T × 3 (Deido, Bonapriso, Kotto)
+
+---
+
+## 1. Architecture
+
+### Underlay
+Reuses the existing MPLS backbone. VTEP loopback addresses are already reachable via SR-MPLS. No new underlay configuration required.
+
+### Overlay Control Plane
+BGP EVPN (address-family `l2vpn evpn`) added to the existing iBGP full-mesh (AS 327820). All four PE devices participate. No Route Reflector — full-mesh between ASR (update-source Loopback2) and each C9300 (update-source Loopback1).
+
+### VXLAN Data Plane
+Each device runs an NVE interface sourced from its BGP loopback. Ingress replication is used for BUM traffic (no multicast in the MPLS underlay).
+
+### VLAN / VNI / EVI Mapping
+
+| Parameter | Value |
+|-----------|-------|
+| Client VLAN | 1630 |
+| VNI | 11630 |
+| EVI | 1630 (vlan-based) |
+| Route-Target (export + import) | 327820:1630 |
+
+### Route Distinguishers (per device)
+
+| Device | Loopback | RD |
+|--------|----------|----|
+| ASR 1001-X (Akwa) | Loopback2 — 10.22.255.254 | 10.22.255.254:1630 |
+| C9300 Deido | Loopback1 — 10.22.255.253 | 10.22.255.253:1630 |
+| C9300 Bonapriso | Loopback1 — 10.22.255.252 | 10.22.255.252:1630 |
+| C9300 Kotto | Loopback1 — 10.22.255.251 | 10.22.255.251:1630 |
+
+---
+
+## 2. Pre-conditions
+
+- **SDM template:** C9300s require `sdm prefer advanced` and a reload before VXLAN hardware tables are available. This must be applied as Block 0 before any EVPN config is pushed.
+- ASR Loopback2 (10.22.255.254) and C9300 Loopback1 addresses are already reachable via SR-MPLS — verified from live devices.
+- iBGP full-mesh sessions between ASR and all C9300s are already established in the existing `IBGP-PEERS` peer group. Only the `l2vpn evpn` address-family needs to be added.
+
+---
+
+## 3. Configuration Change Blocks
+
+### Block 0 — C9300s Only: SDM Template (requires reload)
+
+Apply on each C9300 (Deido, Bonapriso, Kotto):
+
+```
+sdm prefer advanced
+write memory
+reload
+```
+
+Verify after reload:
+```
+show sdm prefer
+```
+Expected: `The current template is "advanced"`.
+
+---
+
+### Block 1 — ASR 1001-X: EVPN Global + EVI
+
+```
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback2
+!
+l2vpn evpn instance 1630 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.254:1630
+ route-target export 327820:1630
+ route-target import 327820:1630
+```
+
+---
+
+### Block 2 — ASR 1001-X: NVE Interface
+
+```
+interface nve1
+ no ip address
+ source-interface Loopback2
+ host-reachability protocol bgp
+ member vni 11630 vlan-based
+```
+
+---
+
+### Block 3 — ASR 1001-X: Bridge-Domain and CE Attachment Circuit
+
+```
+interface GigabitEthernet0/0/5
+ no shutdown
+ service instance 1630 ethernet
+  encapsulation dot1q 1630
+  rewrite ingress tag pop 1 symmetric
+  bridge-domain 1630
+ exit
+!
+bridge-domain 1630
+ member GigabitEthernet0/0/5 service-instance 1630
+ member vni 11630
+```
+
+> **Note:** `rewrite ingress tag pop 1 symmetric` assumes the CE switch sends dot1q-tagged frames on VLAN 1630. If the CE sends untagged traffic, replace `encapsulation dot1q 1630` with `encapsulation untagged` and omit the rewrite line.
+
+---
+
+### Block 4 — C9300 Deido: EVPN + NVE + VLAN
+
+```
+vlan 1630
+!
+vlan configuration 1630
+ member evpn-instance 1630 vni 11630
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 1630 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.253:1630
+ route-target export 327820:1630
+ route-target import 327820:1630
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 11630 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+```
+
+---
+
+### Block 5 — C9300 Bonapriso: EVPN + NVE + VLAN
+
+```
+vlan 1630
+!
+vlan configuration 1630
+ member evpn-instance 1630 vni 11630
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 1630 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.252:1630
+ route-target export 327820:1630
+ route-target import 327820:1630
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 11630 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+```
+
+---
+
+### Block 6 — C9300 Kotto: EVPN + NVE + VLAN
+
+```
+vlan 1630
+!
+vlan configuration 1630
+ member evpn-instance 1630 vni 11630
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 1630 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.251:1630
+ route-target export 327820:1630
+ route-target import 327820:1630
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 11630 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+```
+
+---
+
+### Block 7 — BGP l2vpn evpn Address-Family (All Devices)
+
+**ASR 1001-X:**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.253 activate
+ exit-address-family
+```
+
+**Each C9300 (Deido, Bonapriso, Kotto):**
+```
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.254 activate
+ exit-address-family
+```
+
+> **Note:** `send-community both` includes both standard and extended communities, consistent with the existing `IBGP-PEERS` peer group configuration for vpnv4.
+
+---
+
+## 4. Verification
+
+### After Block 0 (SDM):
+```
+show sdm prefer
+```
+Expected: `advanced` template confirmed.
+
+### After Blocks 1–3 (ASR):
+```
+show l2vpn evpn evi 1630
+show nve peers
+show bridge-domain 1630
+```
+NVE peers will show `DOWN` until C9300s are configured — expected.
+
+### After Blocks 4–7 (C9300s + BGP):
+```
+! On ASR
+show bgp l2vpn evpn summary
+show l2vpn evpn evi 1630 detail
+show nve peers
+show bridge-domain 1630
+
+! On each C9300
+show bgp l2vpn evpn summary
+show l2vpn evpn evi 1630 detail
+show nve peers
+```
+
+Expected:
+- BGP sessions show `Established` for all four peers
+- Type-2 (MAC/IP) and Type-3 (IMET) routes exchanged
+- NVE peers show `UP` for all remote VTEPs
+- Bridge-domain 1630 shows AC and VNI 11630 member as `UP`
+
+### End-to-End Data Plane:
+```
+show mac address-table vlan 1630
+show l2vpn evpn mac-ip evi 1630
+```
+After CE traffic flows: MAC addresses from remote sites visible.
+
+---
+
+## 5. Rollback
+
+### Per-Device Rollback (C9300):
+```
+no interface nve1
+no vlan configuration 1630
+no l2vpn evpn instance 1630 vlan-based
+router bgp 327820
+ no address-family l2vpn evpn
+```
+
+### ASR Rollback:
+```
+no interface nve1
+no bridge-domain 1630
+interface GigabitEthernet0/0/5
+ no service instance 1630 ethernet
+no l2vpn evpn instance 1630 vlan-based
+router bgp 327820
+ no address-family l2vpn evpn
+```
+
+---
+
+## 6. Device Reference
+
+| Device | Hostname | Loopback | BGP Update-Source | Role |
+|--------|----------|----------|-------------------|------|
+| ASR 1001-X | cmr-dla-akw-mpls-asr01.swecom.cm | Loopback2 — 10.22.255.254 | Loopback2 | VTEP + BGP speaker |
+| C9300 Deido | cmr-dla-dei-mpls-sw01.swecom.cm | Loopback1 — 10.22.255.253 | Loopback1 | VTEP + BGP speaker |
+| C9300 Bonapriso | cmr-dla-bpi-mpls-sw01.swecom.cm | Loopback1 — 10.22.255.252 | Loopback1 | VTEP + BGP speaker |
+| C9300 Kotto | cmr-dla-kot-mpls-sw01.swecom.cm | Loopback1 — 10.22.255.251 | Loopback1 | VTEP + BGP speaker |
+
+---
+
+## 7. Options Not Implemented (Reference)
+
+| Option | Why deferred |
+|--------|-------------|
+| Route Reflector | Unnecessary for 4-node full-mesh; adds complexity without benefit at this scale |
+| Multicast underlay (PIM) | Not available in existing MPLS backbone; ingress replication used instead |
+| EVPN IRB (L3) | Out of scope — ABN requires flat L2 only; no inter-site routing needed |

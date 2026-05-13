@@ -1,0 +1,161 @@
+<mxfile host="Google Drive" modified="2026-04-29T00:00:00.000Z" agent="Mozilla/5.0" version="24.2.0" type="google">
+  <diagram name="Lab 1 - Spine-Leaf Fabric" id="lab-01">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title Block -->
+        <mxCell id="title-bg" value="" style="rectangle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="380" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="TITLE:       LAB 1 SPINE-LEAF FABRIC" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="665" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="690" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="715" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="version" value="VERSION:     01" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="740" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc" value="DESCRIPTION: Two-tier spine-leaf fabric with VLANs and port-channels" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="765" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="location" value="LOCATION:    CCIE LAB" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="790" width="350" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend Block -->
+        <mxCell id="legend-bg" value="" style="rectangle;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="650" width="280" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;fontSize=11;fontStyle=bold;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="660" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-spine" value="■ Spine Router (Core)" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="690" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-leaf" value="■ Leaf Switch (Access)" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="715" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-host" value="■ End Host / Server" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="740" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-link" value="— Ethernet Link (1G/10G/25G)" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="465" y="765" width="250" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine Layer (Top) -->
+        <mxCell id="spine-layer-label" value="SPINE LAYER (CORE)" style="text;fontSize=11;fontStyle=bold;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine 1 -->
+        <mxCell id="spine-1" value="SPINE-1&#10;Nexus 9000v" style="shape=rectangle;fillColor=#1F77B4;strokeColor=#0d47a1;strokeWidth=2;fontColor=#ffffff;fontSize=10;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="80" width="100" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine 2 -->
+        <mxCell id="spine-2" value="SPINE-2&#10;Nexus 9000v" style="shape=rectangle;fillColor=#1F77B4;strokeColor=#0d47a1;strokeWidth=2;fontColor=#ffffff;fontSize=10;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="100" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf Layer (Middle) -->
+        <mxCell id="leaf-layer-label" value="LEAF LAYER (DISTRIBUTION)" style="text;fontSize=11;fontStyle=bold;align=center;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="200" y="210" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf 1 -->
+        <mxCell id="leaf-1" value="LEAF-1&#10;Nexus 9000v" style="shape=rectangle;fillColor=#2E86AB;strokeColor=#1a4d7a;strokeWidth=2;fontColor=#ffffff;fontSize=10;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf 2 -->
+        <mxCell id="leaf-2" value="LEAF-2&#10;Nexus 9000v" style="shape=rectangle;fillColor=#2E86AB;strokeColor=#1a4d7a;strokeWidth=2;fontColor=#ffffff;fontSize=10;fontStyle=bold;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Access Layer (Bottom) -->
+        <mxCell id="access-layer-label" value="ACCESS LAYER (SERVERS/HOSTS)" style="text;fontSize=11;fontStyle=bold;align=center;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="150" y="390" width="250" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Hosts -->
+        <mxCell id="host-a1" value="HOST-A1" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=9;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="70" y="440" width="70" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-a2" value="HOST-A2" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=9;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="160" y="440" width="70" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-b1" value="HOST-B1" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=9;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="440" width="70" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-b2" value="HOST-B2" style="shape=rectangle;fillColor=#06A77D;strokeColor=#044d3a;strokeWidth=1;fontColor=#ffffff;fontSize=9;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="420" y="440" width="70" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Spine to Leaf Links -->
+        <mxCell id="spine1-leaf1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="spine-1" target="leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine1-leaf1-label" value="Eth1/1&#10;Eth1/1" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="160" width="50" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine1-leaf2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="spine-1" target="leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine1-leaf2-label" value="Eth1/2&#10;Eth1/2" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="50" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine2-leaf1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="spine-2" target="leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine2-leaf1-label" value="Eth1/1&#10;Eth1/1" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="320" y="160" width="50" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spine2-leaf2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="spine-2" target="leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine2-leaf2-label" value="Eth1/2&#10;Eth1/2" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="400" y="160" width="50" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Leaf to Host Links -->
+        <mxCell id="leaf1-host-a1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="leaf-1" target="host-a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf1-host-a1-label" value="Eth1/3" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="345" width="40" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leaf1-host-a2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="leaf-1" target="host-a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf1-host-a2-label" value="Eth1/4" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="345" width="40" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leaf2-host-b1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="leaf-2" target="host-b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf2-host-b1-label" value="Eth1/3" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="345" width="40" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leaf2-host-b2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="leaf-2" target="host-b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf2-host-b2-label" value="Eth1/4" style="text;fontSize=8;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="345" width="40" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

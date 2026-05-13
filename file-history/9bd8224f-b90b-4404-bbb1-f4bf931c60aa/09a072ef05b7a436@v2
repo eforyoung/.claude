@@ -1,0 +1,25 @@
+import { useTranslations } from 'next-intl'
+
+const stats = [
+  { num: '4+',   key: 'clients' },
+  { num: '7',    key: 'pillars' },
+  { num: '3',    key: 'languages' },
+  { num: '24/7', key: 'support' },
+  { num: '2022', key: 'founded' },
+] as const
+
+export function StatsStrip() {
+  const t = useTranslations('stats')
+  return (
+    <div className="bg-navy border-t border-teal/[0.12] border-b border-white/[0.07] px-14 py-7
+                    flex flex-wrap justify-between max-md:px-5">
+      {stats.map((s, i) => (
+        <div key={s.key}
+             className={`text-center flex-1 min-w-[45%] px-5 py-4 ${i < stats.length - 1 ? 'border-r border-white/[0.07] max-md:border-r-0 max-md:border-b border-white/[0.07]' : ''}`}>
+          <div className="font-display font-extrabold text-[32px] text-teal leading-none max-md:text-[26px]">{s.num}</div>
+          <div className="text-[12px] text-white/45 mt-1.5 tracking-wide">{t(s.key)}</div>
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,178 @@
+$mdPath  = "C:\SWECOM\docs\superpowers\specs\2026-04-19-vpls-any-to-any-h-vpls-design.md"
+$outPath = "C:\SWECOM\docs\superpowers\specs\2026-04-19-vpls-any-to-any-h-vpls-design.docx"
+
+$lines = Get-Content $mdPath -Encoding UTF8
+
+$word = New-Object -ComObject Word.Application
+$word.Visible = $false
+$doc  = $word.Documents.Add()
+$sel  = $word.Selection
+
+# ── helpers ──────────────────────────────────────────────────────────────────
+function Apply-InlineFormatting($range, $text) {
+    # bold **...**  and inline code `...`
+    $raw = $text
+    $range.Text = ""
+    $parts = [System.Text.RegularExpressions.Regex]::Split($raw, '(\*\*[^*]+\*\*|`[^`]+`)')
+    foreach ($p in $parts) {
+        if ($p -match '^\*\*(.+)\*\*$') {
+            $r = $range.Duplicate; $r.Collapse(0)
+            $r.Text = $Matches[1]
+            $r.Bold = $true
+            $range.End = $r.End
+        } elseif ($p -match '^`(.+)`$') {
+            $r = $range.Duplicate; $r.Collapse(0)
+            $r.Text = $Matches[1]
+            $r.Font.Name = "Courier New"
+            $r.Font.Size = 9
+            $range.End = $r.End
+        } else {
+            $r = $range.Duplicate; $r.Collapse(0)
+            $r.Text = $p
+            $range.End = $r.End
+        }
+    }
+}
+
+function Add-Para($text, $styleName) {
+    $p = $doc.Paragraphs.Add()
+    try   { $p.Style = $doc.Styles($styleName) }
+    catch { $p.Style = $doc.Styles("Normal") }
+    Apply-InlineFormatting $p.Range $text
+    $p.Range.InsertParagraphAfter()
+}
+
+function Add-Code($lines) {
+    $p = $doc.Paragraphs.Add()
+    try   { $p.Style = $doc.Styles("No Spacing") }
+    catch { $p.Style = $doc.Styles("Normal") }
+    $p.Range.Text = ($lines -join "`n")
+    $p.Range.Font.Name = "Courier New"
+    $p.Range.Font.Size = 8
+    $p.Range.ParagraphFormat.SpaceAfter  = 4
+    $p.Range.ParagraphFormat.SpaceBefore = 4
+    # light grey shading
+    $p.Range.Shading.BackgroundPatternColor = 0xF0F0F0
+    $p.Range.InsertParagraphAfter()
+}
+
+function Add-Table($headerRow, $dataRows) {
+    $cols = $headerRow.Count
+    $rows = $dataRows.Count + 1
+    $tbl  = $doc.Tables.Add($sel.Range, $rows, $cols)
+    $tbl.Style = "Table Grid"
+    $tbl.Borders.InsideLineStyle  = 1
+    $tbl.Borders.OutsideLineStyle = 1
+
+    # header
+    for ($c = 1; $c -le $cols; $c++) {
+        $cell = $tbl.Cell(1, $c)
+        $cell.Range.Text = $headerRow[$c-1].Trim()
+        $cell.Range.Bold = $true
+        $cell.Range.ParagraphFormat.Alignment = 1  # center
+    }
+    # data
+    for ($r = 0; $r -lt $dataRows.Count; $r++) {
+        $cells = $dataRows[$r]
+        for ($c = 1; $c -le [Math]::Min($cols, $cells.Count); $c++) {
+            $cell = $tbl.Cell($r+2, $c)
+            $cell.Range.Text = $cells[$c-1].Trim()
+        }
+    }
+    # move cursor past table
+    $rng = $tbl.Range.Duplicate
+    $rng.Collapse(0)
+    $rng.InsertParagraphAfter()
+    $sel.SetRange($rng.End, $rng.End)
+}
+
+function Parse-TableRow($line) {
+    $line = $line.Trim().TrimStart('|').TrimEnd('|')
+    return ($line -split '\|')
+}
+
+# ── parse ────────────────────────────────────────────────────────────────────
+$i = 0
+$inCode   = $false
+$codeLines= @()
+$inTable  = $false
+$tableHeader = @()
+$tableData   = @()
+
+while ($i -lt $lines.Count) {
+    $line = $lines[$i]
+
+    # ── code fence ───────────────────────────────────────────────────────────
+    if ($line -match '^```') {
+        if (-not $inCode) {
+            $inCode    = $true
+            $codeLines = @()
+        } else {
+            Add-Code $codeLines
+            $inCode    = $false
+            $codeLines = @()
+        }
+        $i++; continue
+    }
+    if ($inCode) { $codeLines += $line; $i++; continue }
+
+    # ── table ────────────────────────────────────────────────────────────────
+    if ($line -match '^\|') {
+        if (-not $inTable) {
+            $inTable     = $true
+            $tableHeader = Parse-TableRow $line
+            $tableData   = @()
+        } elseif ($line -match '^\|[-| :]+\|') {
+            # separator row — skip
+        } else {
+            $tableData += ,$(Parse-TableRow $line)
+        }
+        $i++; continue
+    }
+    if ($inTable) {
+        Add-Table $tableHeader $tableData
+        $inTable     = $false
+        $tableHeader = @()
+        $tableData   = @()
+    }
+
+    # ── headings ─────────────────────────────────────────────────────────────
+    if ($line -match '^# (.+)') {
+        Add-Para $Matches[1] "Heading 1"; $i++; continue
+    }
+    if ($line -match '^## (.+)') {
+        Add-Para $Matches[1] "Heading 2"; $i++; continue
+    }
+    if ($line -match '^### (.+)') {
+        Add-Para $Matches[1] "Heading 3"; $i++; continue
+    }
+
+    # ── blockquote ───────────────────────────────────────────────────────────
+    if ($line -match '^> (.+)') {
+        Add-Para $Matches[1] "Quote"; $i++; continue
+    }
+
+    # ── horizontal rule ──────────────────────────────────────────────────────
+    if ($line -match '^---+$') { $i++; continue }
+
+    # ── blank line ───────────────────────────────────────────────────────────
+    if ($line.Trim() -eq '') { $i++; continue }
+
+    # ── normal paragraph ─────────────────────────────────────────────────────
+    Add-Para $line "Normal"
+    $i++
+}
+
+# flush any open table
+if ($inTable) { Add-Table $tableHeader $tableData }
+
+# ── remove the initial blank paragraph Word always creates ────────────────
+if ($doc.Paragraphs.Count -gt 1) {
+    $doc.Paragraphs.Item(1).Range.Delete() | Out-Null
+}
+
+$doc.SaveAs([ref]$outPath, [ref]16)   # 16 = wdFormatDocx
+$doc.Close()
+$word.Quit()
+
+Write-Host "Saved: $outPath"

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JENEUS — Accent Color Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #060e1a; color: #fff; padding: 48px; min-height: 100vh; }
+  h1 { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 48px; }
+  .navy { color: #0D2B45; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1000px; }
+
+  .swatch {
+    border-radius: 6px; overflow: hidden; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .swatch:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .swatch.selected { border-color: #fff; }
+
+  .swatch-hero {
+    background: linear-gradient(135deg, #0a1628 0%, #0D2B45 100%);
+    padding: 32px 28px; position: relative; overflow: hidden; min-height: 200px;
+  }
+  .swatch-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px;
+    border: 1px solid; width: fit-content;
+  }
+  .swatch-tag::before { content:''; width:5px; height:5px; border-radius:50%; }
+  .swatch-headline { font-family:'Sora',sans-serif; font-size: 28px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+  .swatch-btn {
+    display: inline-block; padding: 9px 22px; border-radius: 30px;
+    font-size: 13px; font-weight: 700; text-decoration: none; color: #fff;
+    margin-top: 4px;
+  }
+  .swatch-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .swatch-logo { font-family:'Sora',sans-serif; font-size: 15px; font-weight: 800; }
+  .swatch-cta-nav {
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  }
+
+  /* Watermark text */
+  .swatch-hero::after {
+    content: 'JENEUS'; position: absolute; right: -10px; bottom: -20px;
+    font-family:'Sora',sans-serif; font-size: 80px; font-weight: 900;
+    color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .swatch-info {
+    background: #0c1929; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .swatch-name { font-size: 15px; font-weight: 700; }
+  .swatch-hex { font-size: 12px; color: rgba(255,255,255,0.4); font-family: monospace; margin-top: 2px; }
+  .swatch-desc { font-size: 12px; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.5; }
+  .pick-btn {
+    padding: 8px 18px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.7);
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .swatch:hover .pick-btn { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  /* Color A — Champagne Gold */
+  .ca .swatch-tag { border-color: rgba(201,162,39,0.4); background: rgba(201,162,39,0.1); color: #C9A227; }
+  .ca .swatch-tag::before { background: #C9A227; }
+  .ca .swatch-headline span { color: #C9A227; }
+  .ca .swatch-btn { background: #C9A227; }
+  .ca .swatch-cta-nav { background: #C9A227; color: #fff; }
+  .ca .swatch-logo span { color: #C9A227; }
+  .ca .swatch-name { color: #C9A227; }
+
+  /* Color B — Deep Teal */
+  .cb .swatch-tag { border-color: rgba(13,148,136,0.4); background: rgba(13,148,136,0.1); color: #0D9488; }
+  .cb .swatch-tag::before { background: #0D9488; }
+  .cb .swatch-headline span { color: #0D9488; }
+  .cb .swatch-btn { background: #0D9488; }
+  .cb .swatch-cta-nav { background: #0D9488; color: #fff; }
+  .cb .swatch-logo span { color: #0D9488; }
+  .cb .swatch-name { color: #0D9488; }
+
+  /* Color C — Indigo/Violet */
+  .cc .swatch-tag { border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.1); color: #6366F1; }
+  .cc .swatch-tag::before { background: #6366F1; }
+  .cc .swatch-headline span { color: #6366F1; }
+  .cc .swatch-btn { background: #6366F1; }
+  .cc .swatch-cta-nav { background: #6366F1; color: #fff; }
+  .cc .swatch-logo span { color: #6366F1; }
+  .cc .swatch-name { color: #6366F1; }
+
+  /* Color D — Platinum Silver */
+  .cd .swatch-tag { border-color: rgba(148,163,184,0.4); background: rgba(148,163,184,0.08); color: #94A3B8; }
+  .cd .swatch-tag::before { background: #94A3B8; }
+  .cd .swatch-headline span { color: #94A3B8; }
+  .cd .swatch-btn { background: #475569; }
+  .cd .swatch-cta-nav { background: #475569; color: #fff; }
+  .cd .swatch-logo span { color: #94A3B8; }
+  .cd .swatch-name { color: #94A3B8; }
+</style>
+</head>
+<body>
+
+<h1>Choose an Accent Color</h1>
+<p class="subtitle">Each option shown in context on the JENEUS homepage. Navy #0D2B45 stays the same — pick the accent that feels most mature and on-brand.</p>
+
+<div class="grid">
+
+  <!-- A: Champagne Gold -->
+  <div class="swatch ca">
+    <div class="swatch-hero">
+      <div class="swatch-nav">
+        <div class="swatch-logo">JENEUS <span>Co. Ltd</span></div>
+        <div class="swatch-cta-nav">Get in Touch</div>
+      </div>
+      <div class="swatch-tag">Cameroon's AI-Powered Tech Partner</div>
+      <div class="swatch-headline">Intelligent <span>Infrastructure.</span><br>Limitless Growth.</div>
+      <div class="swatch-btn">Explore Services →</div>
+    </div>
+    <div class="swatch-info">
+      <div>
+        <div class="swatch-name">A — Champagne Gold</div>
+        <div class="swatch-hex">#C9A227</div>
+        <div class="swatch-desc" style="margin-top:6px;">Premium, executive, prestigious. Used by top consultancies and financial institutions. Conveys authority and trust.</div>
+      </div>
+      <button class="pick-btn">Pick A</button>
+    </div>
+  </div>
+
+  <!-- B: Deep Teal -->
+  <div class="swatch cb">
+    <div class="swatch-hero">
+      <div class="swatch-nav">
+        <div class="swatch-logo">JENEUS <span>Co. Ltd</span></div>
+        <div class="swatch-cta-nav">Get in Touch</div>
+      </div>
+      <div class="swatch-tag">Cameroon's AI-Powered Tech Partner</div>
+      <div class="swatch-headline">Intelligent <span>Infrastructure.</span><br>Limitless Growth.</div>
+      <div class="swatch-btn">Explore Services →</div>
+    </div>
+    <div class="swatch-info">
+      <div>
+        <div class="swatch-name">B — Deep Teal</div>
+        <div class="swatch-hex">#0D9488</div>
+        <div class="swatch-desc" style="margin-top:6px;">Sophisticated, data-driven, calm authority. Popular with enterprise tech, AI, and cybersecurity brands. Feels modern without being loud.</div>
+      </div>
+      <button class="pick-btn">Pick B</button>
+    </div>
+  </div>
+
+  <!-- C: Indigo/Violet -->
+  <div class="swatch cc">
+    <div class="swatch-hero">
+      <div class="swatch-nav">
+        <div class="swatch-logo">JENEUS <span>Co. Ltd</span></div>
+        <div class="swatch-cta-nav">Get in Touch</div>
+      </div>
+      <div class="swatch-tag">Cameroon's AI-Powered Tech Partner</div>
+      <div class="swatch-headline">Intelligent <span>Infrastructure.</span><br>Limitless Growth.</div>
+      <div class="swatch-btn">Explore Services →</div>
+    </div>
+    <div class="swatch-info">
+      <div>
+        <div class="swatch-name">C — Indigo / Violet</div>
+        <div class="swatch-hex">#6366F1</div>
+        <div class="swatch-desc" style="margin-top:6px;">Innovative, forward-thinking, AI-native. Favoured by companies like Notion, Linear, and many AI platforms. Projects intellect and depth.</div>
+      </div>
+      <button class="pick-btn">Pick C</button>
+    </div>
+  </div>
+
+  <!-- D: Platinum Silver -->
+  <div class="swatch cd">
+    <div class="swatch-hero">
+      <div class="swatch-nav">
+        <div class="swatch-logo">JENEUS <span>Co. Ltd</span></div>
+        <div class="swatch-cta-nav">Get in Touch</div>
+      </div>
+      <div class="swatch-tag">Cameroon's AI-Powered Tech Partner</div>
+      <div class="swatch-headline">Intelligent <span>Infrastructure.</span><br>Limitless Growth.</div>
+      <div class="swatch-btn">Explore Services →</div>
+    </div>
+    <div class="swatch-info">
+      <div>
+        <div class="swatch-name">D — Platinum / Steel</div>
+        <div class="swatch-hex">#94A3B8</div>
+        <div class="swatch-desc" style="margin-top:6px;">Corporate, minimal, ultra-serious. No colour noise — pure steel professionalism. Works well for clients in banking, aviation, and government.</div>
+      </div>
+      <button class="pick-btn">Pick D</button>
+    </div>
+  </div>
+
+</div>
+
+<p style="margin-top:36px; font-size:13px; color:rgba(255,255,255,0.35);">
+  Note: Your logo's orange will be kept for the logo mark itself. The accent color above applies to CTAs, highlights, icons, and interactive elements across the website.
+</p>
+
+</body>
+</html>

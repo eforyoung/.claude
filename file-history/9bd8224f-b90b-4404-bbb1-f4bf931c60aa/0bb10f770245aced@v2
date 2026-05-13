@@ -1,0 +1,74 @@
+import { createClient } from '@sanity/client'
+
+const client = createClient({
+  projectId: 'tvf435am',
+  dataset:   'production',
+  apiVersion: '2024-01-01',
+  token: process.env.SANITY_TOKEN,
+  useCdn: false,
+})
+
+function block(text, style = 'normal', marks = []) {
+  const key = Math.random().toString(36).slice(2, 9)
+  return {
+    _type: 'block',
+    _key: key,
+    style,
+    markDefs: [],
+    children: [{ _type: 'span', _key: key + 's', marks, text }],
+  }
+}
+
+function boldBlock(text, style = 'normal') {
+  return block(text, style, ['strong'])
+}
+
+const body = [
+  block('A betting company recently approached us with a clear problem: they needed a robust VoIP solution for their call center. But as we dug deeper, we realized they weren\'t just looking for phones—they were looking for peace of mind.'),
+  block('They needed a partner that could provide 24/7 in-country support. They needed a team competent enough to handle the "tech," so their own team could focus exclusively on their core business.'),
+  boldBlock('They hired JENEUS Co. Ltd for a solution. They kept us for our vision.'),
+  block('The Shift from Support to Consultancy', 'h2'),
+  block('For over a year, we haven\'t just "fixed" their IT; we have modernized their entire operation.'),
+  block('We don\'t just troubleshoot phones.'),
+  block('We architected a stable PBX solution by integrating directly with local mobile operators, ensuring that "uptime" isn\'t a goal—it\'s a guarantee.'),
+  block('We don\'t just manage internet links.'),
+  block('We implemented SD-WAN to intelligently utilize their three separate ISPs. Instead of paying for idle backup lines, the system now balances traffic dynamically, ensuring the fastest path for every bit of data.'),
+  block('We don\'t just maintain servers.'),
+  block('We helped them modernize their datacenter, transforming it from a legacy cost-center into a high-performance engine.'),
+  block('Why "In-Country" Matters', 'h2'),
+  block('In the fast-paced world of betting and customer service, an hour of downtime is a disaster. By providing 24/7 local support, we removed the "support gap." When they have a question, they aren\'t calling a distant call center; they are calling a team that understands the local infrastructure, the local operators, and the local stakes.'),
+  block('The JENEUS Approach', 'h2'),
+  block('Our work with this client proves our core philosophy: IT should be invisible. If you are thinking about your servers, your WAN links, or your PBX stability, you aren\'t thinking about your customers. We take the "IT thinking" off your plate.'),
+  block('We are no longer just their VoIP provider.'),
+  boldBlock('We are their Strategic IT Partner.'),
+  block('And the results speak for themselves:', 'h3'),
+  boldBlock('Zero-Interruption Workflows:'),
+  block('Seamless transitions between ISPs via SD-WAN.'),
+  boldBlock('Optimized Connectivity:'),
+  block('High-stability PBX integrated with local telcos.'),
+  boldBlock('Future-Ready Infrastructure:'),
+  block('A modernized datacenter built for 2026 and beyond.'),
+  boldBlock('Because the best IT support isn\'t the team that fixes things when they break—it\'s the team that ensures they never break in the first place.'),
+]
+
+const post = {
+  _type: 'blogPost',
+  title: {
+    en: 'Beyond the Call Center: Why 24/7 Support is the Foundation of Business Innovation',
+    fr: 'Au-delà du Centre d\'Appels : Pourquoi le Support 24/7 est le Fondement de l\'Innovation Commerciale',
+    es: 'Más Allá del Call Center: Por Qué el Soporte 24/7 es la Base de la Innovación Empresarial',
+  },
+  slug: { _type: 'slug', current: 'beyond-the-call-center-why-247-support-is-the-foundation-of-business-innovation' },
+  publishedAt: '2026-04-24T00:00:00.000Z',
+  category: 'company',
+  excerpt: {
+    en: 'How JENEUS transformed a betting company\'s VoIP request into a full strategic IT partnership — delivering zero-interruption workflows, SD-WAN, and a modernized datacenter.',
+    fr: 'Comment JENEUS a transformé la demande VoIP d\'une société de paris en un partenariat IT stratégique complet — offrant des flux de travail sans interruption, SD-WAN et un datacenter modernisé.',
+    es: 'Cómo JENEUS transformó la solicitud VoIP de una empresa de apuestas en una asociación IT estratégica completa — entregando flujos de trabajo sin interrupciones, SD-WAN y un datacenter modernizado.',
+  },
+  body: { en: body, fr: body, es: body },
+}
+
+const result = await client.create(post)
+console.log('✓ Blog post created:', result._id)
+console.log('  Slug:', post.slug.current)

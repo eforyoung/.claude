@@ -1,0 +1,336 @@
+# VPLS Any-to-Any H-VPLS Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Deploy a working any-to-any VPLS service across Akwa (hub), Deido, and Bonapriso using H-VPLS Option A, with VC ID 245 standardized end-to-end.
+
+**Architecture:** The ASR 1001-X at Akwa (10.22.255.254) acts as N-PE hub with a bridge-domain 245 containing the local CE attachment circuit (Gi0/0/5, service-instance 245) and two pseudowire members (to Deido 10.22.255.253 and Bonapriso 10.22.255.252). Each C9300 spoke runs a single targeted-LDP xconnect to the hub on VC 245. Split horizon does not apply because spoke pseudowires are bridge-domain members, not VFI members — any-to-any traffic flows through the hub.
+
+**Tech Stack:** Cisco IOS-XE 17.9 (ASR 1001-X hub), Cisco IOS-XE 17.15 (C9300 spokes), MPLS LDP (targeted, for PW signalling), SR-MPLS (data-plane forwarding, already in place).
+
+**Spec:** `docs/superpowers/specs/2026-04-19-vpls-any-to-any-h-vpls-design.md`
+
+---
+
+## Device Reference
+
+| Device | Hostname | Loopback1 | Role |
+|--------|----------|-----------|------|
+| Hub ASR | cmr-dla-akw-mpls-asr01.swecom.cm | 10.22.255.254 | N-PE |
+| Deido C9300 | cmr-dla-dei-mpls-sw01.swecom.cm | 10.22.255.253 | U-PE spoke |
+| Bonapriso C9300 | cmr-dla-bpi-mpls-sw01.swecom.cm | 10.22.255.252 | U-PE spoke |
+
+---
+
+## Files
+
+- Save: `cmr-dla-akw-mpls-asr01-post-vpls-change.txt` — hub running config after change
+- Save: `cmr-dla-dei-mpls-sw01-post-vpls-change.txt` — Deido running config after change
+- Save: `cmr-dla-bpi-mpls-sw01-post-vpls-change.txt` — Bonapriso running config after change
+
+---
+
+### Task 1: Capture Pre-Change State
+
+**Purpose:** Baseline snapshots before any config changes. Used for rollback reference and audit.
+
+- [ ] **Step 1: Capture hub pre-change state**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm` and run:
+```
+show run | section l2vpn
+show run | section bridge-domain
+show run | section interface GigabitEthernet0/0/5
+show mpls l2transport vc
+show mpls ldp neighbor
+```
+Save output to a local note — this is your rollback reference.
+
+- [ ] **Step 2: Capture Deido pre-change state**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm` and run:
+```
+show run interface Vlan1001
+show mpls l2transport vc
+show mpls ldp neighbor
+```
+Expected current state: `interface Vlan1001 / xconnect 10.22.255.252 1001 encapsulation mpls`
+
+- [ ] **Step 3: Capture Bonapriso pre-change state**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm` and run:
+```
+show run interface Vlan1001
+show mpls l2transport vc
+show mpls ldp neighbor
+```
+Expected current state: `interface Vlan1001 / xconnect 10.22.255.253 1001 encapsulation mpls`
+
+---
+
+### Task 2: Hub ASR — Block 1: Remove Broken Existing Config
+
+**Purpose:** Clear the disjoint `l2vpn xconnect context` and orphaned `bridge-domain 245` that currently exist on the hub. Neither is forwarding traffic; removing them is non-service-impacting.
+
+- [ ] **Step 1: Apply removal**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm` and enter config mode:
+```
+conf t
+no l2vpn xconnect context VPLS-SWECOM-245
+no bridge-domain 245
+end
+```
+
+- [ ] **Step 2: Verify removal**
+
+```
+show l2vpn service all
+show bridge-domain 245
+```
+Expected: both commands return empty output or `% Bridge-domain 245 not found`.
+
+- [ ] **Step 3: Save config**
+
+```
+write memory
+```
+
+---
+
+### Task 3: Hub ASR — Block 2: Rebuild Gi0/0/5 Service-Instance and Bridge-Domain
+
+**Purpose:** Configure the CE-facing attachment circuit using the EFP service-instance model, and build bridge-domain 245 with both spoke pseudowires as members.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm` and enter config mode:
+```
+conf t
+interface GigabitEthernet0/0/5
+ no shutdown
+ service instance 245 ethernet
+  encapsulation dot1q 245
+  rewrite ingress tag pop 1 symmetric
+  bridge-domain 245
+ exit
+exit
+bridge-domain 245
+ member 10.22.255.253 245 encapsulation mpls
+ member 10.22.255.252 245 encapsulation mpls
+end
+```
+
+> **CE tagging note:** The above assumes the CE switch sends dot1q-tagged frames on VLAN 245. If the CE sends untagged frames, replace `encapsulation dot1q 245` with `encapsulation untagged` and omit the `rewrite` line.
+
+- [ ] **Step 2: Verify bridge-domain is built**
+
+```
+show bridge-domain 245
+```
+Expected: bridge-domain 245 shown with `GigabitEthernet0/0/5 service-instance 245` as AC member, and two pseudowire members (10.22.255.253 VC 245, 10.22.255.252 VC 245). Both pseudowires will show `DOWN` at this stage — this is expected because the spokes have not been updated yet.
+
+- [ ] **Step 3: Verify pseudowire signalling has started**
+
+```
+show mpls l2transport vc
+```
+Expected: two entries for VC 245 (toward 10.22.255.253 and 10.22.255.252), both in `DOWN` state with local label assigned. If no entries appear, confirm `mpls ldp discovery targeted-hello accept` is present (`show run | include targeted`).
+
+- [ ] **Step 4: Save config**
+
+```
+write memory
+```
+
+---
+
+### Task 4: Deido C9300 — Block 3: Retarget xconnect to Hub, VC 245
+
+**Purpose:** Remove the peer-to-peer xconnect to Bonapriso (wrong target, wrong VC) and replace with a hub-targeted xconnect on VC 245.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm` and enter config mode:
+```
+conf t
+interface Vlan1001
+ no xconnect 10.22.255.252 1001 encapsulation mpls
+ xconnect 10.22.255.254 245 encapsulation mpls
+end
+```
+
+- [ ] **Step 2: Verify xconnect is up on Deido**
+
+```
+show mpls l2transport vc
+```
+Expected: one entry — peer 10.22.255.254, VC 245, state `UP`. If state is `DOWN`, check:
+1. `show mpls ldp neighbor` — confirm 10.22.255.254 is present as a targeted-LDP neighbor
+2. `show mpls ldp discovery` — confirm targeted hello is being sent to 10.22.255.254
+
+- [ ] **Step 3: Verify hub sees Deido VC as UP**
+
+On hub ASR:
+```
+show mpls l2transport vc
+```
+Expected: VC 245 toward 10.22.255.253 shows `UP`.
+
+- [ ] **Step 4: Save config**
+
+On Deido:
+```
+write memory
+```
+
+---
+
+### Task 5: Bonapriso C9300 — Block 4: Retarget xconnect to Hub, VC 245
+
+**Purpose:** Remove the peer-to-peer xconnect to Deido and replace with a hub-targeted xconnect on VC 245.
+
+- [ ] **Step 1: Apply configuration**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm` and enter config mode:
+```
+conf t
+interface Vlan1001
+ no xconnect 10.22.255.253 1001 encapsulation mpls
+ xconnect 10.22.255.254 245 encapsulation mpls
+end
+```
+
+- [ ] **Step 2: Verify xconnect is up on Bonapriso**
+
+```
+show mpls l2transport vc
+```
+Expected: one entry — peer 10.22.255.254, VC 245, state `UP`. If state is `DOWN`, check:
+1. `show mpls ldp neighbor` — confirm 10.22.255.254 is present as a targeted-LDP neighbor
+2. `show mpls ldp discovery` — confirm targeted hello is being sent to 10.22.255.254
+
+- [ ] **Step 3: Verify hub sees both VCs as UP**
+
+On hub ASR:
+```
+show mpls l2transport vc
+show bridge-domain 245
+```
+Expected: both VC 245 entries (10.22.255.253 and 10.22.255.252) show `UP`. Bridge-domain 245 should show AC and both PW members as `UP`.
+
+- [ ] **Step 4: Save config**
+
+On Bonapriso:
+```
+write memory
+```
+
+---
+
+### Task 6: End-to-End Verification
+
+**Purpose:** Confirm the data plane is forwarding across all three sites.
+
+- [ ] **Step 1: Check bridge-domain detail on hub**
+
+On hub ASR:
+```
+show bridge-domain 245 detail
+```
+Expected: AC (`GigabitEthernet0/0/5 service-instance 245`) and both PWs shown as UP. MAC address table may be empty if no CE traffic has flowed yet — this is normal.
+
+- [ ] **Step 2: Generate test traffic (if CE is accessible)**
+
+If a CE device is reachable on VLAN 245 at any site, ping across sites to generate MAC learning:
+```
+! From any CE on the L2 domain
+ping <ip-of-CE-at-other-site>
+```
+Then re-check:
+```
+show mac address-table bridge-domain 245
+```
+Expected: MAC addresses from at least two sites visible.
+
+- [ ] **Step 3: Confirm Gi0/0/5 physical status**
+
+On hub ASR:
+```
+show interface GigabitEthernet0/0/5
+```
+If output shows `GigabitEthernet0/0/5 is down, line protocol is down` — the physical link to the Akwa CE switch has not been brought up yet. The L2VPN config is correct; the service will activate once the physical is restored. This is expected if the physical bring-up is scheduled separately.
+
+- [ ] **Step 4: Save final running configs to project files**
+
+SSH to each device and capture `show run`, saving to:
+- `cmr-dla-akw-mpls-asr01-post-vpls-change.txt`
+- `cmr-dla-dei-mpls-sw01-post-vpls-change.txt`
+- `cmr-dla-bpi-mpls-sw01-post-vpls-change.txt`
+
+---
+
+### Task 7: Rollback (Execute Only If Needed)
+
+**Purpose:** Restore pre-change state if any step fails unrecoverably.
+
+- [ ] **Deido rollback**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+conf t
+interface Vlan1001
+ no xconnect 10.22.255.254 245 encapsulation mpls
+ xconnect 10.22.255.252 1001 encapsulation mpls
+end
+write memory
+```
+
+- [ ] **Bonapriso rollback**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+conf t
+interface Vlan1001
+ no xconnect 10.22.255.254 245 encapsulation mpls
+ xconnect 10.22.255.253 1001 encapsulation mpls
+end
+write memory
+```
+
+- [ ] **Hub rollback**
+
+SSH to `cmr-dla-akw-mpls-asr01.swecom.cm`:
+```
+conf t
+no bridge-domain 245
+interface GigabitEthernet0/0/5
+ no service instance 245 ethernet
+end
+write memory
+```
+
+---
+
+## Future Task: Add Kotto (Deferred)
+
+When ready to add Kotto (10.22.255.251) to the VPLS service:
+
+1. Verify LDP targeted session is reachable: `show mpls ldp neighbor` on hub should include 10.22.255.251.
+2. On Kotto C9300, configure:
+```
+conf t
+interface Vlan<id>
+ xconnect 10.22.255.254 245 encapsulation mpls
+end
+write memory
+```
+3. On hub ASR, add to bridge-domain:
+```
+conf t
+bridge-domain 245
+ member 10.22.255.251 245 encapsulation mpls
+end
+write memory
+```
+4. Verify: `show mpls l2transport vc` on hub shows three VC 245 entries all `UP`.

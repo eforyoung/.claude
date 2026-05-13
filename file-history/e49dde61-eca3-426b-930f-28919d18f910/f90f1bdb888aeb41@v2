@@ -1,0 +1,147 @@
+# SWECOM VPLS Any-to-Any — H-VPLS Configuration Design
+
+**Date:** 2026-04-19
+**Scope:** Deploy any-to-any L2 VPLS service across Akwa (hub), Deido, and Bonapriso using H-VPLS Option A. Kotto deferred to a subsequent change window.
+**VC ID:** 245 (standardized end-to-end)
+
+---
+
+## 1. Architecture
+
+The ASR 1001-X at Akwa (10.22.255.254) is the N-PE hub. Deido (10.22.255.253) and Bonapriso (10.22.255.252) C9300s are U-PE spokes. Each spoke runs a single targeted-LDP pseudowire (`xconnect`) to the hub on VC 245.
+
+The hub builds a `bridge-domain 245` with:
+- Local attachment circuit: `GigabitEthernet0/0/5` via service-instance 245 (EFP model — dot1q 245 tagging handled natively; no sub-interface required)
+- Two pseudowire members: one to each spoke
+
+Because the spoke pseudowires are bridge-domain members (not VFI members), VPLS split horizon does not apply — traffic from Deido can be forwarded to Bonapriso through the hub bridge-domain. All C9300 spokes already have `mpls ldp explicit-null` and `mpls ldp discovery targeted-hello accept`, so targeted-LDP PW signalling coexists with SR-MPLS data-plane forwarding without additional configuration.
+
+---
+
+## 2. Pre-conditions
+
+- `GigabitEthernet0/0/5` on the hub ASR must be physically up before the service will carry traffic. The physical bring-up is out of scope for this change; the configuration is designed to be pushed regardless and will come up automatically once the physical link is restored.
+- Apply blocks in order: hub cleanup → hub rebuild → Deido → Bonapriso.
+
+---
+
+## 3. Configuration Change Blocks
+
+### Block 1 — Hub ASR: Remove broken existing config
+
+```
+no l2vpn xconnect context VPLS-SWECOM-245
+no bridge-domain 245
+```
+
+### Block 2 — Hub ASR: Rebuild Gi0/0/5 service-instance and bridge-domain
+
+```
+interface GigabitEthernet0/0/5
+ no shutdown
+ service instance 245 ethernet
+  encapsulation dot1q 245
+  rewrite ingress tag pop 1 symmetric
+  bridge-domain 245
+
+bridge-domain 245
+ member 10.22.255.253 245 encapsulation mpls
+ member 10.22.255.252 245 encapsulation mpls
+```
+
+> **Note:** `rewrite ingress tag pop 1 symmetric` assumes the CE switch sends dot1q-tagged frames on VLAN 245. If the CE sends untagged traffic, replace `encapsulation dot1q 245` with `encapsulation untagged` and remove the rewrite line.
+
+### Block 3 — Deido C9300: Retarget xconnect to hub, VC 245
+
+```
+interface Vlan1001
+ no xconnect 10.22.255.252 1001 encapsulation mpls
+ xconnect 10.22.255.254 245 encapsulation mpls
+```
+
+### Block 4 — Bonapriso C9300: Retarget xconnect to hub, VC 245
+
+```
+interface Vlan1001
+ no xconnect 10.22.255.253 1001 encapsulation mpls
+ xconnect 10.22.255.254 245 encapsulation mpls
+```
+
+---
+
+## 4. Verification
+
+Run after each block before proceeding to the next.
+
+**After Block 1:**
+```
+show l2vpn service all
+show bridge-domain 245
+```
+Both should return empty / not found.
+
+**After Block 2:**
+```
+show bridge-domain 245
+show mpls l2transport vc
+```
+Bridge-domain should show the AC and two pseudowire members. PWs will show `DOWN` until spokes are updated — this is expected.
+
+**After Blocks 3 and 4:**
+```
+! On hub ASR
+show mpls l2transport vc
+show bridge-domain 245
+
+! On each C9300
+show mpls l2transport vc
+```
+Both VCs should show `UP`. Bridge-domain should show AC `UP` and both PW members `UP`.
+
+**End-to-end data plane:**
+```
+show bridge-domain 245 detail
+show mac address-table bridge-domain 245
+```
+
+---
+
+## 5. Rollback
+
+**Per-spoke rollback** (if a spoke fails to come up):
+```
+! Deido
+interface Vlan1001
+ no xconnect 10.22.255.254 245 encapsulation mpls
+ xconnect 10.22.255.252 1001 encapsulation mpls
+
+! Bonapriso
+interface Vlan1001
+ no xconnect 10.22.255.254 245 encapsulation mpls
+ xconnect 10.22.255.253 1001 encapsulation mpls
+```
+
+**Hub rollback:**
+```
+no bridge-domain 245
+interface GigabitEthernet0/0/5
+ no service instance 245 ethernet
+```
+
+---
+
+## 6. Future Work — Adding Kotto
+
+When ready, add Kotto (10.22.255.251) as a third spoke. Prerequisites:
+1. Establish LDP targeted session between hub and Kotto (verify `show mpls ldp neighbor` includes 10.22.255.251).
+2. Configure Kotto C9300 with `interface Vlan<id> / xconnect 10.22.255.254 245 encapsulation mpls`.
+3. Add to hub bridge-domain: `bridge-domain 245 / member 10.22.255.251 245 encapsulation mpls`.
+
+---
+
+## 7. Options Not Implemented (Reference)
+
+| Option | Why deferred |
+|--------|-------------|
+| B — Full-mesh VFI | Requires `l2vpn vfi context` on each C9300 — not confirmed supported on these SKUs/trains |
+| C — EVPN-VPLS | C9300 is EVPN-VXLAN optimised; EVPN-MPLS support unconfirmed — 18-month target |

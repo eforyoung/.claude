@@ -1,0 +1,653 @@
+# VXLAN EVPN-BGP Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Deploy a full-mesh EVPN-VXLAN L2 fabric across four MPLS PE sites to provide flat L2 connectivity for client ABN on VLAN 245 / VNI 10245 / subnet 192.168.10.0/24.
+
+**Architecture:** Each PE (ASR 1001-X at Akwa + 3× C9300 at Deido, Bonapriso, Kotto) acts as a VTEP using its existing Loopback as the VXLAN source. The existing iBGP full-mesh (AS 327820) is extended with the `l2vpn evpn` address family for MAC/IP (Type-2) and IMET (Type-3) route exchange. BUM traffic uses ingress replication over the existing MPLS underlay — no multicast required.
+
+**Tech Stack:** Cisco IOS-XE 17.9.8 (ASR 1001-X), Cisco IOS-XE 17.15 (C9300-24T × 3), BGP EVPN (RFC 7432), VXLAN (RFC 7348), SR-MPLS underlay.
+
+**Spec:** `docs/superpowers/specs/2026-04-20-vxlan-evpn-bgp-design.md`
+
+---
+
+## Device Reference
+
+| Device | Hostname | VTEP IP | CE-facing Port |
+|--------|----------|---------|----------------|
+| ASR 1001-X | cmr-dla-akw-mpls-asr01.swecom.cm | 10.22.255.254 (Loopback2) | Gi0/0/5 (service-instance 245 already configured) |
+| C9300 Deido | cmr-dla-dei-mpls-sw01.swecom.cm | 10.22.255.253 (Loopback1) | Gi1/0/23 |
+| C9300 Bonapriso | cmr-dla-bpi-mpls-sw01.swecom.cm | 10.22.255.252 (Loopback1) | Gi1/0/23 |
+| C9300 Kotto | cmr-dla-kot-mpls-sw01.swecom.cm | 10.22.255.251 (Loopback1) | Gi1/0/23 (verify with `show cdp neighbors`) |
+
+---
+
+### Task 1: Capture Pre-Change State
+
+**Purpose:** Baseline snapshots before any changes. Used for rollback reference and audit.
+
+- [ ] **Step 1: Capture ASR pre-change state**
+
+SSH to `102.132.16.1` (user: `eustace.foryoung`):
+```
+show run | section l2vpn
+show run | section bridge-domain
+show run | section router bgp
+show run | section interface nve
+show run | section interface GigabitEthernet0/0/5
+show bgp l2vpn evpn summary
+show nve peers
+show l2vpn evpn summary
+```
+Save output — this is your rollback reference for the ASR.
+
+- [ ] **Step 2: Capture Deido pre-change state**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+show run | section l2vpn
+show run | section router bgp
+show run interface GigabitEthernet1/0/23
+show vlan id 245
+show sdm prefer
+```
+Save output. Note current SDM template — expected: `default`.
+
+- [ ] **Step 3: Capture Bonapriso pre-change state**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+show run | section l2vpn
+show run | section router bgp
+show run interface GigabitEthernet1/0/23
+show vlan id 245
+show sdm prefer
+```
+Save output. Note current SDM template.
+
+- [ ] **Step 4: Capture Kotto pre-change state**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm`:
+```
+show run | section l2vpn
+show run | section router bgp
+show cdp neighbors
+show sdm prefer
+```
+Save output. **Confirm the CE-facing port from `show cdp neighbors` output — verify it is Gi1/0/23 before proceeding.**
+
+---
+
+### Task 2: SDM Template — Deido (Maintenance Window Required)
+
+**Purpose:** Set SDM template to `advanced` on Deido to enable EVPN-VXLAN hardware table support. Requires a reload — schedule a maintenance window.
+
+- [ ] **Step 1: Apply SDM template**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+conf t
+sdm prefer advanced
+end
+write memory
+```
+
+- [ ] **Step 2: Reload the switch**
+
+```
+reload
+```
+Confirm the reload prompt with `yes`. Wait for the switch to come back online (typically 3–5 minutes for C9300-24T).
+
+- [ ] **Step 3: Verify SDM template after reload**
+
+SSH back to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+show sdm prefer
+```
+Expected output:
+```
+The current template is the advanced template.
+```
+Do NOT proceed to Task 4 until this is confirmed.
+
+---
+
+### Task 3: SDM Template — Bonapriso (Maintenance Window Required)
+
+**Purpose:** Set SDM template to `advanced` on Bonapriso. Requires a reload.
+
+- [ ] **Step 1: Apply SDM template**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+conf t
+sdm prefer advanced
+end
+write memory
+```
+
+- [ ] **Step 2: Reload the switch**
+
+```
+reload
+```
+Wait for the switch to come back online.
+
+- [ ] **Step 3: Verify SDM template after reload**
+
+```
+show sdm prefer
+```
+Expected: `The current template is the advanced template.`
+
+---
+
+### Task 4: SDM Template — Kotto (Maintenance Window Required)
+
+**Purpose:** Set SDM template to `advanced` on Kotto. Requires a reload.
+
+- [ ] **Step 1: Apply SDM template**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm`:
+```
+conf t
+sdm prefer advanced
+end
+write memory
+```
+
+- [ ] **Step 2: Reload the switch**
+
+```
+reload
+```
+Wait for the switch to come back online.
+
+- [ ] **Step 3: Verify SDM template after reload**
+
+```
+show sdm prefer
+```
+Expected: `The current template is the advanced template.`
+
+---
+
+### Task 5: ASR 1001-X — Blocks 1 + 2 + 3 (EVPN Global, NVE, Bridge-Domain)
+
+**Purpose:** Configure EVPN global settings, EVI 245, NVE VTEP interface, and bind bridge-domain 245 on the Akwa hub.
+
+- [ ] **Step 1: Apply EVPN global + EVI + NVE + bridge-domain**
+
+SSH to `102.132.16.1` (user: `eustace.foryoung`):
+```
+conf t
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback2
+!
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.254:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+!
+interface nve1
+ no ip address
+ source-interface Loopback2
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+!
+bridge-domain 245
+ member GigabitEthernet0/0/5 service-instance 245
+ member vni 10245
+!
+end
+write memory
+```
+
+- [ ] **Step 2: Verify EVPN instance**
+
+```
+show l2vpn evpn summary
+show l2vpn evpn instance 245 vlan-based detail
+```
+Expected: EVI 245 shown, encapsulation VXLAN, RD `10.22.255.254:245`, RT `327820:10245` for import and export.
+
+- [ ] **Step 3: Verify NVE interface**
+
+```
+show nve interface nve1
+show nve vni
+```
+Expected: NVE1 up, VNI 10245 listed. State will show as not fully UP yet (no BGP peers configured) — this is expected.
+
+- [ ] **Step 4: Verify bridge-domain**
+
+```
+show bridge-domain 245
+```
+Expected: `GigabitEthernet0/0/5 service-instance 245` and VNI 10245 shown as members.
+
+---
+
+### Task 6: C9300 Deido — Blocks 1 + 2 + 4 (EVPN Global, NVE, CE Port)
+
+**Purpose:** Configure EVPN global, EVI 245, VNI mapping, NVE VTEP, and CE-facing access port on Deido.
+
+- [ ] **Step 1: Apply full EVPN + NVE + CE port config**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+conf t
+vlan 245
+!
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.253:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 245
+ switchport mode access
+!
+end
+write memory
+```
+
+- [ ] **Step 2: Verify EVPN instance**
+
+```
+show l2vpn evpn instance 245 vlan-based detail
+```
+Expected: EVI 245, encapsulation VXLAN, RD `10.22.255.253:245`, RT `327820:10245`.
+
+- [ ] **Step 3: Verify NVE**
+
+```
+show nve interface nve1
+show nve vni
+```
+Expected: NVE1 present, VNI 10245 listed.
+
+- [ ] **Step 4: Verify CE port**
+
+```
+show vlan id 245
+show run interface GigabitEthernet1/0/23
+```
+Expected: VLAN 245 active, Gi1/0/23 in access mode on VLAN 245.
+
+---
+
+### Task 7: C9300 Bonapriso — Blocks 1 + 2 + 4 (EVPN Global, NVE, CE Port)
+
+**Purpose:** Configure EVPN global, EVI 245, VNI mapping, NVE VTEP, and CE-facing access port on Bonapriso.
+
+- [ ] **Step 1: Apply full EVPN + NVE + CE port config**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+conf t
+vlan 245
+!
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.252:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 245
+ switchport mode access
+!
+end
+write memory
+```
+
+- [ ] **Step 2: Verify EVPN instance**
+
+```
+show l2vpn evpn instance 245 vlan-based detail
+```
+Expected: EVI 245, RD `10.22.255.252:245`, RT `327820:10245`.
+
+- [ ] **Step 3: Verify NVE**
+
+```
+show nve interface nve1
+show nve vni
+```
+Expected: NVE1 present, VNI 10245 listed.
+
+- [ ] **Step 4: Verify CE port**
+
+```
+show vlan id 245
+show run interface GigabitEthernet1/0/23
+```
+Expected: VLAN 245 active, Gi1/0/23 in access mode on VLAN 245.
+
+---
+
+### Task 8: C9300 Kotto — Blocks 1 + 2 + 4 (EVPN Global, NVE, CE Port)
+
+**Purpose:** Configure EVPN global, EVI 245, VNI mapping, NVE VTEP, and CE-facing access port on Kotto.
+
+> **Reminder:** Confirm CE-facing port from pre-change `show cdp neighbors` captured in Task 1. This plan assumes Gi1/0/23 — update if different.
+
+- [ ] **Step 1: Apply full EVPN + NVE + CE port config**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm`:
+```
+conf t
+vlan 245
+!
+vlan configuration 245
+ member evpn-instance 245 vni 10245
+!
+l2vpn evpn
+ replication-type ingress
+ router-id Loopback1
+!
+l2vpn evpn instance 245 vlan-based
+ encapsulation vxlan
+ replication-type ingress
+ rd 10.22.255.251:245
+ route-target export 327820:10245
+ route-target import 327820:10245
+!
+interface nve1
+ no ip address
+ source-interface Loopback1
+ host-reachability protocol bgp
+ member vni 10245 vlan-based
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 245
+ switchport mode access
+!
+end
+write memory
+```
+
+- [ ] **Step 2: Verify EVPN instance**
+
+```
+show l2vpn evpn instance 245 vlan-based detail
+```
+Expected: EVI 245, RD `10.22.255.251:245`, RT `327820:10245`.
+
+- [ ] **Step 3: Verify NVE**
+
+```
+show nve interface nve1
+show nve vni
+```
+Expected: NVE1 present, VNI 10245 listed.
+
+- [ ] **Step 4: Verify CE port**
+
+```
+show vlan id 245
+show run interface GigabitEthernet1/0/23
+```
+Expected: VLAN 245 active, Gi1/0/23 in access mode on VLAN 245.
+
+---
+
+### Task 9: BGP EVPN Address Family — All Devices
+
+**Purpose:** Activate the `l2vpn evpn` address family on all four PEs to bring up BGP EVPN peering and start exchanging MAC/IP and IMET routes. Apply BGP last — it activates the fabric.
+
+- [ ] **Step 1: Apply BGP EVPN on ASR 1001-X**
+
+SSH to `102.132.16.1`:
+```
+conf t
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.253 activate
+ exit-address-family
+!
+end
+write memory
+```
+
+- [ ] **Step 2: Apply BGP EVPN on Deido**
+
+SSH to `cmr-dla-dei-mpls-sw01.swecom.cm`:
+```
+conf t
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+!
+end
+write memory
+```
+
+- [ ] **Step 3: Apply BGP EVPN on Bonapriso**
+
+SSH to `cmr-dla-bpi-mpls-sw01.swecom.cm`:
+```
+conf t
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.251 activate
+  neighbor 10.22.255.253 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+!
+end
+write memory
+```
+
+- [ ] **Step 4: Apply BGP EVPN on Kotto**
+
+SSH to `cmr-dla-kot-mpls-sw01.swecom.cm`:
+```
+conf t
+router bgp 327820
+ address-family l2vpn evpn
+  neighbor IBGP-PEERS send-community both
+  neighbor 10.22.255.252 activate
+  neighbor 10.22.255.253 activate
+  neighbor 10.22.255.254 activate
+ exit-address-family
+!
+end
+write memory
+```
+
+- [ ] **Step 5: Verify BGP EVPN sessions on ASR**
+
+SSH to `102.132.16.1`:
+```
+show bgp l2vpn evpn summary
+```
+Expected: 3 neighbors (10.22.255.251, 10.22.255.252, 10.22.255.253) all showing `Established` with non-zero `MsgRcvd` and `MsgSent`.
+
+- [ ] **Step 6: Verify BGP EVPN sessions on each C9300**
+
+Run on Deido, Bonapriso, and Kotto:
+```
+show bgp l2vpn evpn summary
+```
+Expected on each: 3 remote peers all `Established`.
+
+---
+
+### Task 10: End-to-End Verification
+
+**Purpose:** Confirm EVPN routes are exchanged, NVE peers are up, and the data plane is forwarding L2 traffic across all 4 sites.
+
+- [ ] **Step 1: Verify EVPN routes on ASR**
+
+SSH to `102.132.16.1`:
+```
+show bgp l2vpn evpn
+show l2vpn evpn mac-ip
+show nve peers
+```
+Expected:
+- `show bgp l2vpn evpn`: Type-3 IMET routes from all 4 VTEPs (10.22.255.251/252/253/254) visible
+- `show nve peers`: 3 remote VTEP entries (10.22.255.251, 10.22.255.252, 10.22.255.253) all `UP`
+- `show l2vpn evpn mac-ip`: empty until client traffic flows — this is normal
+
+- [ ] **Step 2: Verify EVPN routes on Deido**
+
+```
+show bgp l2vpn evpn
+show nve peers
+```
+Expected: Type-3 routes from the other 3 VTEPs. 3 NVE peers UP.
+
+- [ ] **Step 3: Verify EVPN routes on Bonapriso**
+
+```
+show bgp l2vpn evpn
+show nve peers
+```
+Expected: Type-3 routes from the other 3 VTEPs. 3 NVE peers UP.
+
+- [ ] **Step 4: Verify EVPN routes on Kotto**
+
+```
+show bgp l2vpn evpn
+show nve peers
+```
+Expected: Type-3 routes from the other 3 VTEPs. 3 NVE peers UP.
+
+- [ ] **Step 5: Traffic test (once MikroTik CEs are connected on VLAN 245)**
+
+From any ABN client device at one site, ping an ABN client at another site within 192.168.10.0/24. Then verify MAC learning:
+
+On C9300s:
+```
+show mac address-table vlan 245
+```
+Expected: MAC addresses from remote sites visible, associated with the NVE interface.
+
+On ASR:
+```
+show bridge-domain 245 mac
+show l2vpn evpn mac-ip
+```
+Expected: Remote MACs learnt via BGP (Type-2 routes) from VTEPs at all three spoke sites.
+
+- [ ] **Step 6: Save post-change running configs**
+
+Capture and save `show run` from each device:
+- `cmr-dla-akw-mpls-asr01-post-evpn-change.txt`
+- `cmr-dla-dei-mpls-sw01-post-evpn-change.txt`
+- `cmr-dla-bpi-mpls-sw01-post-evpn-change.txt`
+- `cmr-dla-kot-mpls-sw01-post-evpn-change.txt`
+
+---
+
+### Task 11: Rollback (Execute Only If Needed)
+
+**Purpose:** Remove EVPN-VXLAN config and restore pre-change state if any step fails unrecoverably.
+
+- [ ] **BGP rollback — all devices (non-disruptive, no reload)**
+
+Run on each device:
+```
+conf t
+router bgp 327820
+ no address-family l2vpn evpn
+end
+write memory
+```
+
+- [ ] **NVE rollback — all devices**
+
+```
+conf t
+no interface nve1
+end
+write memory
+```
+
+- [ ] **EVI + EVPN global rollback — all devices**
+
+```
+conf t
+no l2vpn evpn instance 245 vlan-based
+no l2vpn evpn
+end
+write memory
+```
+
+- [ ] **Bridge-domain rollback — ASR only**
+
+SSH to `102.132.16.1`:
+```
+conf t
+no bridge-domain 245
+end
+write memory
+```
+
+- [ ] **VLAN rollback — C9300s only**
+
+Run on Deido, Bonapriso, Kotto:
+```
+conf t
+no vlan configuration 245
+no vlan 245
+end
+write memory
+```
+
+- [ ] **SDM rollback — C9300s only (requires reload, schedule maintenance window)**
+
+Run on each C9300 that was changed:
+```
+conf t
+sdm prefer default
+end
+write memory
+reload
+```
+Verify after reload: `show sdm prefer` → `The current template is the default template.`

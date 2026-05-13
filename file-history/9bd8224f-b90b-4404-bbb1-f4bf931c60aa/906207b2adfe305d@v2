@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-navy:      #0D2B45;
+  --color-navy-dark: #0a2038;
+  --color-teal:      #0D9488;
+  --color-teal-dark: #0b7a71;
+  --color-dark:      #060e1a;
+  --color-dark-card: #0a1628;
+  --color-gold:      #E87328;
+
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #060e1a;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}

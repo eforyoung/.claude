@@ -1,0 +1,100 @@
+---
+name: network-diagram
+description: Build network diagrams for Draw.io. Guides through topology questions then outputs ready-to-import XML following SWECOM naming conventions, layout hierarchy, legend, and title block.
+---
+
+# Network Diagram Skill
+
+## Global Standards (apply to every diagram, no exceptions)
+
+### File Format
+- Output format: native Google Draw.io (`.drawio`)
+- `mxfile` tag MUST include `libs="cisco"` so the Cisco shape library auto-loads on open
+
+### Page Setup
+- Paper size: **A4 Landscape** — `pageWidth="1169" pageHeight="827"`
+- Always set `background="none"` and `grid="1" gridSize="10"`
+
+### Title
+- Position: top of the canvas, above all topology elements
+- Font: **Cambria**, size **24**, bold, centred
+- Text is the diagram title in ALL CAPS
+- Use a `text` cell with `fontFamily=Cambria;fontSize=24;fontStyle=1;align=center`
+
+### Equipment Icons — Cisco 19 (`mxgraph.cisco`)
+All network and server devices MUST use a Cisco 19 shape from the `mxgraph.cisco` stencil library.
+Never use plain rectangles for devices.
+
+| Device type | Shape |
+|---|---|
+| Spine / Core L3 switch | `mxgraph.cisco.switches.multilayer_switch` |
+| Leaf / Access switch | `mxgraph.cisco.switches.workgroup_switch` |
+| Router / WAN router | `mxgraph.cisco.routers.router` |
+| Controller / Management server (APIC, K8s master) | `mxgraph.cisco.servers.application_server` |
+| Standard server / Worker node / Host | `mxgraph.cisco.servers.standard_server` |
+| WAN / Internet cloud | `mxgraph.cisco.cloud.cloud` |
+| Firewall | `mxgraph.cisco.security.firewall` |
+| PC / End host | `mxgraph.cisco.computers_and_peripherals.pc` |
+
+Icon style template:
+```
+shape=mxgraph.cisco.XXX.YYY;html=1;pointerEvents=1;fillColor=<COLOR>;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=<COLOR>;
+```
+- Label goes **below** the icon (`verticalLabelPosition=bottom`)
+- `fillColor` and `fontColor` use the same colour code per device role
+- Non-Cisco logical elements (pods, services, VRFs, overlays) may use styled rounded rectangles
+
+### Colour Coding
+| Role | Fill colour |
+|---|---|
+| Spine / Core | `#1F77B4` |
+| Leaf / Access | `#2E86AB` |
+| WAN router | `#D32F2F` |
+| Controller / Management | `#F57C00` |
+| Server / Worker | `#1976D2` |
+| End host | `#06A77D` |
+| K8s master | `#7B1FA2` |
+
+---
+
+When invoked, follow these 5 steps in order. Do not skip steps or combine them.
+
+## Step 1 — Identify diagram type
+
+Ask the user:
+> "Which diagram type are you building?
+> - PHY — Physical topology (full port-level detail)
+> - HLD — High Level Design (existing or target state)
+> - L2-POP — Layer 2 POP design
+> - LOGICAL — Logical / IP design
+> - MPLS-PRE — MPLS client pre-migration
+> - MPLS-POST — MPLS client post-migration
+> - TRANSMISSION — Transmission / WAN links"
+
+Wait for the answer before proceeding.
+
+## Step 2 — Gather metadata
+
+Ask for each field one message at a time:
+1. "What is the diagram title? (will be uppercased)"
+2. "What is the date? (DD-MM-YYYY, or press enter for today)"
+3. "What is the location? (city or site name)"
+4. "Who is the client? (e.g. INTERNAL SWECOM, ABN, SORESTO)"
+5. "What services does this diagram cover? (for the DESCRIPTION field)"
+6. "What version number? (default: 01)"
+
+## Step 3 — Gather topology
+
+[See per-template question sets in the TEMPLATES section below]
+
+## Step 4 — Generate XML
+
+[See STYLE GUIDE and TEMPLATES sections below]
+Output the complete XML in a fenced code block labeled `xml`.
+Always include title block, legend, and all devices with connectors.
+
+## Step 5 — Import instructions
+
+After the XML, always add:
+> **To import:** Open Draw.io → Extras → Edit Diagram → select all → paste XML → OK.
+> Or: File → Import from → Device → select a .xml file if you saved it first.

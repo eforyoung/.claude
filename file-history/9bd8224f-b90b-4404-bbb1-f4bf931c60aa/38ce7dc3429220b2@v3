@@ -1,0 +1,89 @@
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+
+const services = [
+  { label: 'Communication & Connectivity', slug: 'intelligent-communication' },
+  { label: 'Security & Surveillance',      slug: 'security-surveillance-fleet' },
+  { label: 'IoT & Automation',             slug: 'iot-automation' },
+  { label: 'Professional IT',              slug: 'professional-it' },
+  { label: 'AI Strategy',                  slug: 'ai-strategy' },
+  { label: 'AI Setup & Integration',       slug: 'ai-setup-integration' },
+  { label: 'Corporate Training',           slug: 'corporate-training' },
+]
+
+export function Footer({ locale }: { locale: string }) {
+  const t = useTranslations('footer')
+
+  return (
+    <footer className="bg-[#040a12] border-t border-white/[0.07] pt-16 pb-9 px-14">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
+        {/* Brand */}
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center"
+                 style={{ border: '1.5px solid rgba(13,148,136,0.5)' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E87328"
+                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M2 7l10 7 10-7"/>
+              </svg>
+            </div>
+            <div className="font-display font-bold text-[17px] tracking-wider leading-none">
+              JENEUS
+              <span className="block text-[10px] font-normal text-white/45 tracking-[0.1em] uppercase">Co. Ltd</span>
+            </div>
+          </div>
+          <p className="text-[13.5px] text-white/35 leading-relaxed max-w-[260px]">{t('tagline')}</p>
+        </div>
+
+        {/* Services */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('services')}</h4>
+          <ul className="flex flex-col gap-2.5">
+            {services.map(s => (
+              <li key={s.slug}>
+                <Link href={`/${locale}/services/${s.slug}`}
+                      className="text-[13.5px] text-white/55 hover:text-teal transition-colors">{s.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Company */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('company')}</h4>
+          <ul className="flex flex-col gap-2.5">
+            {[['About Us', 'about'], ['Blog', 'blog'], ['Contact', 'contact']].map(([label, path]) => (
+              <li key={path}>
+                <Link href={`/${locale}/${path}`}
+                      className="text-[13.5px] text-white/55 hover:text-teal transition-colors">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('getInTouch')}</h4>
+          <ul className="flex flex-col gap-2.5 text-[13.5px] text-white/55">
+            <li>Commercial Bank Building, 4th Floor</li>
+            <li>Rue Njo Njo Bonapriso, Douala, Africa</li>
+            <li>
+              <a href="mailto:foryoungeustace@jeneustech.com"
+                 className="hover:text-teal transition-colors">foryoungeustace@jeneustech.com</a>
+            </li>
+            <li>
+              <a href="tel:+237652527404" className="hover:text-teal transition-colors">+237 652 52 74 04</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr className="border-white/[0.07] mb-7" />
+      <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-[12.5px] text-white/25">
+        <span>© {new Date().getFullYear()} JENEUS Co. Ltd. {t('rights')}</span>
+        <span>EN · FR · ES</span>
+      </div>
+    </footer>
+  )
+}

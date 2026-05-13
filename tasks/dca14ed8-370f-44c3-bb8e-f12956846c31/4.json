@@ -1,0 +1,9 @@
+{
+  "id": "4",
+  "subject": "Present design and get approval",
+  "description": "Walk through design sections (architecture, components, data flow, error handling, testing) and get user approval",
+  "activeForm": "Presenting design",
+  "status": "pending",
+  "blocks": [],
+  "blockedBy": []
+}

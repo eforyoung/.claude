@@ -1,0 +1,55 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+USER = "netauto"
+PASS = "Aut0Lab!"
+
+
+def nxapi(host, command, cmd_type="cli_show"):
+    url = f"https://{host}/ins"
+    headers = {"Content-Type": "application/json"}
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": cmd_type,
+            "chunk": "0",
+            "sid": "1",
+            "input": command,
+            "output_format": "json"
+        }
+    }
+    try:
+        r = requests.post(url, headers=headers, data=json.dumps(payload),
+                          auth=(USER, PASS), verify=False, timeout=5)
+        r.raise_for_status()
+        data = r.json()
+        output = data["ins_api"]["outputs"]["output"]
+        code = output.get("code", "unknown")
+        if code != "200":
+            print(f"  [ERROR] NX-OS rejected command '{command}': {output.get('msg')}")
+            return None
+        return output.get("body")
+    except requests.exceptions.ConnectionError:
+        print(f"  [ERROR] Cannot reach {host} — is the switch up?")
+        return None
+    except requests.exceptions.Timeout:
+        print(f"  [ERROR] Timeout connecting to {host}")
+        return None
+
+
+# Valid command
+print("Valid command:")
+body = nxapi("192.168.1.1", "show hostname")
+if body:
+    print(f"  Hostname: {body['hostname']}")
+
+# Invalid command — intentional error
+print("\nInvalid command:")
+body = nxapi("192.168.1.1", "show banana")
+
+# Unreachable host
+print("\nUnreachable host:")
+body = nxapi("192.168.1.99", "show version")

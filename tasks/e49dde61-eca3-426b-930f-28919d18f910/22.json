@@ -1,0 +1,9 @@
+{
+  "id": "22",
+  "subject": "Task 6: End-to-end verification",
+  "description": "Verify bridge-domain detail, MAC learning, Gi0/0/5 physical status, save running configs.",
+  "activeForm": "Running end-to-end verification",
+  "status": "in_progress",
+  "blocks": [],
+  "blockedBy": []
+}

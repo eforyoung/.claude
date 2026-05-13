@@ -1,0 +1,221 @@
+# JENEUS Co. Ltd — Website Design Specification
+**Date:** 2026-04-22  
+**Domain:** jeneustech.com  
+**Status:** Approved by stakeholder
+
+---
+
+## 1. Project Overview
+
+### Company
+**JENEUS Co. Ltd** — Africa's AI-Powered Tech Partner  
+Commercial Bank Building, 4th Floor, Rue Njo Njo Bonapriso, Douala, Cameroon  
+Phone: +237 652 52 74 04  
+Email: foryoungeustace@jeneustech.com  
+Founded: 2022
+
+### Vision
+"To be Cameroon's leading architect of intelligent infrastructure — driving a future where businesses are seamlessly connected, digitally secure, and empowered by AI-driven automation and sustainable power."
+
+### Mission
+"To deliver expert-led innovation through high-performance IP Networking and Cybersecurity. By integrating Artificial Intelligence, PBX systems, IoT, and Power Management, JENEUS Co. Ltd provides the resilient, smart foundation businesses need to automate workflows, protect assets, and achieve uninterrupted growth."
+
+### Website Goal
+A **marketing/brochure website** — showcase services, build credibility, and generate leads via contact form and AI chatbot. No client portal or e-commerce in scope.
+
+### Target Audience
+Local Cameroon businesses, pan-African enterprises, and international clients including NGOs, multinationals, and diaspora businesses operating in the region.
+
+---
+
+## 2. Tech Stack
+
+| Layer | Technology | Rationale |
+|---|---|---|
+| Frontend | Next.js 14 (App Router) | SSG/SSR, SEO-optimised, Vercel-native |
+| Styling | Tailwind CSS | Utility-first, consistent design tokens |
+| i18n | next-intl | URL-based routing (`/en`, `/fr`, `/es`), type-safe translations |
+| CMS | Sanity v3 | Headless, trilingual content management via Studio UI |
+| Hosting | Vercel | Free tier sufficient for marketing site, auto-deploys on Sanity save |
+| Email (forms) | Formspree | Zero-backend form-to-email forwarding, free up to 50 submissions/month |
+| Email (transactional) | Resend | Triggered emails, future automation |
+| Forms | React Hook Form + Zod | Validation, accessible |
+| SEO | Next.js Metadata API + next-sitemap | Auto sitemap, Open Graph, structured data |
+
+### How it fits together
+1. All page content lives in **Sanity** — editors update EN/FR/ES fields side by side in Studio
+2. **Vercel** rebuilds the site automatically on every Sanity save via webhook
+3. Contact form submissions post to **Formspree**, which forwards to `foryoungeustace@jeneustech.com`
+4. The chatbot captures conversation transcripts and emails them to `foryoungeustace@jeneustech.com`
+5. Language switcher changes the URL prefix (`/en` → `/fr`) — all routes are pre-rendered for each locale
+
+---
+
+## 3. Languages
+
+| Code | Language | Status |
+|---|---|---|
+| `en` | English | Primary / default |
+| `fr` | French | Full translation required |
+| `es` | Spanish | Full translation required |
+
+URL structure: `jeneustech.com/en/services`, `jeneustech.com/fr/services`, `jeneustech.com/es/services`  
+Language switcher: pill buttons in the navigation bar (EN · FR · ES)  
+All Sanity documents carry EN/FR/ES content fields. Missing translations fall back to English.
+
+---
+
+## 4. Visual Design
+
+### Brand Colours
+| Role | Hex | Usage |
+|---|---|---|
+| Primary — Deep Navy | `#0D2B45` | Header, footer, hero backgrounds, section accents |
+| Accent — Deep Teal | `#0D9488` | CTAs, icons, hover states, highlights, section labels |
+| Accent Hover | `#0b7a71` | Button hover states |
+| Background | `#060e1a` | Page body dark |
+| Surface | `#0a2038` | Card/section alternates |
+| Text Primary | `#FFFFFF` | Headings on dark backgrounds |
+| Text Muted | `rgba(255,255,255,0.55)` | Body copy, subtitles |
+| Border | `rgba(255,255,255,0.07)` | Card borders, dividers |
+
+**Note:** The orange (`#E87328`) in the JENEUS logo is retained on the logo envelope icon only. The teal accent replaces it throughout the site.
+
+### Typography
+| Role | Font | Weight |
+|---|---|---|
+| Headlines | Sora (Google Fonts) | 700, 800 |
+| Body / UI | Inter (Google Fonts) | 400, 500, 600, 700 |
+
+### Design Language
+Combines two reference aesthetics:
+- **Architectural / editorial** (Nine to Five Studio): bold section typography with wide letter-spacing, structural grid overlays, content anchored to viewport edges, geometric accent elements
+- **Premium dark SaaS** (Nextsense): dark cinematic hero sections, frosted-glass nav, large expressive hero copy, smooth hover interactions, pill-shaped CTAs
+
+### Key Design Patterns
+- Frosted-glass fixed nav with backdrop blur
+- Grid overlay on hero section (teal, low opacity)
+- Diagonal architectural accent on hero right panel
+- Section labels: small caps with preceding horizontal rule in teal
+- Service cards: top-border sweep animation on hover
+- Animated concentric rings in About section visual
+- Watermark brand name behind CTA band
+- Scroll indicator (bottom-right of hero)
+
+---
+
+## 5. Site Structure
+
+### Pages
+
+| Route | Page | Description |
+|---|---|---|
+| `/` | Home | Hero, Stats, Clients, Services overview, About teaser, Why JENEUS, CTA band |
+| `/about` | About Us | Full company story, Vision/Mission, team, values |
+| `/services` | Services Overview | All 7 pillars with summary cards linking to sub-pages |
+| `/services/intelligent-communication` | Communication & Connectivity | AI-PBX, WiFi, VoIP, chatbots |
+| `/services/security-surveillance-fleet` | Security & Fleet | Cybersecurity, cameras, fleet telematics, driver AI |
+| `/services/iot-automation` | IoT & Automation | Sensors, power management, workflow automation |
+| `/services/professional-it` | Professional IT | Data centers, managed IT, installation & maintenance |
+| `/services/ai-strategy` | AI Strategy & Audit | Readiness audit, ROI analysis, workflow bottleneck mapping |
+| `/services/ai-setup-integration` | AI Setup & Integration | Claude, ChatGPT, Gemini setup, API integration, Custom GPTs |
+| `/services/corporate-training` | Corporate Training | Prompt engineering, security training, AI for Individuals |
+| `/blog` | Blog / News | Post listing with category filter |
+| `/blog/[slug]` | Blog Post | Individual article |
+| `/contact` | Contact | Contact form + details + map |
+
+All routes are prefixed per locale: `/en/`, `/fr/`, `/es/`
+
+### Homepage Sections (in order)
+1. **Navigation** — logo, links, language switcher, "Get in Touch" CTA
+2. **Hero** — tag pill, headline, subheading, two CTAs, scroll indicator
+3. **Stats Strip** — 4+ Clients, 7 Service Pillars, 3 Languages, 24/7 Support, Founded 2022
+4. **Clients Strip** — "Trusted by" with client name list (Ennovative Gaming SARL, SWECOM, CAMALCO, UBA Cameroon, Caverton Aviation, Connection Cameroon, NTACCUL, SB Capital)
+5. **Services Grid** — 7 cards (3×2 + full-width last card)
+6. **About Split** — visual/rings left, vision/mission right
+7. **Why JENEUS** — 4 differentiator cards
+8. **CTA Band** — full-width navy band with teal-accented headline and teal CTA button
+9. **Contact Section** — info column + enquiry form
+10. **Footer** — logo, service links, company links, contact details, language indicator
+11. **Chatbot Widget** — floating bottom-right
+
+---
+
+## 6. Contact Form
+
+**Fields:** Full Name*, Company, Email*, Phone, Service of Interest (dropdown), Describe Your Challenge*  
+**Submission:** POST to Formspree endpoint → forwarded to `foryoungeustace@jeneustech.com`  
+**Subject line:** `New Enquiry from jeneustech.com`  
+**Reply-to:** Set to visitor's email address for one-click replies  
+**Success state:** Form replaced with confirmation message  
+**Fallback:** If Formspree unavailable, `mailto:` opens email client with fields pre-populated  
+**Response SLA shown:** "We typically respond within 4 business hours"
+
+---
+
+## 7. Chatbot Widget
+
+**Purpose:** First-line problem capture — qualify the visitor's need before routing to the team  
+**Trigger:** Floating 💬 button, bottom-right corner, with green "online" pulse indicator  
+**Opening message:** Greeting + 6 quick-reply buttons
+
+### Quick Reply Topics
+1. 🔧 IT Support
+2. 📋 Our Services
+3. 💰 Get a Quote
+4. 📡 Network Issue
+5. 🤖 AI Integration
+6. 🛡️ Cybersecurity
+
+### Flow
+Each quick reply triggers 2 contextual follow-up questions to capture problem details, then asks for name and contact email/phone.
+
+When the visitor types their email address, the bot:
+1. Captures the full conversation transcript
+2. Fires a `mailto:` to `foryoungeustace@jeneustech.com` with subject `Chatbot Enquiry from jeneustech.com — visitor@email.com` and the full chat log in the body
+
+**Future enhancement:** Replace `mailto:` trigger with a Formspree/API endpoint for reliable server-side delivery.
+
+---
+
+## 8. Sanity CMS Data Model (outline)
+
+### Document Types
+| Type | Fields |
+|---|---|
+| `page` | title (i18n), slug, sections[] |
+| `service` | title (i18n), slug, icon, summary (i18n), body (i18n, portable text), pillarNumber |
+| `blogPost` | title (i18n), slug, author, publishedAt, category, excerpt (i18n), body (i18n, portable text), featuredImage |
+| `siteSettings` | siteName, seo (title, description per locale), contactEmail, phone, address, socialLinks[] |
+| `testimonial` | clientName, company, quote (i18n), logo |
+| `client` | name, logo, url |
+
+### i18n Strategy
+Each translatable field uses the `i18n` annotation pattern: `{ en: string, fr: string, es: string }`. The Next.js frontend reads the appropriate locale key at render time via `next-intl`.
+
+---
+
+## 9. SEO
+
+- **Metadata API** on every page: `title`, `description`, `og:image`, `og:title` per locale
+- **Sitemap:** `next-sitemap` generates `/sitemap.xml` with all routes × 3 locales
+- **Structured data:** `Organization` schema on homepage, `Service` schema on service pages
+- **Canonical URLs:** Hreflang tags for EN/FR/ES on every page
+- **Performance:** All images via `next/image` with WebP + lazy loading; fonts preloaded
+
+---
+
+## 10. Approved Mockup
+
+Working HTML prototype approved by stakeholder:  
+`C:\JENEUS FILES\.superpowers\brainstorm\homepage-mockup-v4.html`
+
+Key approved decisions:
+- Deep Teal `#0D9488` as accent (not Champagne Gold, not orange)
+- Hero headline: `clamp(36px, 4.2vw, 62px)` — refined, not oversized
+- "Africa's AI-Powered Tech Partner" tag line (not "Cameroon's")
+- Stats: 4+ Enterprise Clients
+- Clients strip: Ennovative Gaming SARL, SWECOM, CAMALCO, UBA Cameroon, Caverton Aviation, Connection Cameroon, NTACCUL, SB Capital
+- Full address: Commercial Bank Building, 4th Floor, Rue Njo Njo Bonapriso, Douala, Cameroon
+- Contact email: foryoungeustace@jeneustech.com
+- Chatbot with 6 quick-reply categories and transcript-to-email capture

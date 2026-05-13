@@ -1,0 +1,190 @@
+<mxfile host="Google Drive" modified="2026-04-29T00:00:00.000Z" agent="Mozilla/5.0" version="24.2.0" type="google" libs="cisco">
+  <diagram name="Lab 3 - Multi-Site Fabric" id="lab-03">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== TITLE BLOCK ===== -->
+        <mxCell id="title-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="450" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="TITLE:       LAB 3 MULTI-SITE FABRIC" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="665" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="690" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="715" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="version" value="VERSION:     01" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="740" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc" value="DESCRIPTION: Multi-site fabric with inter-site WAN connectivity" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="765" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="location" value="LOCATION:    SITE A + SITE B" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="790" width="420" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="legend-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="650" width="320" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;fontSize=11;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="505" y="662" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-sp" value="" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="686" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-sp-t" value="Spine — Nexus 9000v" style="text;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="537" y="688" width="260" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lf" value="" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="714" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lf-t" value="Leaf — Nexus 9000v" style="text;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="537" y="716" width="260" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-rt" value="" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#D32F2F;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="742" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-rt-t" value="WAN Router — CSR 1000v (IOS-XE)" style="text;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="537" y="744" width="260" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-wl-t" value="— — WAN Link (Inter-Site)" style="text;fontSize=10;align=left;fontColor=#FF6F00;" vertex="1" parent="1">
+          <mxGeometry x="505" y="772" width="280" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SITE A BOUNDARY ===== -->
+        <mxCell id="site-a-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1F77B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="28" width="310" height="590" as="geometry"/>
+        </mxCell>
+        <mxCell id="site-a-title" value="SITE A — DATACENTER 1" style="text;fontSize=13;fontStyle=1;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="36" width="290" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE A — SPINE LAYER -->
+        <mxCell id="sa-sp-lbl" value="SPINE LAYER" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-s1" value="SITE-A-SPINE-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="68" y="96" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-s2" value="SITE-A-SPINE-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="238" y="96" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE A — LEAF LAYER -->
+        <mxCell id="sa-lf-lbl" value="LEAF LAYER" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="50" y="268" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-l1" value="SITE-A-LEAF-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="68" y="296" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-l2" value="SITE-A-LEAF-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="238" y="296" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE A — WAN EDGE -->
+        <mxCell id="sa-wan-lbl" value="WAN EDGE" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#D32F2F;" vertex="1" parent="1">
+          <mxGeometry x="50" y="468" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="wan-a" value="WAN-ROUTER-A&#xa;CSR 1000v" style="shape=mxgraph.cisco.routers.router;html=1;pointerEvents=1;fillColor=#D32F2F;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#D32F2F;" vertex="1" parent="1">
+          <mxGeometry x="152" y="494" width="70" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE A INTERNAL LINKS -->
+        <mxCell id="sa-s1-l1" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sa-s1" target="sa-l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-s1-l2" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sa-s1" target="sa-l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-s2-l1" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sa-s2" target="sa-l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-s2-l2" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sa-s2" target="sa-l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-l1-wan" value="" style="endArrow=none;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="sa-l1" target="wan-a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sa-l2-wan" value="" style="endArrow=none;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="sa-l2" target="wan-a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SITE B BOUNDARY ===== -->
+        <mxCell id="site-b-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1F77B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="830" y="28" width="310" height="590" as="geometry"/>
+        </mxCell>
+        <mxCell id="site-b-title" value="SITE B — DATACENTER 2" style="text;fontSize=13;fontStyle=1;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="840" y="36" width="290" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE B — SPINE LAYER -->
+        <mxCell id="sb-sp-lbl" value="SPINE LAYER" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="68" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-s1" value="SITE-B-SPINE-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="868" y="96" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-s2" value="SITE-B-SPINE-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="96" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE B — LEAF LAYER -->
+        <mxCell id="sb-lf-lbl" value="LEAF LAYER" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="850" y="268" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-l1" value="SITE-B-LEAF-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="868" y="296" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-l2" value="SITE-B-LEAF-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="296" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE B — WAN EDGE -->
+        <mxCell id="sb-wan-lbl" value="WAN EDGE" style="text;fontSize=10;fontStyle=1;align=center;fontColor=#D32F2F;" vertex="1" parent="1">
+          <mxGeometry x="850" y="468" width="270" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="wan-b" value="WAN-ROUTER-B&#xa;CSR 1000v" style="shape=mxgraph.cisco.routers.router;html=1;pointerEvents=1;fillColor=#D32F2F;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#D32F2F;" vertex="1" parent="1">
+          <mxGeometry x="950" y="494" width="70" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- SITE B INTERNAL LINKS -->
+        <mxCell id="sb-s1-l1" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sb-s1" target="sb-l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-s1-l2" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sb-s1" target="sb-l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-s2-l1" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sb-s2" target="sb-l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-s2-l2" value="" style="endArrow=none;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" parent="1" source="sb-s2" target="sb-l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-l1-wan" value="" style="endArrow=none;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="sb-l1" target="wan-b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb-l2-wan" value="" style="endArrow=none;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="sb-l2" target="wan-b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== WAN CLOUD (INTER-SITE) ===== -->
+        <mxCell id="wan-cloud" value="WAN / INTERNET" style="shape=mxgraph.cisco.cloud.cloud;html=1;pointerEvents=1;fillColor=#f5f5f5;strokeColor=#FF6F00;strokeWidth=3;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=11;fontColor=#FF6F00;" vertex="1" parent="1">
+          <mxGeometry x="510" y="494" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="wan-a-cloud" value="" style="endArrow=none;html=1;strokeColor=#FF6F00;strokeWidth=3;dashed=1;" edge="1" parent="1" source="wan-a" target="wan-cloud">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="wan-cloud-b" value="" style="endArrow=none;html=1;strokeColor=#FF6F00;strokeWidth=3;dashed=1;" edge="1" parent="1" source="wan-cloud" target="wan-b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

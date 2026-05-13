@@ -1,0 +1,9 @@
+{
+  "id": "21",
+  "subject": "Task 5: Kotto C9300 — Configure VLAN 1630 and xconnect",
+  "description": "Create VLAN 1630, SVI xconnect to hub VC 1630, assign CE access port.",
+  "activeForm": "Configuring Kotto spoke",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

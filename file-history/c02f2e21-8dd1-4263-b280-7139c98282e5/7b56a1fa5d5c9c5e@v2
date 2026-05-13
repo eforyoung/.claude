@@ -1,0 +1,128 @@
+param(
+    [string]$ip       = "192.168.195.129",
+    [string]$username = "admin",
+    [string]$password = "Cisco123"
+)
+
+$devices = @(
+    @{ Name = "SPINE-1"; Port = 32769; Commands = @(
+        "show bgp l2vpn evpn summary",
+        "show bgp l2vpn evpn",
+        "show ip ospf neighbors"
+    )},
+    @{ Name = "LEAF-1";  Port = 32770; Commands = @(
+        "show bgp l2vpn evpn summary",
+        "show bgp l2vpn evpn",
+        "show nve peers",
+        "show nve vni"
+    )},
+    @{ Name = "LEAF-2";  Port = 32771; Commands = @(
+        "show bgp l2vpn evpn summary",
+        "show bgp l2vpn evpn",
+        "show nve peers",
+        "show nve vni"
+    )}
+)
+
+$buf = New-Object byte[] 32768
+
+function Drain-Stream($stream, [int]$waitMs = 3000) {
+    Start-Sleep -Milliseconds $waitMs
+    $out = ""
+    $extend = (Get-Date).AddMilliseconds(300)
+    while ((Get-Date) -lt $extend) {
+        if ($stream.DataAvailable) {
+            $n = $stream.Read($buf, 0, $buf.Length)
+            $raw = $buf[0..($n-1)]
+            $i = 0
+            while ($i -lt $raw.Count) {
+                if ($raw[$i] -eq 0xFF) { $i += 3; continue }
+                $out += [char]$raw[$i]; $i++
+            }
+            $extend = (Get-Date).AddMilliseconds(300)
+        } else {
+            Start-Sleep -Milliseconds 50
+        }
+    }
+    return $out
+}
+
+function Send-Cmd($stream, [string]$cmd) {
+    $bytes = [System.Text.Encoding]::ASCII.GetBytes("$cmd`r`n")
+    $stream.Write($bytes, 0, $bytes.Length)
+    $stream.Flush()
+}
+
+function Wait-For-Prompt($stream, [int]$timeoutSec = 30) {
+    $out = ""
+    $deadline = (Get-Date).AddSeconds($timeoutSec)
+    while ((Get-Date) -lt $deadline) {
+        if ($stream.DataAvailable) {
+            $n = $stream.Read($buf, 0, $buf.Length)
+            $raw = $buf[0..($n-1)]
+            $i = 0
+            while ($i -lt $raw.Count) {
+                if ($raw[$i] -eq 0xFF) { $i += 3; continue }
+                $out += [char]$raw[$i]; $i++
+            }
+            if ($out -match '#') { break }
+        } else {
+            Start-Sleep -Milliseconds 100
+        }
+    }
+    return $out
+}
+
+foreach ($dev in $devices) {
+    Write-Host "`n$('='*70)" -ForegroundColor Cyan
+    Write-Host " $($dev.Name)  (port $($dev.Port))" -ForegroundColor Cyan
+    Write-Host "$('='*70)" -ForegroundColor Cyan
+
+    try {
+        $client = New-Object System.Net.Sockets.TcpClient
+        $client.Connect($ip, $dev.Port)
+        $stream = $client.GetStream()
+        $stream.ReadTimeout = 200
+
+        # Login sequence with fixed delays (same approach that worked for config pull)
+        Drain-Stream $stream 4000 | Out-Null
+        Send-Cmd $stream $username
+        Drain-Stream $stream 2000 | Out-Null
+        Send-Cmd $stream $password
+        Wait-For-Prompt $stream 10 | Out-Null
+        Send-Cmd $stream "terminal length 0"
+        Wait-For-Prompt $stream 5 | Out-Null
+
+        foreach ($cmd in $dev.Commands) {
+            Send-Cmd $stream $cmd
+            # Collect output until we see the prompt again
+            $out = ""
+            $deadline = (Get-Date).AddSeconds(15)
+            while ((Get-Date) -lt $deadline) {
+                Start-Sleep -Milliseconds 200
+                while ($stream.DataAvailable) {
+                    $n = $stream.Read($buf, 0, $buf.Length)
+                    $raw = $buf[0..($n-1)]
+                    $i = 0
+                    while ($i -lt $raw.Count) {
+                        if ($raw[$i] -eq 0xFF) { $i += 3; continue }
+                        $out += [char]$raw[$i]; $i++
+                    }
+                }
+                if ($out -match '#') { break }
+            }
+            # Clean output: strip echoed command and trailing prompt
+            $lines = $out -replace "`r", "" -split "`n"
+            $lines = $lines | Where-Object { $_ -notmatch ("^" + [regex]::Escape($cmd)) -and $_ -notmatch '^\S+#\s*$' }
+            $clean = ($lines -join "`n").Trim()
+
+            Write-Host "`n--- $cmd ---" -ForegroundColor Yellow
+            Write-Host $clean
+        }
+
+        Send-Cmd $stream "exit"
+        $client.Close()
+    } catch {
+        Write-Host "ERROR: $_" -ForegroundColor Red
+    }
+}

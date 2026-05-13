@@ -1,0 +1,117 @@
+'use client'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Button } from '@/components/ui/Button'
+
+const schema = z.object({
+  name:    z.string().min(1, 'Name is required'),
+  company: z.string().optional(),
+  email:   z.string().email('Valid email required'),
+  phone:   z.string().optional(),
+  service: z.string().optional(),
+  message: z.string().min(10, 'Please describe your challenge (min 10 characters)'),
+})
+
+type FormData = z.infer<typeof schema>
+
+const SERVICE_OPTIONS = [
+  'Intelligent Communication & Connectivity',
+  'Security, Surveillance & Fleet Intelligence',
+  'IoT & Business Automation',
+  'Professional IT Services',
+  'AI Strategy & Readiness Audit',
+  'AI Setup & Integration',
+  'Corporate Training & AI-Ops Workshops',
+  'General Enquiry',
+]
+
+const inputCls = 'w-full rounded px-4 py-3 text-white text-sm outline-none transition-colors placeholder:text-white/25 focus:border-teal'
+const inputStyle = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }
+
+export function ContactForm({ formspreeId }: { formspreeId: string }) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+    resolver: zodResolver(schema),
+  })
+
+  async function onSubmit(data: FormData) {
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body:    JSON.stringify({ ...data, _replyto: data.email, _subject: 'New Enquiry from jeneustech.com' }),
+      })
+      if (!res.ok) throw new Error()
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  if (status === 'success') {
+    return (
+      <div className="p-8 text-center rounded" style={{ background: 'rgba(13,148,136,0.08)', border: '1px solid rgba(13,148,136,0.3)' }}>
+        <div className="text-4xl mb-4">✅</div>
+        <h3 className="font-display font-bold text-xl mb-2">Message Sent!</h3>
+        <p className="text-white/55 text-sm leading-relaxed">
+          Thank you for reaching out. We'll respond within 4 business hours at{' '}
+          <strong className="text-teal">foryoungeustace@jeneustech.com</strong>.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
+      <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="name" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Full Name *</label>
+          <input id="name" {...register('name')} className={inputCls} style={inputStyle} placeholder="John Doe" />
+          {errors.name && <p className="text-red-400 text-[12px]">{errors.name.message}</p>}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="company" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Company</label>
+          <input id="company" {...register('company')} className={inputCls} style={inputStyle} placeholder="ACME Corp" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="email" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Email *</label>
+          <input id="email" type="email" {...register('email')} className={inputCls} style={inputStyle} placeholder="john@company.com" />
+          {errors.email && <p className="text-red-400 text-[12px]">{errors.email.message}</p>}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="phone" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Phone</label>
+          <input id="phone" type="tel" {...register('phone')} className={inputCls} style={inputStyle} placeholder="+237 6XX XX XX XX" />
+        </div>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="service" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Service of Interest</label>
+        <select id="service" {...register('service')} className={`${inputCls} cursor-pointer`} style={{ ...inputStyle, color: 'rgba(255,255,255,0.85)' }}>
+          <option value="">Select a service area…</option>
+          {SERVICE_OPTIONS.map(s => <option key={s} style={{ background: '#0D2B45' }}>{s}</option>)}
+        </select>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="message" className="text-[11px] font-bold tracking-[0.1em] uppercase text-white/40">Describe Your Challenge *</label>
+        <textarea id="message" {...register('message')} className={`${inputCls} resize-y min-h-[120px]`} style={inputStyle}
+                  placeholder="Tell us about your current problem or what you're trying to achieve…" />
+        {errors.message && <p className="text-red-400 text-[12px]">{errors.message.message}</p>}
+      </div>
+      <Button type="submit" variant="primary" disabled={status === 'sending'} className="self-start mt-1 max-md:w-full max-md:justify-center">
+        {status === 'sending' ? 'Sending…' : 'Send Message →'}
+      </Button>
+      {status === 'error' && (
+        <p className="text-red-400 text-sm">
+          Something went wrong. Please email us at{' '}
+          <a href="mailto:foryoungeustace@jeneustech.com" className="text-teal">foryoungeustace@jeneustech.com</a>
+        </p>
+      )}
+      <p className="text-[12px] text-white/30">We typically respond within 4 business hours.</p>
+    </form>
+  )
+}

@@ -1,0 +1,48 @@
+---
+name: network-diagram
+description: Build network diagrams for Draw.io. Guides through topology questions then outputs ready-to-import XML following SWECOM naming conventions, layout hierarchy, legend, and title block.
+---
+
+# Network Diagram Skill
+
+When invoked, follow these 5 steps in order. Do not skip steps or combine them.
+
+## Step 1 — Identify diagram type
+
+Ask the user:
+> "Which diagram type are you building?
+> - PHY — Physical topology (full port-level detail)
+> - HLD — High Level Design (existing or target state)
+> - L2-POP — Layer 2 POP design
+> - LOGICAL — Logical / IP design
+> - MPLS-PRE — MPLS client pre-migration
+> - MPLS-POST — MPLS client post-migration
+> - TRANSMISSION — Transmission / WAN links"
+
+Wait for the answer before proceeding.
+
+## Step 2 — Gather metadata
+
+Ask for each field one message at a time:
+1. "What is the diagram title? (will be uppercased)"
+2. "What is the date? (DD-MM-YYYY, or press enter for today)"
+3. "What is the location? (city or site name)"
+4. "Who is the client? (e.g. INTERNAL SWECOM, ABN, SORESTO)"
+5. "What services does this diagram cover? (for the DESCRIPTION field)"
+6. "What version number? (default: 01)"
+
+## Step 3 — Gather topology
+
+[See per-template question sets in the TEMPLATES section below]
+
+## Step 4 — Generate XML
+
+[See STYLE GUIDE and TEMPLATES sections below]
+Output the complete XML in a fenced code block labeled `xml`.
+Always include title block, legend, and all devices with connectors.
+
+## Step 5 — Import instructions
+
+After the XML, always add:
+> **To import:** Open Draw.io → Extras → Edit Diagram → select all → paste XML → OK.
+> Or: File → Import from → Device → select a .xml file if you saved it first.

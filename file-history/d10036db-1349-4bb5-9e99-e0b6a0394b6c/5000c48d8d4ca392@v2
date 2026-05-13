@@ -1,0 +1,59 @@
+import { createClient } from '@sanity/client'
+
+const token = process.env.SANITY_TOKEN
+if (!token) { console.error('Missing SANITY_TOKEN'); process.exit(1) }
+
+const client = createClient({
+  projectId: 'tvf435am',
+  dataset: 'production',
+  apiVersion: '2024-01-01',
+  useCdn: false,
+  token,
+})
+
+function block(text, key) {
+  return {
+    _type: 'block', _key: key, style: 'normal', markDefs: [],
+    children: [{ _type: 'span', _key: key + 's', text, marks: [] }],
+  }
+}
+
+const bodyEN = [
+  block('We lived through the network automation era.', 'b01'),
+  block('NETCONF. RESTCONF. YANG models. Cisco DNA Center. Python scripts built on ncclient and netmiko. Ansible playbooks. Staging labs. Idempotent configs. It was powerful — but it demanded deep expertise. You had to know the protocols, the data models, the libraries, AND the network itself before a single line of automation touched production.', 'b02'),
+  block('Now AI is changing the game again.', 'b03'),
+  block('With tools like Claude Code, GitHub Copilot, and Codex, you can describe a complex network automation workflow in plain English and get working code in minutes. Need a Python script that connects to your multi-vendor MPLS fabric via RESTCONF, pulls every VRF routing table, and flags missing default routes? Describe it. Done.', 'b04'),
+  block('This is vibe coding applied to network infrastructure.', 'b05'),
+  block("But here's the dilemma nobody is being honest about:", 'b06'),
+  block('With traditional network automation, you OWN the code. Every YANG path, every policy-map, every edge case — you reasoned through it, tested it in staging, and understood exactly why it works. The slowness of the process enforced discipline. By the time that script touched production, it had a provenance.', 'b07'),
+  block('With vibe coding, the knowledge gap between idea and runnable code collapses. But the gap that actually matters — between runnable code and correct, safe, production-grade code — stays exactly as wide as it always was.', 'b08'),
+  block("AI can generate a route-map reference that IOS-XE accepts silently but never applies. It can produce a YANG path valid on IOS-XE 17.9 that doesn't exist on 17.3. And because the code appears so quickly, there's a dangerous temptation to skip the staging environment entirely.", 'b09'),
+  block("The quality of your output is also only as good as your prompt. If you can't articulate that you need a hierarchical QoS policy with a parent shaper and MQC child classes applied per-subinterface — you won't get a correct result from any AI model.", 'b10'),
+  block("So what's the right mental model?", 'b11'),
+  block("Treat AI-generated network automation code the way a senior engineer treats a junior's pull request — valuable, potentially correct, but requiring rigorous review before it touches production.", 'b12'),
+  block('The prompting is the briefing. The review is your professional judgment. The staging test is the non-negotiable gate.', 'b13'),
+  block("AI doesn't eliminate the need for deep network knowledge. It raises the ceiling for what a knowledgeable engineer can build — and raises the floor for how much damage a less knowledgeable one can cause.", 'b14'),
+  block("The tool doesn't decide which outcome you get. You do.", 'b15'),
+]
+
+const doc = {
+  _type: 'blogPost',
+  title: {
+    en: 'From NETCONF to Vibe Coding — and the Dilemma Nobody Is Talking About',
+    fr: 'De NETCONF au Vibe Coding — et le dilemme dont personne ne parle',
+    es: 'De NETCONF al Vibe Coding — y el dilema del que nadie habla',
+  },
+  slug: { _type: 'slug', current: 'from-netconf-to-vibe-coding' },
+  publishedAt: new Date().toISOString(),
+  category: 'networking',
+  excerpt: {
+    en: 'AI tools like Claude Code and GitHub Copilot can generate complex network automation workflows in minutes. But the gap between runnable code and production-grade code remains just as wide as ever — and only a knowledgeable engineer can close it.',
+    fr: "Des outils comme Claude Code et GitHub Copilot peuvent générer des workflows d'automatisation réseau complexes en quelques minutes. Mais l'écart entre le code fonctionnel et le code prêt pour la production reste aussi large qu'avant.",
+    es: 'Herramientas como Claude Code y GitHub Copilot pueden generar flujos de trabajo de automatización de redes en minutos. Pero la brecha entre el código ejecutable y el código listo para producción sigue siendo igual de amplia.',
+  },
+  body: { en: bodyEN, fr: bodyEN, es: bodyEN },
+}
+
+const result = await client.create(doc)
+console.log('Blog post created successfully:', result._id)
+console.log('Live at: https://www.jeneustech.com/en/blog/from-netconf-to-vibe-coding')

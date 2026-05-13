@@ -1,0 +1,9 @@
+{
+  "id": "7",
+  "subject": "User reviews written spec",
+  "description": "Ask user to review the spec file before proceeding",
+  "activeForm": "Awaiting user spec review",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

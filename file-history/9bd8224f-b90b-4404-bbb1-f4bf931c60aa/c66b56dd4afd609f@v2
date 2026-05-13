@@ -1,0 +1,69 @@
+import { createClient } from '@sanity/client'
+
+const client = createClient({
+  projectId: 'tvf435am',
+  dataset:   'production',
+  apiVersion: '2024-01-01',
+  token: process.env.SANITY_TOKEN,
+  useCdn: false,
+})
+
+function block(text, style = 'normal', marks = []) {
+  const key = Math.random().toString(36).slice(2, 9)
+  return {
+    _type: 'block',
+    _key: key,
+    style,
+    markDefs: [],
+    children: [{ _type: 'span', _key: key + 's', marks, text }],
+  }
+}
+
+function boldBlock(text, style = 'normal') {
+  return block(text, style, ['strong'])
+}
+
+const body = [
+  block('Transitioning an ISP from legacy infrastructure to a modern backbone is about more than just speed—it\'s about moving from a "reactive" culture to a Design-First mindset.'),
+  block('In my recent project with a major ISP client, the goal was clear: Eliminate technical debt and automate for scale.'),
+  block('The Technical Roadblock', 'h2'),
+  block('The network was struggling with a Layer 2 ceiling. Relying on Rapid Spanning Tree (RSTP), we were capped at 128 VLAN instances. In an ISP environment, this is a death sentence for growth. Furthermore, the reliance on static routes meant the network was fragile, tethered to client infrastructure, and required constant manual intervention.'),
+  block('The Transformation: Segment Routing & Dynamic Intelligence', 'h2'),
+  block('We broke the ceiling by deploying Segment Routing (SR-MPLS).'),
+  block('Decoupling with BGP & OSPF', 'h3'),
+  block('We replaced static routes with dynamic protocols, ensuring our core autonomy. The network now recalculates paths in milliseconds, independent of client-side changes.'),
+  block('Segment Routing (SR)', 'h3'),
+  block('By moving to SR-MPLS, we simplified the control plane and removed the need for complex signaling protocols, creating a "stateless" core ready for massive scaling.'),
+  block('Infrastructure as Code (IaC)', 'h2'),
+  block('The most significant shift was the move to Ansible and Terraform. We stopped treating routers as individual "boxes" and started treating the network as Code.'),
+  block('Automation', 'h3'),
+  block('Using AI-assisted Ansible playbooks, we moved deployments from hours to minutes.'),
+  block('Predictability', 'h3'),
+  block('Terraform ensures our documentation is the "Source of Truth." If it isn\'t in the code, it doesn\'t exist in the network.'),
+  block('The Human Impact', 'h2'),
+  block('Technical success depends on cultural buy-in. A major part of this project was Network Documentation and team education. By shifting the team\'s focus from "daily firefighting" to "automated design," we unlocked their true potential.'),
+  block('Even the Sales Team was re-equipped. With an MPLS-capable core, they are no longer selling just "bandwidth"—they are selling high-margin, low-latency L3VPNs and guaranteed SLAs.'),
+  boldBlock('The Result: A network that is self-healing, automated, and finally—scalable.'),
+]
+
+const post = {
+  _type: 'blogPost',
+  title: {
+    en: 'Transitioning an ISP from Legacy to Modern AI-First Infrastructure',
+    fr: 'Transition d\'un FAI d\'une Infrastructure Héritée vers une Infrastructure Moderne IA',
+    es: 'Transición de un ISP de Infraestructura Heredada a Infraestructura Moderna con IA',
+  },
+  slug: { _type: 'slug', current: 'transitioning-isp-legacy-to-modern-ai-first' },
+  publishedAt: '2026-04-24T00:00:00.000Z',
+  category: 'networking',
+  excerpt: {
+    en: 'How we eliminated technical debt and automated for scale — moving a major ISP from a reactive culture to a Design-First, AI-powered backbone.',
+    fr: 'Comment nous avons éliminé la dette technique et automatisé pour la croissance — faisant passer un grand FAI d\'une culture réactive à un backbone Design-First alimenté par l\'IA.',
+    es: 'Cómo eliminamos la deuda técnica y automatizamos para escalar — llevando a un gran ISP de una cultura reactiva a un backbone Design-First impulsado por IA.',
+  },
+  body: { en: body, fr: body, es: body },
+}
+
+const result = await client.create(post)
+console.log('✓ Blog post created:', result._id)
+console.log('  Slug:', post.slug.current)

@@ -1,0 +1,106 @@
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
+import os
+
+# ── Load images ──────────────────────────────────────────────────────────────
+template = Image.open(r'C:\DESIGNS\masha-e-o-urso-convite-digital-pastel-masha-design-template2.jpg').convert('RGBA')
+maya    = Image.open(r'C:\DESIGNS\maya_cutout.png')  # RGBA with transparency
+
+W, H = template.size   # 736 x 1308
+
+# ── Fonts ────────────────────────────────────────────────────────────────────
+FONTS = r'C:\Windows\Fonts'
+name_font    = ImageFont.truetype(os.path.join(FONTS, 'KUNSTLER.TTF'), 90)
+detail_font  = ImageFont.truetype(os.path.join(FONTS, 'arialbd.ttf'), 30)
+label_font   = ImageFont.truetype(os.path.join(FONTS, 'arialbd.ttf'), 24)
+
+# ── 1. Place Maya in the circular frame ──────────────────────────────────────
+cx, cy, r = 368, 430, 172          # circle centre & radius (pixels)
+
+diam = r * 2
+mw, mh = maya.size
+scale  = max(diam / mw, diam / mh)
+resized = maya.resize((int(mw * scale), int(mh * scale)), Image.LANCZOS)
+
+# centre-crop: shift up more to prioritise face / upper body
+ox = (resized.width  - diam) // 2
+oy = max(0, (resized.height - diam) // 2 - 55)   # shift up to show face clearly
+cropped = resized.crop((ox, oy, ox + diam, oy + diam))
+
+# circular mask
+mask = Image.new('L', (diam, diam), 0)
+ImageDraw.Draw(mask).ellipse([0, 0, diam, diam], fill=255)
+
+circle_img = Image.new('RGBA', (diam, diam), (0, 0, 0, 0))
+circle_img.paste(cropped, (0, 0), mask)
+
+template.paste(circle_img, (cx - r, cy - r), circle_img)
+
+# ── 2. Replace "Demetria Jade" with "Maya" — ribbon fades into leaf borders ──
+RY1, RY2   = 570, 700
+FADE_WIDTH = 90          # px on each side over which ribbon alpha drops to 0
+
+RIBBON_HIGHLIGHT = (255, 228, 237)
+RIBBON_PINK      = (250, 193, 208)
+RIBBON_MID       = (243, 170, 188)
+
+# Build ribbon on a transparent layer the same size as template
+ribbon_layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+rd = ImageDraw.Draw(ribbon_layer)
+rd.rectangle([0, RY1,      W, RY1 + 10], fill=RIBBON_HIGHLIGHT + (255,))
+rd.rectangle([0, RY1 + 10, W, RY2 - 8],  fill=RIBBON_PINK      + (255,))
+rd.rectangle([0, RY2 - 8,  W, RY2],       fill=RIBBON_MID       + (255,))
+
+# Build a horizontal alpha gradient: opaque in centre, fades at both edges
+arr = np.array(ribbon_layer)
+alpha_row = np.ones(W, dtype=np.float32)
+for x in range(FADE_WIDTH):
+    alpha_row[x]         = x / FADE_WIDTH          # left fade-in
+    alpha_row[W - 1 - x] = x / FADE_WIDTH          # right fade-in
+# Apply gradient only to ribbon rows
+for y in range(RY1, RY2):
+    arr[y, :, 3] = (arr[y, :, 3] * alpha_row).astype(np.uint8)
+
+ribbon_layer = Image.fromarray(arr, 'RGBA')
+template = Image.alpha_composite(template, ribbon_layer)
+
+draw = ImageDraw.Draw(template)
+
+# Write "Maya" centred on the ribbon
+name_text = "Maya"
+bb = draw.textbbox((0, 0), name_text, font=name_font)
+nw, nh = bb[2] - bb[0], bb[3] - bb[1]
+nx = (W - nw) // 2 - bb[0]
+ny = RY1 + ((RY2 - RY1) - nh) // 2 - bb[1]
+draw.text((nx + 2, ny + 2), name_text, fill=(180, 20, 20, 120), font=name_font)
+draw.text((nx,     ny),     name_text, fill=(205, 30,  35),     font=name_font)
+
+# ── 3. Event details panel at the bottom ─────────────────────────────────────
+panel_y = 1120
+panel_h = H - panel_y - 12
+
+# White semi-transparent rounded-ish rectangle
+overlay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+ov_draw = ImageDraw.Draw(overlay)
+ov_draw.rounded_rectangle([28, panel_y, W - 28, H - 15], radius=18,
+                           fill=(255, 255, 255, 210))
+template = Image.alpha_composite(template, overlay)
+draw = ImageDraw.Draw(template)
+
+def centre_text(draw, y, text, font, color):
+    bb = draw.textbbox((0, 0), text, font=font)
+    x = (W - (bb[2] - bb[0])) // 2 - bb[0]
+    draw.text((x, y), text, fill=color, font=font)
+
+purple  = (148, 30, 155)
+magenta = (200, 20, 120)
+
+centre_text(draw, panel_y + 10,  "Saturday, May 23rd 2026",    detail_font, purple)
+centre_text(draw, panel_y + 46,  "Time: 3:00 PM",              label_font,  magenta)
+centre_text(draw, panel_y + 76,  "Bonaberi, Douala",           label_font,  purple)
+centre_text(draw, panel_y + 106, "Sodiko Apartment FEM",       label_font,  magenta)
+
+# ── Save ─────────────────────────────────────────────────────────────────────
+out = template.convert('RGB')
+out.save(r'C:\DESIGNS\maya_invitation.jpg', quality=96)
+print("Saved: C:\\DESIGNS\\maya_invitation.jpg", W, "x", H)

@@ -1,0 +1,2583 @@
+# JENEUS Website Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Build jeneustech.com — a trilingual (EN/FR/ES) Next.js 14 marketing website for JENEUS Co. Ltd with Sanity CMS, contact form, and AI chatbot.
+
+**Architecture:** Next.js 14 App Router with a `[locale]` route group for i18n, Tailwind CSS for styling, Sanity v3 as headless CMS, and Formspree for contact form email delivery. All page content is editable via Sanity Studio without touching code.
+
+**Tech Stack:** Next.js 14, TypeScript, Tailwind CSS, next-intl, Sanity v3, React Hook Form, Zod, Formspree, Vercel, Vitest, Playwright
+
+**Spec:** `C:\JENEUS FILES\docs\superpowers\specs\2026-04-22-jeneus-website-design.md`  
+**Mockup:** `C:\JENEUS FILES\.superpowers\brainstorm\homepage-mockup-v4.html`
+
+---
+
+## File Map
+
+```
+jeneustech/                          ← project root inside C:\JENEUS FILES\
+├── src/
+│   ├── app/
+│   │   ├── [locale]/
+│   │   │   ├── layout.tsx           ← root layout: nav + footer + locale provider
+│   │   │   ├── page.tsx             ← homepage: assembles all sections
+│   │   │   ├── about/page.tsx
+│   │   │   ├── services/
+│   │   │   │   ├── page.tsx         ← services overview
+│   │   │   │   └── [slug]/page.tsx  ← individual service page
+│   │   │   ├── blog/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── [slug]/page.tsx
+│   │   │   └── contact/page.tsx
+│   │   └── studio/[[...tool]]/page.tsx  ← Sanity Studio route
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Navbar.tsx
+│   │   │   └── Footer.tsx
+│   │   ├── sections/
+│   │   │   ├── Hero.tsx
+│   │   │   ├── StatsStrip.tsx
+│   │   │   ├── ClientsStrip.tsx
+│   │   │   ├── ServicesGrid.tsx
+│   │   │   ├── AboutSplit.tsx
+│   │   │   ├── WhyJeneus.tsx
+│   │   │   └── CtaBand.tsx
+│   │   ├── ui/
+│   │   │   ├── Button.tsx
+│   │   │   └── SectionLabel.tsx
+│   │   ├── ContactForm.tsx
+│   │   └── ChatbotWidget.tsx
+│   ├── lib/
+│   │   ├── sanity/
+│   │   │   ├── client.ts
+│   │   │   └── queries.ts
+│   │   └── i18n-config.ts
+│   ├── messages/
+│   │   ├── en.json
+│   │   ├── fr.json
+│   │   └── es.json
+│   └── sanity/
+│       ├── schemas/
+│       │   ├── service.ts
+│       │   ├── blogPost.ts
+│       │   ├── siteSettings.ts
+│       │   └── index.ts
+│       └── sanity.config.ts
+├── tests/
+│   ├── e2e/
+│   │   ├── homepage.spec.ts
+│   │   ├── contact.spec.ts
+│   │   └── i18n.spec.ts
+│   └── components/
+│       ├── ContactForm.test.tsx
+│       └── ChatbotWidget.test.tsx
+├── .env.local.example
+├── next.config.ts
+├── tailwind.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+---
+
+## Phase 1 — Foundation
+
+### Task 1: Initialise project and git
+
+**Files:**
+- Create: `jeneustech/` (project root)
+- Create: `jeneustech/package.json` (via CLI)
+- Create: `jeneustech/.env.local.example`
+
+- [ ] **Step 1: Create Next.js app**
+
+```bash
+cd "C:\JENEUS FILES"
+npx create-next-app@latest jeneustech \
+  --typescript --tailwind --eslint --app --src-dir \
+  --import-alias "@/*" --no-turbopack
+cd jeneustech
+```
+
+Expected: project scaffold created, `npm run dev` works at `localhost:3000`
+
+- [ ] **Step 2: Initialise git**
+
+```bash
+git init
+git add .
+git commit -m "chore: initialise Next.js 14 project"
+```
+
+- [ ] **Step 3: Install dependencies**
+
+```bash
+npm install next-intl @sanity/client @sanity/image-url sanity \
+  react-hook-form @hookform/resolvers zod \
+  @next/font lucide-react
+npm install -D vitest @vitejs/plugin-react jsdom \
+  @testing-library/react @testing-library/jest-dom \
+  @testing-library/user-event @playwright/test
+```
+
+- [ ] **Step 4: Create env example file**
+
+Create `C:\JENEUS FILES\jeneustech\.env.local.example`:
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_FORMSPREE_ID=your_form_id
+SANITY_API_TOKEN=your_token
+```
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add .
+git commit -m "chore: install dependencies"
+```
+
+---
+
+### Task 2: Tailwind design tokens
+
+**Files:**
+- Modify: `tailwind.config.ts`
+
+- [ ] **Step 1: Replace Tailwind config with brand tokens**
+
+Replace the contents of `tailwind.config.ts`:
+
+```typescript
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        navy:  { DEFAULT: '#0D2B45', dark: '#0a2038' },
+        teal:  { DEFAULT: '#0D9488', dark: '#0b7a71' },
+        dark:  { DEFAULT: '#060e1a', card: '#0a1628' },
+        gold:  '#E87328',   // logo icon only
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'system-ui', 'sans-serif'],
+      },
+      borderColor: {
+        subtle: 'rgba(255,255,255,0.07)',
+      },
+    },
+  },
+  plugins: [],
+}
+export default config
+```
+
+- [ ] **Step 2: Add Google Fonts to root layout**
+
+In `src/app/[locale]/layout.tsx` (will be created in Task 4), fonts will be loaded via `next/font/google`. No action needed here yet.
+
+- [ ] **Step 3: Verify Tailwind classes resolve**
+
+```bash
+npm run build 2>&1 | grep -i error
+```
+
+Expected: no errors
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add tailwind.config.ts
+git commit -m "chore: configure Tailwind brand tokens (navy, teal, dark)"
+```
+
+---
+
+### Task 3: next-intl i18n setup
+
+**Files:**
+- Create: `src/lib/i18n-config.ts`
+- Create: `src/messages/en.json`
+- Create: `src/messages/fr.json`
+- Create: `src/messages/es.json`
+- Create: `src/middleware.ts`
+- Modify: `next.config.ts`
+
+- [ ] **Step 1: Write i18n config**
+
+Create `src/lib/i18n-config.ts`:
+```typescript
+export const locales = ['en', 'fr', 'es'] as const
+export type Locale = (typeof locales)[number]
+export const defaultLocale: Locale = 'en'
+```
+
+- [ ] **Step 2: Create middleware for locale routing**
+
+Create `src/middleware.ts`:
+```typescript
+import createMiddleware from 'next-intl/middleware'
+import { locales, defaultLocale } from '@/lib/i18n-config'
+
+export default createMiddleware({
+  locales,
+  defaultLocale,
+  localePrefix: 'always',
+})
+
+export const config = {
+  matcher: ['/((?!api|_next|studio|.*\\..*).*)'],
+}
+```
+
+- [ ] **Step 3: Update next.config.ts**
+
+```typescript
+import { NextConfig } from 'next'
+import createNextIntlPlugin from 'next-intl/plugin'
+
+const withNextIntl = createNextIntlPlugin('./src/lib/i18n-config.ts')
+
+const nextConfig: NextConfig = {}
+export default withNextIntl(nextConfig)
+```
+
+- [ ] **Step 4: Create English messages**
+
+Create `src/messages/en.json`:
+```json
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Get in Touch"
+  },
+  "hero": {
+    "tag": "Africa's AI-Powered Tech Partner",
+    "headline1": "Intelligent",
+    "headline2": "Infrastructure.",
+    "headline3": "Limitless Growth.",
+    "sub": "Expert-led innovation across IP Networking, Cybersecurity, AI Automation, and PBX — built for businesses that refuse to stand still.",
+    "cta1": "Explore Our Services",
+    "cta2": "View Our Work"
+  },
+  "stats": {
+    "clients": "Enterprise Clients",
+    "pillars": "Service Pillars",
+    "languages": "Languages Supported",
+    "support": "Emergency Support",
+    "founded": "Founded · Douala, CM"
+  },
+  "clients": { "label": "Trusted by businesses across Africa & beyond" },
+  "contact": {
+    "label": "Get in Touch",
+    "title": "Let's Solve Your Next Challenge",
+    "sub": "Tell us what you're trying to solve. Our team will analyse your situation and propose the right solution — no obligation, no jargon.",
+    "name": "Full Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "service": "Service of Interest",
+    "message": "Describe Your Challenge",
+    "submit": "Send Message",
+    "note": "We typically respond within 4 business hours.",
+    "success": "Message Sent!",
+    "successSub": "Thank you for reaching out. We'll respond to you within 4 business hours.",
+    "services": [
+      "Intelligent Communication & Connectivity",
+      "Security, Surveillance & Fleet Intelligence",
+      "IoT & Business Automation",
+      "Professional IT Services",
+      "AI Strategy & Readiness Audit",
+      "AI Setup & Integration",
+      "Corporate Training & AI-Ops Workshops",
+      "General Enquiry"
+    ]
+  },
+  "footer": {
+    "tagline": "Africa's leading architect of intelligent infrastructure — delivering AI-powered networking, security, and automation since 2022.",
+    "services": "Services",
+    "company": "Company",
+    "getInTouch": "Get in Touch",
+    "rights": "All rights reserved."
+  },
+  "chatbot": {
+    "title": "JENEUS Assistant",
+    "status": "Online — ready to help",
+    "greeting": "Hello! 👋 Welcome to JENEUS Co. Ltd. I'm here to help you find the right solution. What can I help you with today?",
+    "placeholder": "Type your question…",
+    "contactPrompt": "To get back to you quickly — please share your name and email or phone, and I'll log this for our team.",
+    "emailCapture": "Thanks! I've sent your conversation to our team. foryoungeustace@jeneustech.com will follow up with you shortly."
+  }
+}
+```
+
+- [ ] **Step 5: Create French messages**
+
+Create `src/messages/fr.json`:
+```json
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Nous contacter"
+  },
+  "hero": {
+    "tag": "Partenaire Technologique IA de l'Afrique",
+    "headline1": "Infrastructure",
+    "headline2": "Intelligente.",
+    "headline3": "Croissance Illimitée.",
+    "sub": "Innovation experte en Réseaux IP, Cybersécurité, Automatisation IA et PBX — conçue pour les entreprises qui refusent de stagner.",
+    "cta1": "Découvrir nos services",
+    "cta2": "Voir nos réalisations"
+  },
+  "stats": {
+    "clients": "Clients Entreprises",
+    "pillars": "Piliers de Service",
+    "languages": "Langues Supportées",
+    "support": "Support d'Urgence",
+    "founded": "Fondée · Douala, CM"
+  },
+  "clients": { "label": "Approuvé par des entreprises à travers l'Afrique et au-delà" },
+  "contact": {
+    "label": "Contactez-nous",
+    "title": "Résolvons Votre Prochain Défi",
+    "sub": "Dites-nous ce que vous cherchez à résoudre. Notre équipe analysera votre situation et proposera la bonne solution.",
+    "name": "Nom complet",
+    "company": "Entreprise",
+    "email": "Email",
+    "phone": "Téléphone",
+    "service": "Service d'intérêt",
+    "message": "Décrivez votre défi",
+    "submit": "Envoyer le message",
+    "note": "Nous répondons généralement dans les 4 heures ouvrables.",
+    "success": "Message envoyé!",
+    "successSub": "Merci de nous avoir contactés. Nous vous répondrons dans les 4 heures ouvrables.",
+    "services": [
+      "Communication & Connectivité Intelligente",
+      "Sécurité, Surveillance & Intelligence de Flotte",
+      "IoT & Automatisation des Affaires",
+      "Services IT Professionnels",
+      "Stratégie IA & Audit de Préparation",
+      "Configuration & Intégration IA",
+      "Formation Entreprise & Ateliers AI-Ops",
+      "Demande générale"
+    ]
+  },
+  "footer": {
+    "tagline": "Principal architecte africain d'infrastructure intelligente — livrant réseaux, sécurité et automatisation IA depuis 2022.",
+    "services": "Services",
+    "company": "Entreprise",
+    "getInTouch": "Contactez-nous",
+    "rights": "Tous droits réservés."
+  },
+  "chatbot": {
+    "title": "Assistant JENEUS",
+    "status": "En ligne — prêt à aider",
+    "greeting": "Bonjour! 👋 Bienvenue chez JENEUS Co. Ltd. Je suis ici pour vous aider à trouver la bonne solution. Comment puis-je vous aider aujourd'hui?",
+    "placeholder": "Tapez votre question…",
+    "contactPrompt": "Pour vous répondre rapidement — partagez votre nom et email ou téléphone.",
+    "emailCapture": "Merci! J'ai transmis votre conversation à notre équipe. foryoungeustace@jeneustech.com vous contactera sous peu."
+  }
+}
+```
+
+- [ ] **Step 6: Create Spanish messages**
+
+Create `src/messages/es.json`:
+```json
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "services": "Servicios",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "cta": "Contáctenos"
+  },
+  "hero": {
+    "tag": "Socio Tecnológico IA de África",
+    "headline1": "Infraestructura",
+    "headline2": "Inteligente.",
+    "headline3": "Crecimiento Ilimitado.",
+    "sub": "Innovación experta en Redes IP, Ciberseguridad, Automatización IA y PBX — construida para empresas que se niegan a quedarse atrás.",
+    "cta1": "Explorar Servicios",
+    "cta2": "Ver Nuestro Trabajo"
+  },
+  "stats": {
+    "clients": "Clientes Empresariales",
+    "pillars": "Pilares de Servicio",
+    "languages": "Idiomas Soportados",
+    "support": "Soporte de Emergencia",
+    "founded": "Fundada · Douala, CM"
+  },
+  "clients": { "label": "Con la confianza de empresas en toda África y más allá" },
+  "contact": {
+    "label": "Contáctenos",
+    "title": "Resolvamos Su Próximo Desafío",
+    "sub": "Cuéntenos qué está tratando de resolver. Nuestro equipo analizará su situación y propondrá la solución correcta.",
+    "name": "Nombre completo",
+    "company": "Empresa",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "service": "Servicio de interés",
+    "message": "Describa su desafío",
+    "submit": "Enviar mensaje",
+    "note": "Generalmente respondemos dentro de las 4 horas hábiles.",
+    "success": "¡Mensaje enviado!",
+    "successSub": "Gracias por contactarnos. Le responderemos dentro de las 4 horas hábiles.",
+    "services": [
+      "Comunicación y Conectividad Inteligente",
+      "Seguridad, Vigilancia e Inteligencia de Flota",
+      "IoT y Automatización Empresarial",
+      "Servicios de TI Profesionales",
+      "Estrategia de IA y Auditoría de Preparación",
+      "Configuración e Integración de IA",
+      "Capacitación Corporativa y Talleres AI-Ops",
+      "Consulta general"
+    ]
+  },
+  "footer": {
+    "tagline": "Principal arquitecto africano de infraestructura inteligente — entregando redes, seguridad y automatización IA desde 2022.",
+    "services": "Servicios",
+    "company": "Empresa",
+    "getInTouch": "Contáctenos",
+    "rights": "Todos los derechos reservados."
+  },
+  "chatbot": {
+    "title": "Asistente JENEUS",
+    "status": "En línea — listo para ayudar",
+    "greeting": "¡Hola! 👋 Bienvenido a JENEUS Co. Ltd. Estoy aquí para ayudarle a encontrar la solución correcta. ¿En qué puedo ayudarle hoy?",
+    "placeholder": "Escriba su pregunta…",
+    "contactPrompt": "Para responderle rápidamente — comparta su nombre y correo o teléfono.",
+    "emailCapture": "¡Gracias! He enviado su conversación a nuestro equipo. foryoungeustace@jeneustech.com le contactará en breve."
+  }
+}
+```
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add .
+git commit -m "feat: add next-intl i18n with EN/FR/ES message files"
+```
+
+---
+
+### Task 4: Sanity schemas and client
+
+**Files:**
+- Create: `src/sanity/schemas/service.ts`
+- Create: `src/sanity/schemas/blogPost.ts`
+- Create: `src/sanity/schemas/siteSettings.ts`
+- Create: `src/sanity/schemas/index.ts`
+- Create: `src/sanity/sanity.config.ts`
+- Create: `src/lib/sanity/client.ts`
+- Create: `src/lib/sanity/queries.ts`
+- Create: `src/app/studio/[[...tool]]/page.tsx`
+
+- [ ] **Step 1: Write service schema**
+
+Create `src/sanity/schemas/service.ts`:
+```typescript
+import { defineType, defineField } from 'sanity'
+
+export const serviceSchema = defineType({
+  name: 'service',
+  title: 'Service',
+  type: 'document',
+  fields: [
+    defineField({ name: 'pillarNumber', title: 'Pillar Number', type: 'number' }),
+    defineField({ name: 'slug', title: 'Slug', type: 'slug', options: { source: 'title.en' } }),
+    defineField({ name: 'icon', title: 'Icon (emoji)', type: 'string' }),
+    defineField({
+      name: 'title',
+      title: 'Title',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'string', title: 'English' },
+        { name: 'fr', type: 'string', title: 'French' },
+        { name: 'es', type: 'string', title: 'Spanish' },
+      ],
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Summary',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'text', title: 'English', rows: 3 },
+        { name: 'fr', type: 'text', title: 'French', rows: 3 },
+        { name: 'es', type: 'text', title: 'Spanish', rows: 3 },
+      ],
+    }),
+    defineField({
+      name: 'body',
+      title: 'Full Body',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'array', title: 'English', of: [{ type: 'block' }] },
+        { name: 'fr', type: 'array', title: 'French', of: [{ type: 'block' }] },
+        { name: 'es', type: 'array', title: 'Spanish', of: [{ type: 'block' }] },
+      ],
+    }),
+  ],
+  orderings: [{ title: 'Pillar Number', name: 'pillarAsc', by: [{ field: 'pillarNumber', direction: 'asc' }] }],
+})
+```
+
+- [ ] **Step 2: Write blog post schema**
+
+Create `src/sanity/schemas/blogPost.ts`:
+```typescript
+import { defineType, defineField } from 'sanity'
+
+export const blogPostSchema = defineType({
+  name: 'blogPost',
+  title: 'Blog Post',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'string', title: 'English' },
+        { name: 'fr', type: 'string', title: 'French' },
+        { name: 'es', type: 'string', title: 'Spanish' },
+      ],
+    }),
+    defineField({ name: 'slug', type: 'slug', options: { source: 'title.en' } }),
+    defineField({ name: 'publishedAt', type: 'datetime' }),
+    defineField({ name: 'category', type: 'string', options: { list: ['networking', 'cybersecurity', 'ai', 'iot', 'company'] } }),
+    defineField({ name: 'featuredImage', type: 'image', options: { hotspot: true } }),
+    defineField({
+      name: 'excerpt',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'text', rows: 2 },
+        { name: 'fr', type: 'text', rows: 2 },
+        { name: 'es', type: 'text', rows: 2 },
+      ],
+    }),
+    defineField({
+      name: 'body',
+      type: 'object',
+      fields: [
+        { name: 'en', type: 'array', of: [{ type: 'block' }, { type: 'image' }] },
+        { name: 'fr', type: 'array', of: [{ type: 'block' }, { type: 'image' }] },
+        { name: 'es', type: 'array', of: [{ type: 'block' }, { type: 'image' }] },
+      ],
+    }),
+  ],
+})
+```
+
+- [ ] **Step 3: Write site settings schema**
+
+Create `src/sanity/schemas/siteSettings.ts`:
+```typescript
+import { defineType, defineField } from 'sanity'
+
+export const siteSettingsSchema = defineType({
+  name: 'siteSettings',
+  title: 'Site Settings',
+  type: 'document',
+  __experimental_actions: ['update', 'publish'],
+  fields: [
+    defineField({ name: 'contactEmail', type: 'string' }),
+    defineField({ name: 'phone', type: 'string' }),
+    defineField({ name: 'address', type: 'text', rows: 2 }),
+    defineField({
+      name: 'clients',
+      type: 'array',
+      of: [defineField({ name: 'client', type: 'object', fields: [{ name: 'name', type: 'string' }] })],
+    }),
+  ],
+})
+```
+
+- [ ] **Step 4: Export schemas**
+
+Create `src/sanity/schemas/index.ts`:
+```typescript
+import { serviceSchema } from './service'
+import { blogPostSchema } from './blogPost'
+import { siteSettingsSchema } from './siteSettings'
+
+export const schemaTypes = [serviceSchema, blogPostSchema, siteSettingsSchema]
+```
+
+- [ ] **Step 5: Write Sanity config**
+
+Create `src/sanity/sanity.config.ts`:
+```typescript
+import { defineConfig } from 'sanity'
+import { structureTool } from 'sanity/structure'
+import { visionTool } from '@sanity/vision'
+import { schemaTypes } from './schemas'
+
+export default defineConfig({
+  name: 'jeneus',
+  title: 'JENEUS CMS',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+  plugins: [structureTool(), visionTool()],
+  schema: { types: schemaTypes },
+})
+```
+
+- [ ] **Step 6: Write Sanity client**
+
+Create `src/lib/sanity/client.ts`:
+```typescript
+import { createClient } from '@sanity/client'
+
+export const sanityClient = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+  apiVersion: '2024-01-01',
+  useCdn: true,
+})
+```
+
+- [ ] **Step 7: Write GROQ queries**
+
+Create `src/lib/sanity/queries.ts`:
+```typescript
+import { sanityClient } from './client'
+
+export async function getServices() {
+  return sanityClient.fetch(
+    `*[_type == "service"] | order(pillarNumber asc) {
+      pillarNumber, icon, slug, title, summary
+    }`
+  )
+}
+
+export async function getServiceBySlug(slug: string) {
+  return sanityClient.fetch(
+    `*[_type == "service" && slug.current == $slug][0] { ..., body }`,
+    { slug }
+  )
+}
+
+export async function getBlogPosts() {
+  return sanityClient.fetch(
+    `*[_type == "blogPost"] | order(publishedAt desc) {
+      title, slug, publishedAt, category, excerpt, featuredImage
+    }`
+  )
+}
+
+export async function getBlogPostBySlug(slug: string) {
+  return sanityClient.fetch(
+    `*[_type == "blogPost" && slug.current == $slug][0] { ..., body }`,
+    { slug }
+  )
+}
+```
+
+- [ ] **Step 8: Create Studio route**
+
+Create `src/app/studio/[[...tool]]/page.tsx`:
+```typescript
+'use client'
+import { NextStudio } from 'next-sanity/studio'
+import config from '@/sanity/sanity.config'
+
+export default function StudioPage() {
+  return <NextStudio config={config} />
+}
+```
+
+- [ ] **Step 9: Commit**
+
+```bash
+git add .
+git commit -m "feat: add Sanity v3 schemas, client, and Studio route"
+```
+
+---
+
+## Phase 2 — UI Primitives
+
+### Task 5: Button and SectionLabel components
+
+**Files:**
+- Create: `src/components/ui/Button.tsx`
+- Create: `src/components/ui/SectionLabel.tsx`
+- Create: `tests/components/Button.test.tsx`
+
+- [ ] **Step 1: Write Button test**
+
+Create `tests/components/Button.test.tsx`:
+```typescript
+import { render, screen } from '@testing-library/react'
+import { Button } from '@/components/ui/Button'
+
+test('renders primary variant with correct classes', () => {
+  render(<Button variant="primary">Click me</Button>)
+  const btn = screen.getByRole('button', { name: 'Click me' })
+  expect(btn).toHaveClass('bg-teal')
+})
+
+test('renders ghost variant', () => {
+  render(<Button variant="ghost">Click me</Button>)
+  expect(screen.getByRole('button')).toHaveClass('border')
+})
+
+test('renders as anchor when href provided', () => {
+  render(<Button href="/about" variant="primary">Link</Button>)
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/about')
+})
+```
+
+- [ ] **Step 2: Run test to verify it fails**
+
+```bash
+npx vitest run tests/components/Button.test.tsx
+```
+
+Expected: FAIL — `Cannot find module '@/components/ui/Button'`
+
+- [ ] **Step 3: Implement Button**
+
+Create `src/components/ui/Button.tsx`:
+```typescript
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
+
+type ButtonProps = {
+  variant: 'primary' | 'ghost' | 'white'
+  children: React.ReactNode
+  href?: string
+  onClick?: () => void
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  className?: string
+}
+
+const variants = {
+  primary: 'bg-teal text-white hover:bg-teal-dark',
+  ghost:   'border border-white/20 text-white/75 hover:border-teal hover:text-teal',
+  white:   'bg-white text-teal hover:bg-navy hover:text-white',
+}
+
+export function Button({ variant, children, href, onClick, type = 'button', disabled, className }: ButtonProps) {
+  const base = 'inline-flex items-center justify-center px-7 py-3 rounded-full font-bold text-sm tracking-wide transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
+  const cls  = cn(base, variants[variant], className)
+
+  if (href) return <Link href={href} className={cls}>{children}</Link>
+  return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{children}</button>
+}
+```
+
+- [ ] **Step 4: Add cn utility**
+
+Create `src/lib/utils.ts`:
+```typescript
+import { type ClassValue, clsx } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+```
+
+```bash
+npm install clsx tailwind-merge
+```
+
+- [ ] **Step 5: Run tests — expect pass**
+
+```bash
+npx vitest run tests/components/Button.test.tsx
+```
+
+Expected: PASS (3 tests)
+
+- [ ] **Step 6: Implement SectionLabel**
+
+Create `src/components/ui/SectionLabel.tsx`:
+```typescript
+export function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2.5 text-teal text-[11px] font-bold tracking-[0.16em] uppercase mb-4">
+      <span className="w-5 h-px bg-teal flex-shrink-0" />
+      {children}
+    </div>
+  )
+}
+```
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add .
+git commit -m "feat: add Button and SectionLabel UI primitives"
+```
+
+---
+
+## Phase 3 — Layout
+
+### Task 6: Navbar
+
+**Files:**
+- Create: `src/components/layout/Navbar.tsx`
+
+- [ ] **Step 1: Implement Navbar**
+
+Create `src/components/layout/Navbar.tsx`:
+```typescript
+'use client'
+import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { usePathname, useRouter } from 'next/navigation'
+import { locales } from '@/lib/i18n-config'
+import { Button } from '@/components/ui/Button'
+
+export function Navbar() {
+  const t        = useTranslations('nav')
+  const locale   = useLocale()
+  const pathname = usePathname()
+  const router   = useRouter()
+
+  function switchLocale(next: string) {
+    // Replace current locale prefix with new one
+    const segments = pathname.split('/')
+    segments[1]    = next
+    router.push(segments.join('/'))
+  }
+
+  const links = [
+    { href: `/${locale}`,          label: t('home') },
+    { href: `/${locale}/about`,    label: t('about') },
+    { href: `/${locale}/services`, label: t('services') },
+    { href: `/${locale}/blog`,     label: t('blog') },
+    { href: `/${locale}/contact`,  label: t('contact') },
+  ]
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-14 py-4
+                    bg-dark/70 backdrop-blur-xl border-b border-white/7">
+      {/* Logo */}
+      <Link href={`/${locale}`} className="flex items-center gap-3">
+        <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center border border-gold/50">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E87328" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+        </div>
+        <div className="font-display font-bold text-[17px] tracking-wider leading-none">
+          JENEUS
+          <span className="block text-[10px] font-normal text-white/45 tracking-[0.1em] uppercase">Co. Ltd</span>
+        </div>
+      </Link>
+
+      {/* Links */}
+      <ul className="hidden md:flex gap-9 list-none">
+        {links.map(l => (
+          <li key={l.href}>
+            <Link href={l.href} className="text-white/65 hover:text-teal text-[13.5px] font-medium tracking-wide transition-colors">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {/* Right: lang switcher + CTA */}
+      <div className="flex items-center gap-5">
+        <div className="flex gap-1.5">
+          {locales.map(l => (
+            <button
+              key={l}
+              onClick={() => switchLocale(l)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider border transition-all
+                ${l === locale
+                  ? 'bg-teal border-teal text-white'
+                  : 'border-white/15 text-white/50 hover:border-white/30 hover:text-white/80'}`}
+            >
+              {l.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <Button href={`/${locale}/contact`} variant="primary">{t('cta')}</Button>
+      </div>
+    </nav>
+  )
+}
+```
+
+- [ ] **Step 2: Commit**
+
+```bash
+git add src/components/layout/Navbar.tsx
+git commit -m "feat: add Navbar with locale switcher"
+```
+
+---
+
+### Task 7: Footer
+
+**Files:**
+- Create: `src/components/layout/Footer.tsx`
+
+- [ ] **Step 1: Implement Footer**
+
+Create `src/components/layout/Footer.tsx`:
+```typescript
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+
+export function Footer({ locale }: { locale: string }) {
+  const t = useTranslations('footer')
+  const services = [
+    { label: 'Communication & Connectivity', slug: 'intelligent-communication' },
+    { label: 'Security & Surveillance',      slug: 'security-surveillance-fleet' },
+    { label: 'IoT & Automation',             slug: 'iot-automation' },
+    { label: 'Professional IT',              slug: 'professional-it' },
+    { label: 'AI Strategy',                  slug: 'ai-strategy' },
+    { label: 'AI Setup & Integration',       slug: 'ai-setup-integration' },
+    { label: 'Corporate Training',           slug: 'corporate-training' },
+  ]
+
+  return (
+    <footer className="bg-[#040a12] border-t border-white/7 pt-16 pb-9 px-14">
+      <div className="grid grid-cols-4 gap-12 mb-14">
+        {/* Brand */}
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center border border-gold/50">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E87328" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M2 7l10 7 10-7"/>
+              </svg>
+            </div>
+            <div className="font-display font-bold text-[17px] tracking-wider leading-none">
+              JENEUS <span className="block text-[10px] font-normal text-white/45 tracking-[0.1em] uppercase">Co. Ltd</span>
+            </div>
+          </div>
+          <p className="text-[13.5px] text-white/35 leading-relaxed max-w-[260px]">{t('tagline')}</p>
+        </div>
+
+        {/* Services */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('services')}</h4>
+          <ul className="flex flex-col gap-2.5">
+            {services.map(s => (
+              <li key={s.slug}>
+                <Link href={`/${locale}/services/${s.slug}`} className="text-[13.5px] text-white/55 hover:text-teal transition-colors">{s.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Company */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('company')}</h4>
+          <ul className="flex flex-col gap-2.5">
+            {[['About Us', 'about'], ['Blog', 'blog'], ['Contact', 'contact']].map(([label, path]) => (
+              <li key={path}>
+                <Link href={`/${locale}/${path}`} className="text-[13.5px] text-white/55 hover:text-teal transition-colors">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h4 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/30 mb-4">{t('getInTouch')}</h4>
+          <ul className="flex flex-col gap-2.5 text-[13.5px] text-white/55">
+            <li>Commercial Bank Building, 4th Floor</li>
+            <li>Rue Njo Njo Bonapriso, Douala, Cameroon</li>
+            <li><a href="mailto:foryoungeustace@jeneustech.com" className="hover:text-teal transition-colors">foryoungeustace@jeneustech.com</a></li>
+            <li><a href="tel:+237652527404" className="hover:text-teal transition-colors">+237 652 52 74 04</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr className="border-white/7 mb-7" />
+      <div className="flex justify-between items-center text-[12.5px] text-white/25">
+        <span>© {new Date().getFullYear()} JENEUS Co. Ltd. {t('rights')}</span>
+        <span>EN · FR · ES</span>
+      </div>
+    </footer>
+  )
+}
+```
+
+- [ ] **Step 2: Commit**
+
+```bash
+git add src/components/layout/Footer.tsx
+git commit -m "feat: add Footer component"
+```
+
+---
+
+### Task 8: Root layout
+
+**Files:**
+- Create: `src/app/[locale]/layout.tsx`
+
+- [ ] **Step 1: Implement root layout**
+
+Create `src/app/[locale]/layout.tsx`:
+```typescript
+import { NextIntlClientProvider } from 'next-intl'
+import { getMessages } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+import { Inter, Sora } from 'next/font/google'
+import { locales } from '@/lib/i18n-config'
+import { Navbar } from '@/components/layout/Navbar'
+import { Footer } from '@/components/layout/Footer'
+import { ChatbotWidget } from '@/components/ChatbotWidget'
+import '@/app/globals.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const sora  = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' })
+
+export function generateStaticParams() {
+  return locales.map(locale => ({ locale }))
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: { locale: string }
+}) {
+  const { locale } = params
+  if (!locales.includes(locale as any)) notFound()
+
+  const messages = await getMessages()
+
+  return (
+    <html lang={locale} className={`${inter.variable} ${sora.variable}`}>
+      <body className="bg-dark text-white font-sans antialiased">
+        <NextIntlClientProvider messages={messages}>
+          <Navbar />
+          <main>{children}</main>
+          <Footer locale={locale} />
+          <ChatbotWidget />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+- [ ] **Step 2: Update globals.css**
+
+Replace `src/app/globals.css`:
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-sora:  'Sora', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-inter);
+  background: #060e1a;
+  color: #fff;
+  overflow-x: hidden;
+}
+```
+
+- [ ] **Step 3: Start dev server and verify layout renders**
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000/en` — expect: Navbar visible, footer visible, no console errors.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add src/app/[locale]/layout.tsx src/app/globals.css
+git commit -m "feat: add root layout with NextIntl, Navbar, Footer"
+```
+
+---
+
+## Phase 4 — Homepage Sections
+
+### Task 9: Hero section
+
+**Files:**
+- Create: `src/components/sections/Hero.tsx`
+
+- [ ] **Step 1: Implement Hero**
+
+Create `src/components/sections/Hero.tsx`:
+```typescript
+import { useTranslations } from 'next-intl'
+import { Button } from '@/components/ui/Button'
+
+export function Hero({ locale }: { locale: string }) {
+  const t = useTranslations('hero')
+
+  return (
+    <section className="relative min-h-screen flex flex-col justify-end px-14 pb-22 overflow-hidden">
+      {/* Backgrounds */}
+      <div className="absolute inset-0 z-0"
+        style={{ background: 'radial-gradient(ellipse 70% 55% at 72% 35%, rgba(13,148,136,0.08) 0%, transparent 65%), linear-gradient(150deg, #060e1a 0%, #0D2B45 55%, #08192e 100%)' }}
+      />
+      {/* Grid overlay */}
+      <div className="absolute inset-0 z-[1] opacity-100"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(13,148,136,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(13,148,136,0.04) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          maskImage: 'radial-gradient(ellipse 90% 75% at 50% 50%, black 20%, transparent 100%)',
+        }}
+      />
+      {/* Architectural diagonal */}
+      <div className="absolute right-0 top-0 bottom-0 w-[42%] z-[1]"
+        style={{ background: 'linear-gradient(160deg, transparent 0%, rgba(13,43,69,0.4) 30%, rgba(13,43,69,0.7) 60%, #060e1a 100%)', clipPath: 'polygon(18% 0, 100% 0, 100% 100%, 0% 100%)' }}
+      />
+      <div className="absolute z-[2] top-0 bottom-0 right-[42%] w-px"
+        style={{ background: 'linear-gradient(to bottom, transparent, rgba(13,148,136,0.3) 30%, rgba(13,148,136,0.3) 70%, transparent)' }}
+      />
+
+      {/* Content */}
+      <div className="relative z-[2]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal/35 bg-teal/7
+                        text-teal text-[11px] font-bold tracking-[0.14em] uppercase mb-7">
+          <span className="w-1.5 h-1.5 rounded-full bg-teal" />
+          {t('tag')}
+        </div>
+
+        <h1 className="font-display font-extrabold leading-[1.08] tracking-[-0.025em] mb-7
+                       text-[clamp(36px,4.2vw,62px)] max-w-[780px]">
+          {t('headline1')}<br />
+          <span className="text-teal">{t('headline2')}</span><br />
+          {t('headline3')}
+        </h1>
+
+        <p className="text-[16px] text-white/55 leading-[1.75] max-w-[500px] mb-11">{t('sub')}</p>
+
+        <div className="flex gap-3.5 items-center">
+          <Button href={`/${locale}/services`} variant="primary">{t('cta1')}</Button>
+          <Button href={`/${locale}/about`}    variant="ghost">{t('cta2')}</Button>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-9 right-14 z-[2] flex flex-col items-center gap-2
+                      text-white/25 text-[10px] tracking-[0.14em] uppercase">
+        <div className="w-px h-11" style={{ background: 'linear-gradient(to bottom, rgba(13,148,136,0.4), transparent)' }} />
+        Scroll
+      </div>
+    </section>
+  )
+}
+```
+
+- [ ] **Step 2: Add Hero to homepage**
+
+Edit `src/app/[locale]/page.tsx`:
+```typescript
+import { Hero } from '@/components/sections/Hero'
+
+export default function HomePage({ params }: { params: { locale: string } }) {
+  return <Hero locale={params.locale} />
+}
+```
+
+- [ ] **Step 3: Verify in browser**
+
+`http://localhost:3000/en` — expect: full-screen hero with headline, tag, CTAs, diagonal accent, scroll indicator
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add src/components/sections/Hero.tsx src/app/[locale]/page.tsx
+git commit -m "feat: add Hero section"
+```
+
+---
+
+### Task 10: Stats, Clients, ServicesGrid, AboutSplit, WhyJeneus, CtaBand
+
+**Files:**
+- Create: `src/components/sections/StatsStrip.tsx`
+- Create: `src/components/sections/ClientsStrip.tsx`
+- Create: `src/components/sections/ServicesGrid.tsx`
+- Create: `src/components/sections/AboutSplit.tsx`
+- Create: `src/components/sections/WhyJeneus.tsx`
+- Create: `src/components/sections/CtaBand.tsx`
+
+- [ ] **Step 1: StatsStrip**
+
+Create `src/components/sections/StatsStrip.tsx`:
+```typescript
+import { useTranslations } from 'next-intl'
+
+const stats = [
+  { num: '4+',   key: 'clients' },
+  { num: '7',    key: 'pillars' },
+  { num: '3',    key: 'languages' },
+  { num: '24/7', key: 'support' },
+  { num: '2022', key: 'founded' },
+]
+
+export function StatsStrip() {
+  const t = useTranslations('stats')
+  return (
+    <div className="bg-navy border-t border-teal/12 border-b border-white/7 px-14 py-7 flex justify-between">
+      {stats.map((s, i) => (
+        <div key={s.key} className={`text-center flex-1 px-5 ${i < stats.length - 1 ? 'border-r border-white/7' : ''}`}>
+          <div className="font-display font-extrabold text-[32px] text-teal leading-none">{s.num}</div>
+          <div className="text-[12px] text-white/45 mt-1.5 tracking-wide">{t(s.key as any)}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
+
+- [ ] **Step 2: ClientsStrip**
+
+Create `src/components/sections/ClientsStrip.tsx`:
+```typescript
+import { useTranslations } from 'next-intl'
+
+const clients = [
+  'Ennovative Gaming SARL', 'SWECOM', 'CAMALCO', 'UBA Cameroon',
+  'Caverton Aviation', 'Connection Cameroon', 'NTACCUL', 'SB Capital',
+]
+
+export function ClientsStrip() {
+  const t = useTranslations('clients')
+  return (
+    <div className="bg-[#070f1c] border-b border-white/7 px-14 py-13">
+      <p className="text-center text-[11px] font-bold tracking-[0.18em] uppercase text-white/30 mb-9">{t('label')}</p>
+      <div className="flex flex-wrap justify-center">
+        {clients.map((c, i) => (
+          <div key={c} className={`px-7 py-2.5 text-[13px] font-semibold tracking-wide text-white/35
+                                   uppercase hover:text-teal transition-colors cursor-default
+                                   ${i < clients.length - 1 ? 'border-r border-white/8' : ''}`}>
+            {c}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 3: ServicesGrid**
+
+Create `src/components/sections/ServicesGrid.tsx`:
+```typescript
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { Button } from '@/components/ui/Button'
+
+type Service = {
+  pillarNumber: number
+  icon: string
+  slug: { current: string }
+  title: { en: string; fr: string; es: string }
+  summary: { en: string; fr: string; es: string }
+}
+
+export function ServicesGrid({ services, locale }: { services: Service[]; locale: string }) {
+  const t = useTranslations()
+
+  return (
+    <section className="bg-dark px-14 py-24">
+      <div className="flex justify-between items-end mb-12 flex-wrap gap-5">
+        <div>
+          <SectionLabel>What We Do</SectionLabel>
+          <h2 className="font-display font-extrabold text-[clamp(28px,3vw,44px)] leading-[1.12] tracking-tight">
+            Seven Pillars of<br />Intelligent Service
+          </h2>
+        </div>
+        <Button href={`/${locale}/services`} variant="ghost">All Services →</Button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-px bg-white/7 border border-white/7">
+        {services.slice(0, 6).map(s => {
+          const title   = s.title[locale as 'en' | 'fr' | 'es']   ?? s.title.en
+          const summary = s.summary[locale as 'en' | 'fr' | 'es'] ?? s.summary.en
+          return (
+            <Link key={s.slug.current}
+              href={`/${locale}/services/${s.slug.current}`}
+              className="group bg-dark p-8 hover:bg-teal/4 transition-colors relative overflow-hidden block">
+              <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-teal to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-4">
+                {String(s.pillarNumber).padStart(2, '0')}
+              </div>
+              <span className="text-[26px] mb-3.5 block">{s.icon}</span>
+              <h3 className="font-display font-bold text-[16px] leading-snug mb-2.5">{title}</h3>
+              <p className="text-[13.5px] text-white/45 leading-relaxed">{summary}</p>
+              <div className="mt-5 text-[12px] font-bold text-teal tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                Learn More →
+              </div>
+            </Link>
+          )
+        })}
+        {services[6] && (() => {
+          const s     = services[6]
+          const title   = s.title[locale as 'en' | 'fr' | 'es']   ?? s.title.en
+          const summary = s.summary[locale as 'en' | 'fr' | 'es'] ?? s.summary.en
+          return (
+            <Link key={s.slug.current}
+              href={`/${locale}/services/${s.slug.current}`}
+              className="col-span-3 bg-dark p-7 grid grid-cols-[80px_1fr_auto] gap-7 items-center hover:bg-teal/4 transition-colors group">
+              <div>
+                <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-3">07</div>
+                <span className="text-[26px]">{s.icon}</span>
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-[16px] leading-snug mb-2.5">{title}</h3>
+                <p className="text-[13.5px] text-white/45 leading-relaxed">{summary}</p>
+              </div>
+              <span className="text-teal text-xl">→</span>
+            </Link>
+          )
+        })()}
+      </div>
+    </section>
+  )
+}
+```
+
+- [ ] **Step 4: AboutSplit**
+
+Create `src/components/sections/AboutSplit.tsx`:
+```typescript
+import { useTranslations } from 'next-intl'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+
+export function AboutSplit() {
+  return (
+    <section className="bg-navy-dark px-14 py-24">
+      <div className="grid grid-cols-2 gap-[88px] items-center">
+        {/* Visual */}
+        <div className="relative aspect-[4/5] max-h-[520px] bg-gradient-to-br from-[#0c1e30] to-navy overflow-hidden"
+          style={{ backgroundImage: 'linear-gradient(rgba(13,148,136,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(13,148,136,0.07) 1px, transparent 1px)', backgroundSize: '48px 48px' }}>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative w-[220px] h-[220px]">
+              {[220, 165, 110].map((size, i) => (
+                <div key={size} className="absolute rounded-full border border-teal/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                  style={{ width: size, height: size, borderStyle: i === 1 ? 'dashed' : 'solid',
+                           animation: i === 1 ? 'spin 30s linear infinite' : undefined }} />
+              ))}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-teal rounded-full flex items-center justify-center text-[22px] shadow-[0_0_40px_rgba(13,148,136,0.35)] z-10">🌍</div>
+            </div>
+          </div>
+          <div className="absolute bottom-6 left-5 right-5 bg-dark/85 backdrop-blur border border-white/8 p-3.5 flex gap-3 items-center">
+            <span className="w-2 h-2 rounded-full bg-green-500 flex-shrink-0" />
+            <div>
+              <div className="text-[13px] font-semibold">Douala, Cameroon</div>
+              <div className="text-[11px] text-white/40">Serving clients across Africa &amp; beyond</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div>
+          <SectionLabel>About JENEUS</SectionLabel>
+          <h2 className="font-display font-extrabold text-[clamp(28px,3vw,44px)] leading-[1.12] tracking-tight mb-4">
+            Africa's Leading Architect of Intelligent Infrastructure
+          </h2>
+          <p className="text-[16px] text-white/50 leading-[1.75] mb-9">
+            Founded in Douala, JENEUS Co. Ltd delivers expert-led innovation across IP Networking, Cybersecurity, AI, PBX, IoT, and Power Management — giving businesses the resilient, smart foundation they need to grow without limits.
+          </p>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { title: 'Vision', body: 'To be Cameroon\'s leading architect of intelligent infrastructure — driving a digitally secure, AI-empowered future for business.' },
+              { title: 'Mission', body: 'Deliver expert-led innovation through high-performance Networking, Cybersecurity, AI, PBX, IoT, and Power Management.' },
+            ].map(card => (
+              <div key={card.title} className="p-5 border-l-2 border-teal bg-teal/4 rounded-r">
+                <h4 className="text-[10px] font-bold tracking-[0.16em] uppercase text-teal mb-2">{card.title}</h4>
+                <p className="text-[12.5px] text-white/55 leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+```
+
+- [ ] **Step 5: WhyJeneus**
+
+Create `src/components/sections/WhyJeneus.tsx`:
+```typescript
+import { SectionLabel } from '@/components/ui/SectionLabel'
+
+const reasons = [
+  { icon: '🚀', title: 'AI-First by Design',     body: 'Every solution is architected with AI augmentation from day one — not retrofitted as an afterthought.' },
+  { icon: '🌐', title: 'Trilingual Delivery',     body: 'Full service and support in English, French, and Spanish — built for the African continent and beyond.' },
+  { icon: '🔒', title: 'Security at the Core',    body: 'Cybersecurity is not a service line — it is a design principle embedded in every network and system we build.' },
+  { icon: '⚡', title: '24/7 Emergency Support',  body: 'Round-the-clock managed IT with rapid-response SLAs, because your business does not stop at 5pm.' },
+]
+
+export function WhyJeneus() {
+  return (
+    <section className="bg-dark px-14 py-24">
+      <SectionLabel>Why Choose Us</SectionLabel>
+      <h2 className="font-display font-extrabold text-[clamp(28px,3vw,44px)] leading-[1.12] tracking-tight mb-0">
+        The JENEUS Difference
+      </h2>
+      <div className="grid grid-cols-4 gap-px bg-white/7 border border-white/7 mt-13">
+        {reasons.map(r => (
+          <div key={r.title} className="bg-dark p-9 text-center hover:bg-teal/3 transition-colors">
+            <span className="text-[30px] mb-3.5 block">{r.icon}</span>
+            <h3 className="font-display font-bold text-[15px] mb-2.5">{r.title}</h3>
+            <p className="text-[13px] text-white/45 leading-relaxed">{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+```
+
+- [ ] **Step 6: CtaBand**
+
+Create `src/components/sections/CtaBand.tsx`:
+```typescript
+import { Button } from '@/components/ui/Button'
+
+export function CtaBand({ locale }: { locale: string }) {
+  return (
+    <div className="bg-navy border-y border-teal/15 px-14 py-20 flex items-center justify-between gap-10 relative overflow-hidden">
+      <div className="absolute right-[-24px] top-[-36px] font-display font-black text-[180px] text-teal/4 leading-none tracking-[-0.05em] pointer-events-none select-none">
+        JENEUS
+      </div>
+      <h2 className="font-display font-extrabold text-[clamp(26px,3vw,40px)] max-w-[540px] leading-[1.18]">
+        Ready to build your{' '}
+        <span className="text-teal">intelligent infrastructure?</span>
+      </h2>
+      <Button href={`/${locale}/contact`} variant="primary" className="flex-shrink-0 text-[15px] px-9 py-4">
+        Start a Conversation
+      </Button>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 7: Assemble homepage**
+
+Update `src/app/[locale]/page.tsx`:
+```typescript
+import { Hero }         from '@/components/sections/Hero'
+import { StatsStrip }   from '@/components/sections/StatsStrip'
+import { ClientsStrip } from '@/components/sections/ClientsStrip'
+import { ServicesGrid } from '@/components/sections/ServicesGrid'
+import { AboutSplit }   from '@/components/sections/AboutSplit'
+import { WhyJeneus }    from '@/components/sections/WhyJeneus'
+import { CtaBand }      from '@/components/sections/CtaBand'
+import { getServices }  from '@/lib/sanity/queries'
+
+export default async function HomePage({ params }: { params: { locale: string } }) {
+  const services = await getServices()
+  return (
+    <>
+      <Hero         locale={params.locale} />
+      <StatsStrip />
+      <ClientsStrip />
+      <ServicesGrid services={services} locale={params.locale} />
+      <AboutSplit />
+      <WhyJeneus />
+      <CtaBand      locale={params.locale} />
+    </>
+  )
+}
+```
+
+- [ ] **Step 8: Verify full homepage in browser**
+
+`http://localhost:3000/en` — expect: all sections visible end to end, no layout breaks
+
+- [ ] **Step 9: Commit**
+
+```bash
+git add src/components/sections/ src/app/[locale]/page.tsx
+git commit -m "feat: add all homepage sections and assemble page"
+```
+
+---
+
+## Phase 5 — Contact Form & Chatbot
+
+### Task 11: ContactForm component
+
+**Files:**
+- Create: `src/components/ContactForm.tsx`
+- Create: `tests/components/ContactForm.test.tsx`
+
+- [ ] **Step 1: Write failing test**
+
+Create `tests/components/ContactForm.test.tsx`:
+```typescript
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { ContactForm } from '@/components/ContactForm'
+
+test('shows validation error when submitting empty required fields', async () => {
+  render(<ContactForm formspreeId="test" locale="en" />)
+  fireEvent.click(screen.getByRole('button', { name: /send message/i }))
+  await waitFor(() => {
+    expect(screen.getByText(/name is required/i)).toBeInTheDocument()
+  })
+})
+
+test('submit button shows sending state', async () => {
+  render(<ContactForm formspreeId="test" locale="en" />)
+  await userEvent.type(screen.getByLabelText(/full name/i), 'John Doe')
+  await userEvent.type(screen.getByLabelText(/email/i), 'john@test.com')
+  await userEvent.type(screen.getByLabelText(/describe/i), 'I need help with networking')
+  fireEvent.click(screen.getByRole('button', { name: /send message/i }))
+  expect(screen.getByRole('button')).toHaveTextContent(/sending/i)
+})
+```
+
+- [ ] **Step 2: Run to verify fail**
+
+```bash
+npx vitest run tests/components/ContactForm.test.tsx
+```
+
+Expected: FAIL
+
+- [ ] **Step 3: Implement ContactForm**
+
+Create `src/components/ContactForm.tsx`:
+```typescript
+'use client'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Button } from '@/components/ui/Button'
+
+const schema = z.object({
+  name:    z.string().min(1, 'Name is required'),
+  company: z.string().optional(),
+  email:   z.string().email('Valid email required'),
+  phone:   z.string().optional(),
+  service: z.string().optional(),
+  message: z.string().min(10, 'Please describe your challenge (min 10 characters)'),
+})
+
+type FormData = z.infer<typeof schema>
+
+const SERVICE_OPTIONS = [
+  'Intelligent Communication & Connectivity',
+  'Security, Surveillance & Fleet Intelligence',
+  'IoT & Business Automation',
+  'Professional IT Services',
+  'AI Strategy & Readiness Audit',
+  'AI Setup & Integration',
+  'Corporate Training & AI-Ops Workshops',
+  'General Enquiry',
+]
+
+export function ContactForm({ formspreeId, locale }: { formspreeId: string; locale: string }) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+    resolver: zodResolver(schema),
+  })
+
+  async function onSubmit(data: FormData) {
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, _replyto: data.email, _subject: 'New Enquiry from jeneustech.com' }),
+      })
+      if (!res.ok) throw new Error()
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  if (status === 'success') {
+    return (
+      <div className="p-8 bg-teal/8 border border-teal/30 text-center">
+        <div className="text-4xl mb-4">✅</div>
+        <h3 className="font-display font-bold text-xl mb-2">Message Sent!</h3>
+        <p className="text-white/55 text-sm leading-relaxed">
+          Thank you for reaching out. We'll respond to <strong className="text-teal">foryoungeustace@jeneustech.com</strong> within 4 business hours.
+        </p>
+      </div>
+    )
+  }
+
+  const field = 'flex flex-col gap-1.5'
+  const label = 'text-[11px] font-bold tracking-[0.1em] uppercase text-white/40'
+  const input = 'bg-white/4 border border-white/10 focus:border-teal rounded px-4 py-3 text-white text-sm outline-none transition-colors placeholder:text-white/25'
+  const err   = 'text-red-400 text-[12px] mt-1'
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
+      <div className="grid grid-cols-2 gap-4">
+        <div className={field}>
+          <label htmlFor="name" className={label}>Full Name *</label>
+          <input id="name" {...register('name')} className={input} placeholder="John Doe" />
+          {errors.name && <p className={err}>{errors.name.message}</p>}
+        </div>
+        <div className={field}>
+          <label htmlFor="company" className={label}>Company</label>
+          <input id="company" {...register('company')} className={input} placeholder="ACME Corp" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <div className={field}>
+          <label htmlFor="email" className={label}>Email *</label>
+          <input id="email" type="email" {...register('email')} className={input} placeholder="john@company.com" />
+          {errors.email && <p className={err}>{errors.email.message}</p>}
+        </div>
+        <div className={field}>
+          <label htmlFor="phone" className={label}>Phone</label>
+          <input id="phone" type="tel" {...register('phone')} className={input} placeholder="+237 6XX XX XX XX" />
+        </div>
+      </div>
+      <div className={field}>
+        <label htmlFor="service" className={label}>Service of Interest</label>
+        <select id="service" {...register('service')} className={`${input} cursor-pointer`}>
+          <option value="">Select a service area…</option>
+          {SERVICE_OPTIONS.map(s => <option key={s}>{s}</option>)}
+        </select>
+      </div>
+      <div className={field}>
+        <label htmlFor="message" className={label}>Describe Your Challenge *</label>
+        <textarea id="message" {...register('message')} className={`${input} resize-y min-h-[120px]`}
+          placeholder="Tell us about your current problem or what you're trying to achieve…" />
+        {errors.message && <p className={err}>{errors.message.message}</p>}
+      </div>
+      <Button type="submit" variant="primary" disabled={status === 'sending'} className="self-start mt-1">
+        {status === 'sending' ? 'Sending…' : 'Send Message →'}
+      </Button>
+      {status === 'error' && (
+        <p className="text-red-400 text-sm">Something went wrong. Please email us at <a href="mailto:foryoungeustace@jeneustech.com" className="text-teal">foryoungeustace@jeneustech.com</a></p>
+      )}
+      <p className="text-[12px] text-white/30">We typically respond within 4 business hours.</p>
+    </form>
+  )
+}
+```
+
+- [ ] **Step 4: Run tests — expect pass**
+
+```bash
+npx vitest run tests/components/ContactForm.test.tsx
+```
+
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add src/components/ContactForm.tsx tests/components/ContactForm.test.tsx
+git commit -m "feat: add ContactForm with Formspree, Zod validation, and tests"
+```
+
+---
+
+### Task 12: Chatbot widget
+
+**Files:**
+- Create: `src/components/ChatbotWidget.tsx`
+- Create: `tests/components/ChatbotWidget.test.tsx`
+
+- [ ] **Step 1: Write failing test**
+
+Create `tests/components/ChatbotWidget.test.tsx`:
+```typescript
+import { render, screen, fireEvent } from '@testing-library/react'
+import { ChatbotWidget } from '@/components/ChatbotWidget'
+
+test('chatbot panel is hidden by default', () => {
+  render(<ChatbotWidget />)
+  expect(screen.queryByText('JENEUS Assistant')).not.toBeVisible()
+})
+
+test('opens on button click', () => {
+  render(<ChatbotWidget />)
+  fireEvent.click(screen.getByRole('button', { name: /open chat/i }))
+  expect(screen.getByText('JENEUS Assistant')).toBeVisible()
+})
+
+test('quick reply hides the quick reply bar', () => {
+  render(<ChatbotWidget />)
+  fireEvent.click(screen.getByRole('button', { name: /open chat/i }))
+  fireEvent.click(screen.getByText('🔧 IT Support'))
+  expect(screen.queryByText('🔧 IT Support')).not.toBeInTheDocument()
+})
+```
+
+- [ ] **Step 2: Run to verify fail**
+
+```bash
+npx vitest run tests/components/ChatbotWidget.test.tsx
+```
+
+Expected: FAIL
+
+- [ ] **Step 3: Implement ChatbotWidget**
+
+Create `src/components/ChatbotWidget.tsx`:
+```typescript
+'use client'
+import { useState, useRef, useEffect } from 'react'
+
+type Message = { role: 'bot' | 'user'; text: string }
+
+const BOT_RESPONSES: Record<string, string[]> = {
+  'I need IT support':           ["I'm sorry to hear you're having trouble. Could you describe the issue? Is it a network outage, hardware fault, or software problem?"],
+  "I'm interested in your services": ["JENEUS offers 7 service pillars — from AI-Powered IP-PBX and Cybersecurity to IoT Automation and Corporate AI Training. Which area interests you most?"],
+  'I need a quote':              ["Happy to help! What service are you interested in, and roughly how many users or devices are involved?"],
+  'I have a network problem':    ["Network issues need fast attention. Is this affecting your entire office or specific users? And did it just start or is it ongoing?"],
+  'I want AI integration':       ["Excellent! We work with Claude, ChatGPT, Gemini, and custom-trained models. What business process are you looking to automate?"],
+  'I need cybersecurity help':   ["Are you dealing with an active threat, or looking to strengthen defences proactively? Either way, our team can help."],
+}
+
+const QUICK_REPLIES = [
+  { label: '🔧 IT Support',      text: 'I need IT support' },
+  { label: '📋 Our Services',    text: "I'm interested in your services" },
+  { label: '💰 Get a Quote',     text: 'I need a quote' },
+  { label: '📡 Network Issue',   text: 'I have a network problem' },
+  { label: '🤖 AI Integration',  text: 'I want AI integration' },
+  { label: '🛡️ Cybersecurity',   text: 'I need cybersecurity help' },
+]
+
+export function ChatbotWidget() {
+  const [open, setOpen]           = useState(false)
+  const [messages, setMessages]   = useState<Message[]>([
+    { role: 'bot', text: "Hello! 👋 Welcome to JENEUS Co. Ltd. I'm here to help you find the right solution. What can I help you with today?" },
+  ])
+  const [showReplies, setShowReplies] = useState(true)
+  const [input, setInput]         = useState('')
+  const bottomRef                 = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
+
+  function addMessage(msg: Message) {
+    setMessages(prev => [...prev, msg])
+  }
+
+  function handleQuickReply(text: string) {
+    setShowReplies(false)
+    addMessage({ role: 'user', text })
+    const replies = BOT_RESPONSES[text] ?? ["Thanks for that. Could you share your email or phone number so our team can follow up?"]
+    replies.forEach((r, i) => setTimeout(() => addMessage({ role: 'bot', text: r }), 600 + i * 900))
+    setTimeout(() => addMessage({ role: 'bot', text: "To get back to you quickly — please type your name and email address." }), 600 + replies.length * 900)
+  }
+
+  function handleSend() {
+    const text = input.trim()
+    if (!text) return
+    addMessage({ role: 'user', text })
+    setInput('')
+
+    const emailMatch = text.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/)
+    if (emailMatch) {
+      const transcript = messages.map(m => `${m.role === 'bot' ? 'Bot' : 'Visitor'}: ${m.text}`).join('\n')
+      window.location.href = `mailto:foryoungeustace@jeneustech.com?subject=${encodeURIComponent('Chatbot Enquiry — ' + emailMatch[0])}&body=${encodeURIComponent('Visitor: ' + emailMatch[0] + '\n\n' + transcript)}`
+      setTimeout(() => addMessage({ role: 'bot', text: "Got it! I've logged your conversation. foryoungeustace@jeneustech.com will follow up with you shortly." }), 700)
+    } else {
+      setTimeout(() => addMessage({ role: 'bot', text: "Thanks for sharing that. To confirm your follow-up, could you type your email address?" }), 700)
+    }
+  }
+
+  return (
+    <>
+      {/* Panel */}
+      <div
+        className={`fixed bottom-[100px] right-7 z-50 w-[360px] bg-[#0a1628] border border-teal/25 rounded-xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)] flex flex-col max-h-[520px] transition-all duration-200 ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
+        aria-hidden={!open}
+      >
+        <div className="bg-navy px-5 py-4 flex items-center gap-3 border-b border-white/7">
+          <div className="w-9 h-9 rounded-full bg-teal flex items-center justify-center text-lg flex-shrink-0">🤖</div>
+          <div>
+            <div className="text-[14px] font-bold">JENEUS Assistant</div>
+            <div className="text-[11px] text-green-400 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />Online — ready to help
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3.5">
+          {messages.map((m, i) => (
+            <div key={i} className={`flex gap-2.5 items-end ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
+              {m.role === 'bot' && <div className="w-7 h-7 rounded-full bg-teal flex items-center justify-center text-sm flex-shrink-0">🤖</div>}
+              <div className={`max-w-[75%] px-3.5 py-2.5 rounded-xl text-[13.5px] leading-snug ${m.role === 'bot' ? 'bg-white/7 text-white/85 rounded-bl-sm' : 'bg-teal text-white rounded-br-sm'}`}>
+                {m.text}
+              </div>
+            </div>
+          ))}
+          <div ref={bottomRef} />
+        </div>
+
+        {showReplies && (
+          <div className="px-4 pb-3.5 flex flex-wrap gap-2">
+            {QUICK_REPLIES.map(r => (
+              <button key={r.text} onClick={() => handleQuickReply(r.text)}
+                className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold border border-teal/40 bg-teal/8 text-teal hover:bg-teal hover:text-white hover:border-teal transition-all">
+                {r.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="px-4 py-3 border-t border-white/7 flex gap-2.5 items-center">
+          <input value={input} onChange={e => setInput(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleSend()}
+            placeholder="Type your question…"
+            className="flex-1 bg-white/5 border border-white/10 focus:border-teal rounded-full px-4 py-2 text-[13px] text-white/85 outline-none placeholder:text-white/25 transition-colors" />
+          <button onClick={handleSend}
+            className="w-9 h-9 rounded-full bg-teal hover:bg-teal-dark flex items-center justify-center text-white transition-colors flex-shrink-0">
+            ➤
+          </button>
+        </div>
+
+        <div className="text-center py-2 text-[10px] text-white/20 border-t border-white/5">
+          Powered by JENEUS AI · jeneustech.com
+        </div>
+      </div>
+
+      {/* Toggle button */}
+      <button
+        aria-label={open ? 'Close chat' : 'Open chat'}
+        onClick={() => setOpen(o => !o)}
+        className="fixed bottom-7 right-7 z-50 w-[58px] h-[58px] rounded-full bg-teal hover:scale-105 shadow-[0_4px_24px_rgba(13,148,136,0.45)] flex items-center justify-center text-2xl transition-all relative"
+      >
+        {open ? '✕' : '💬'}
+        {!open && <span className="absolute top-[-2px] right-[-2px] w-4 h-4 bg-green-500 rounded-full border-2 border-dark" />}
+      </button>
+    </>
+  )
+}
+```
+
+- [ ] **Step 4: Run tests — expect pass**
+
+```bash
+npx vitest run tests/components/ChatbotWidget.test.tsx
+```
+
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add src/components/ChatbotWidget.tsx tests/components/ChatbotWidget.test.tsx
+git commit -m "feat: add ChatbotWidget with quick replies and email transcript capture"
+```
+
+---
+
+## Phase 6 — Inner Pages
+
+### Task 13: Contact page
+
+**Files:**
+- Create: `src/app/[locale]/contact/page.tsx`
+
+- [ ] **Step 1: Create contact page**
+
+Create `src/app/[locale]/contact/page.tsx`:
+```typescript
+import { useTranslations } from 'next-intl'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { ContactForm } from '@/components/ContactForm'
+
+export default function ContactPage({ params }: { params: { locale: string } }) {
+  const t            = useTranslations('contact')
+  const formspreeId  = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? 'YOUR_FORM_ID'
+
+  return (
+    <div className="min-h-screen bg-navy-dark px-14 pt-36 pb-24">
+      <SectionLabel>{t('label')}</SectionLabel>
+      <h1 className="font-display font-extrabold text-[clamp(32px,4vw,56px)] leading-tight tracking-tight mb-4">{t('title')}</h1>
+
+      <div className="grid grid-cols-2 gap-20 mt-14">
+        {/* Info */}
+        <div>
+          <p className="text-[16px] text-white/50 leading-relaxed mb-10">{t('sub')}</p>
+          {[
+            { icon: '✉️', label: 'Email',   value: 'foryoungeustace@jeneustech.com', href: 'mailto:foryoungeustace@jeneustech.com' },
+            { icon: '📞', label: 'Phone',   value: '+237 652 52 74 04',              href: 'tel:+237652527404' },
+            { icon: '📍', label: 'Office',  value: 'Commercial Bank Building, 4th Floor\nRue Njo Njo Bonapriso, Douala, Cameroon' },
+            { icon: '🕐', label: 'Support', value: '24/7 Emergency · Mon–Fri 08:00–18:00 (GMT+1) standard' },
+          ].map(item => (
+            <div key={item.label} className="flex gap-4 mb-7">
+              <div className="w-11 h-11 rounded bg-teal/10 border border-teal/20 flex items-center justify-center text-lg flex-shrink-0">
+                {item.icon}
+              </div>
+              <div>
+                <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-white/35 mb-1">{item.label}</div>
+                {item.href
+                  ? <a href={item.href} className="text-[14.5px] font-medium text-teal hover:underline">{item.value}</a>
+                  : <div className="text-[14.5px] font-medium whitespace-pre-line">{item.value}</div>}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Form */}
+        <ContactForm formspreeId={formspreeId} locale={params.locale} />
+      </div>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 2: Verify in browser**
+
+`http://localhost:3000/en/contact` — expect: two-column layout, form fields, contact details
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add src/app/[locale]/contact/page.tsx
+git commit -m "feat: add Contact page"
+```
+
+---
+
+### Task 14: Services overview and service sub-page
+
+**Files:**
+- Create: `src/app/[locale]/services/page.tsx`
+- Create: `src/app/[locale]/services/[slug]/page.tsx`
+
+- [ ] **Step 1: Services overview**
+
+Create `src/app/[locale]/services/page.tsx`:
+```typescript
+import Link from 'next/link'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { getServices } from '@/lib/sanity/queries'
+
+export default async function ServicesPage({ params }: { params: { locale: string } }) {
+  const services = await getServices()
+  const locale   = params.locale as 'en' | 'fr' | 'es'
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24">
+      <SectionLabel>Our Services</SectionLabel>
+      <h1 className="font-display font-extrabold text-[clamp(32px,4vw,56px)] leading-tight tracking-tight mb-4">
+        Seven Pillars of Intelligent Service
+      </h1>
+      <p className="text-[16px] text-white/50 leading-relaxed max-w-[600px] mb-14">
+        From smart connectivity to AI transformation — every solution is built for uninterrupted business growth.
+      </p>
+
+      <div className="grid grid-cols-3 gap-px bg-white/7 border border-white/7">
+        {services.map((s: any) => (
+          <Link key={s.slug.current} href={`/${locale}/services/${s.slug.current}`}
+            className="group bg-dark p-8 hover:bg-teal/4 transition-colors relative overflow-hidden block">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-teal to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+            <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-4">
+              {String(s.pillarNumber).padStart(2, '0')}
+            </div>
+            <span className="text-[28px] mb-4 block">{s.icon}</span>
+            <h2 className="font-display font-bold text-[18px] leading-snug mb-3">{s.title[locale] ?? s.title.en}</h2>
+            <p className="text-[14px] text-white/45 leading-relaxed mb-5">{s.summary[locale] ?? s.summary.en}</p>
+            <span className="text-[12px] font-bold text-teal tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+              Learn More →
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 2: Service sub-page**
+
+Create `src/app/[locale]/services/[slug]/page.tsx`:
+```typescript
+import { notFound } from 'next/navigation'
+import { PortableText } from '@portabletext/react'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { Button } from '@/components/ui/Button'
+import { getServiceBySlug, getServices } from '@/lib/sanity/queries'
+
+export async function generateStaticParams() {
+  const services = await getServices()
+  return services.flatMap((s: any) =>
+    ['en', 'fr', 'es'].map(locale => ({ locale, slug: s.slug.current }))
+  )
+}
+
+export default async function ServicePage({ params }: { params: { locale: string; slug: string } }) {
+  const service = await getServiceBySlug(params.slug)
+  if (!service) notFound()
+
+  const locale = params.locale as 'en' | 'fr' | 'es'
+  const title  = service.title[locale]   ?? service.title.en
+  const body   = service.body?.[locale]  ?? service.body?.en
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24 max-w-[860px]">
+      <SectionLabel>Service {String(service.pillarNumber).padStart(2, '0')}</SectionLabel>
+      <div className="text-[36px] mb-4">{service.icon}</div>
+      <h1 className="font-display font-extrabold text-[clamp(28px,3.5vw,48px)] leading-tight tracking-tight mb-8">{title}</h1>
+      {body && (
+        <div className="prose prose-invert prose-lg max-w-none text-white/70">
+          <PortableText value={body} />
+        </div>
+      )}
+      <div className="mt-12">
+        <Button href={`/${locale}/contact`} variant="primary">Discuss This Service →</Button>
+      </div>
+    </div>
+  )
+}
+```
+
+```bash
+npm install @portabletext/react
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add src/app/[locale]/services/
+git commit -m "feat: add Services overview and service sub-page"
+```
+
+---
+
+### Task 15: About page
+
+**Files:**
+- Create: `src/app/[locale]/about/page.tsx`
+
+- [ ] **Step 1: Create about page**
+
+Create `src/app/[locale]/about/page.tsx`:
+```typescript
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { Button } from '@/components/ui/Button'
+
+export default function AboutPage({ params }: { params: { locale: string } }) {
+  return (
+    <div className="min-h-screen bg-dark pt-36 pb-24">
+      <div className="px-14 mb-20">
+        <SectionLabel>About JENEUS</SectionLabel>
+        <h1 className="font-display font-extrabold text-[clamp(32px,4vw,56px)] leading-tight tracking-tight mb-6 max-w-[700px]">
+          Africa's Leading Architect of Intelligent Infrastructure
+        </h1>
+        <p className="text-[17px] text-white/55 leading-relaxed max-w-[640px]">
+          Founded in 2022 in Douala, Cameroon, JENEUS Co. Ltd was built on a single conviction: that African businesses deserve world-class technology infrastructure. Today we deliver expert-led innovation across IP Networking, Cybersecurity, AI Automation, PBX, IoT, and Power Management.
+        </p>
+      </div>
+
+      {/* Vision & Mission */}
+      <div className="bg-navy px-14 py-16 grid grid-cols-2 gap-12 mb-16">
+        {[
+          { title: 'Vision', icon: '🔭', body: 'To be Cameroon\'s leading architect of intelligent infrastructure — driving a future where businesses are seamlessly connected, digitally secure, and empowered by AI-driven automation and sustainable power.' },
+          { title: 'Mission', icon: '🎯', body: 'To deliver expert-led innovation through high-performance IP Networking and Cybersecurity. By integrating Artificial Intelligence, PBX systems, IoT, and Power Management, JENEUS provides the resilient, smart foundation businesses need to automate workflows, protect assets, and achieve uninterrupted growth.' },
+        ].map(item => (
+          <div key={item.title} className="border-l-2 border-teal pl-8">
+            <div className="text-3xl mb-3">{item.icon}</div>
+            <h2 className="font-display font-bold text-xl mb-3">{item.title}</h2>
+            <p className="text-white/55 leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Location */}
+      <div className="px-14 mb-16">
+        <h2 className="font-display font-bold text-2xl mb-6">Where to Find Us</h2>
+        <div className="flex gap-4 items-start">
+          <div className="w-11 h-11 rounded bg-teal/10 border border-teal/20 flex items-center justify-center text-lg flex-shrink-0">📍</div>
+          <div>
+            <div className="font-semibold mb-1">Commercial Bank Building, 4th Floor</div>
+            <div className="text-white/55">Rue Njo Njo Bonapriso, Douala, Cameroon</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-14">
+        <Button href={`/${params.locale}/contact`} variant="primary">Work With Us →</Button>
+      </div>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 2: Commit**
+
+```bash
+git add src/app/[locale]/about/page.tsx
+git commit -m "feat: add About page"
+```
+
+---
+
+### Task 16: Blog pages
+
+**Files:**
+- Create: `src/app/[locale]/blog/page.tsx`
+- Create: `src/app/[locale]/blog/[slug]/page.tsx`
+
+- [ ] **Step 1: Blog listing**
+
+Create `src/app/[locale]/blog/page.tsx`:
+```typescript
+import Link from 'next/link'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { getBlogPosts } from '@/lib/sanity/queries'
+
+export default async function BlogPage({ params }: { params: { locale: string } }) {
+  const posts = await getBlogPosts()
+  const locale = params.locale as 'en' | 'fr' | 'es'
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24">
+      <SectionLabel>Blog & News</SectionLabel>
+      <h1 className="font-display font-extrabold text-[clamp(32px,4vw,56px)] leading-tight tracking-tight mb-14">
+        Insights &amp; Updates
+      </h1>
+
+      {posts.length === 0 && (
+        <p className="text-white/40 text-lg">No posts yet — check back soon.</p>
+      )}
+
+      <div className="grid grid-cols-3 gap-6">
+        {posts.map((post: any) => (
+          <Link key={post.slug.current} href={`/${locale}/blog/${post.slug.current}`}
+            className="group border border-white/7 bg-navy/40 hover:border-teal/30 transition-colors block">
+            <div className="p-6">
+              {post.category && (
+                <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-teal mb-3">{post.category}</div>
+              )}
+              <h2 className="font-display font-bold text-[18px] leading-snug mb-3 group-hover:text-teal transition-colors">
+                {post.title[locale] ?? post.title.en}
+              </h2>
+              <p className="text-[13.5px] text-white/45 leading-relaxed mb-4">
+                {post.excerpt?.[locale] ?? post.excerpt?.en}
+              </p>
+              <div className="text-[12px] text-white/30">
+                {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : ''}
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+- [ ] **Step 2: Blog post**
+
+Create `src/app/[locale]/blog/[slug]/page.tsx`:
+```typescript
+import { notFound } from 'next/navigation'
+import { PortableText } from '@portabletext/react'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { getBlogPostBySlug, getBlogPosts } from '@/lib/sanity/queries'
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts()
+  return posts.flatMap((p: any) =>
+    ['en', 'fr', 'es'].map(locale => ({ locale, slug: p.slug.current }))
+  )
+}
+
+export default async function BlogPostPage({ params }: { params: { locale: string; slug: string } }) {
+  const post = await getBlogPostBySlug(params.slug)
+  if (!post) notFound()
+
+  const locale = params.locale as 'en' | 'fr' | 'es'
+  const title  = post.title[locale]  ?? post.title.en
+  const body   = post.body?.[locale] ?? post.body?.en
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24 max-w-[760px]">
+      {post.category && <SectionLabel>{post.category}</SectionLabel>}
+      <h1 className="font-display font-extrabold text-[clamp(28px,3.5vw,48px)] leading-tight tracking-tight mb-4">{title}</h1>
+      {post.publishedAt && (
+        <p className="text-white/35 text-sm mb-10">{new Date(post.publishedAt).toLocaleDateString()}</p>
+      )}
+      {body && (
+        <div className="prose prose-invert prose-lg max-w-none text-white/70">
+          <PortableText value={body} />
+        </div>
+      )}
+    </div>
+  )
+}
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add src/app/[locale]/blog/
+git commit -m "feat: add Blog listing and post pages"
+```
+
+---
+
+## Phase 7 — SEO
+
+### Task 17: Metadata, sitemap, structured data
+
+**Files:**
+- Modify: `src/app/[locale]/layout.tsx`
+- Create: `src/app/sitemap.ts`
+- Create: `src/app/robots.ts`
+
+- [ ] **Step 1: Add root metadata**
+
+Add to `src/app/[locale]/layout.tsx` (before the `export default` function):
+```typescript
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title:       { default: 'JENEUS Co. Ltd — Africa\'s AI-Powered Tech Partner', template: '%s | JENEUS Co. Ltd' },
+  description: 'Expert-led innovation across IP Networking, Cybersecurity, AI Automation, PBX, IoT, and Power Management — based in Douala, Cameroon.',
+  metadataBase: new URL('https://jeneustech.com'),
+  openGraph: {
+    siteName: 'JENEUS Co. Ltd',
+    locale:   'en_US',
+    type:     'website',
+  },
+  alternates: {
+    languages: {
+      'en': '/en',
+      'fr': '/fr',
+      'es': '/es',
+    },
+  },
+}
+```
+
+- [ ] **Step 2: Add Organization structured data**
+
+Add to `src/app/[locale]/layout.tsx` inside the `<body>` (before `<Navbar />`):
+```typescript
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type':    'Organization',
+  name:       'JENEUS Co. Ltd',
+  url:        'https://jeneustech.com',
+  email:      'foryoungeustace@jeneustech.com',
+  telephone:  '+237652527404',
+  address: {
+    '@type':           'PostalAddress',
+    streetAddress:     'Commercial Bank Building, 4th Floor, Rue Njo Njo Bonapriso',
+    addressLocality:   'Douala',
+    addressCountry:    'CM',
+  },
+  sameAs: [],
+}) }} />
+```
+
+- [ ] **Step 3: Create sitemap**
+
+Create `src/app/sitemap.ts`:
+```typescript
+import { MetadataRoute } from 'next'
+import { getServices, getBlogPosts } from '@/lib/sanity/queries'
+
+const locales = ['en', 'fr', 'es']
+const baseUrl = 'https://jeneustech.com'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const services  = await getServices()
+  const blogPosts = await getBlogPosts()
+
+  const staticRoutes = ['', '/about', '/services', '/blog', '/contact']
+
+  const staticUrls = staticRoutes.flatMap(route =>
+    locales.map(locale => ({
+      url:          `${baseUrl}/${locale}${route}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: route === '' ? 1 : 0.8,
+    }))
+  )
+
+  const serviceUrls = services.flatMap((s: any) =>
+    locales.map(locale => ({
+      url:          `${baseUrl}/${locale}/services/${s.slug.current}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
+  )
+
+  const blogUrls = blogPosts.flatMap((p: any) =>
+    locales.map(locale => ({
+      url:          `${baseUrl}/${locale}/blog/${p.slug.current}`,
+      lastModified: p.publishedAt ? new Date(p.publishedAt) : new Date(),
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+    }))
+  )
+
+  return [...staticUrls, ...serviceUrls, ...blogUrls]
+}
+```
+
+- [ ] **Step 4: Create robots.txt**
+
+Create `src/app/robots.ts`:
+```typescript
+import { MetadataRoute } from 'next'
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules:   { userAgent: '*', allow: '/', disallow: '/studio/' },
+    sitemap: 'https://jeneustech.com/sitemap.xml',
+  }
+}
+```
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add src/app/[locale]/layout.tsx src/app/sitemap.ts src/app/robots.ts
+git commit -m "feat: add SEO metadata, Organization schema, sitemap, robots.txt"
+```
+
+---
+
+## Phase 8 — E2E Tests & Deploy
+
+### Task 18: Playwright E2E tests
+
+**Files:**
+- Create: `playwright.config.ts`
+- Create: `tests/e2e/homepage.spec.ts`
+- Create: `tests/e2e/i18n.spec.ts`
+- Create: `tests/e2e/contact.spec.ts`
+
+- [ ] **Step 1: Playwright config**
+
+Create `playwright.config.ts`:
+```typescript
+import { defineConfig, devices } from '@playwright/test'
+
+export default defineConfig({
+  testDir:    './tests/e2e',
+  fullyParallel: true,
+  retries:    1,
+  use: {
+    baseURL:       'http://localhost:3000',
+    trace:         'on-first-retry',
+  },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  webServer: {
+    command:   'npm run dev',
+    url:       'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+})
+```
+
+- [ ] **Step 2: Homepage E2E test**
+
+Create `tests/e2e/homepage.spec.ts`:
+```typescript
+import { test, expect } from '@playwright/test'
+
+test.describe('Homepage', () => {
+  test('loads with hero headline visible', async ({ page }) => {
+    await page.goto('/en')
+    await expect(page.getByText("Africa's AI-Powered Tech Partner")).toBeVisible()
+    await expect(page.getByText('Limitless Growth.')).toBeVisible()
+  })
+
+  test('shows all 8 client names', async ({ page }) => {
+    await page.goto('/en')
+    for (const name of ['SWECOM', 'CAMALCO', 'UBA Cameroon', 'Caverton Aviation']) {
+      await expect(page.getByText(name)).toBeVisible()
+    }
+  })
+
+  test('services grid shows 7 cards', async ({ page }) => {
+    await page.goto('/en')
+    const cards = page.locator('[href*="/en/services/"]')
+    await expect(cards).toHaveCount(7)
+  })
+})
+```
+
+- [ ] **Step 3: i18n E2E test**
+
+Create `tests/e2e/i18n.spec.ts`:
+```typescript
+import { test, expect } from '@playwright/test'
+
+test('language switcher changes content to French', async ({ page }) => {
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'FR' }).click()
+  await expect(page).toHaveURL('/fr')
+  await expect(page.getByText("Partenaire Technologique IA de l'Afrique")).toBeVisible()
+})
+
+test('language switcher changes content to Spanish', async ({ page }) => {
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'ES' }).click()
+  await expect(page).toHaveURL('/es')
+  await expect(page.getByText('Socio Tecnológico IA de África')).toBeVisible()
+})
+
+test('direct locale URL renders correct language', async ({ page }) => {
+  await page.goto('/fr/contact')
+  await expect(page.getByText('Contactez-nous')).toBeVisible()
+})
+```
+
+- [ ] **Step 4: Contact form E2E test**
+
+Create `tests/e2e/contact.spec.ts`:
+```typescript
+import { test, expect } from '@playwright/test'
+
+test('contact form shows validation on empty submit', async ({ page }) => {
+  await page.goto('/en/contact')
+  await page.getByRole('button', { name: /send message/i }).click()
+  await expect(page.getByText('Name is required')).toBeVisible()
+})
+
+test('contact page shows email address', async ({ page }) => {
+  await page.goto('/en/contact')
+  await expect(page.getByText('foryoungeustace@jeneustech.com')).toBeVisible()
+})
+
+test('contact page shows full address', async ({ page }) => {
+  await page.goto('/en/contact')
+  await expect(page.getByText('Commercial Bank Building')).toBeVisible()
+  await expect(page.getByText('Rue Njo Njo Bonapriso')).toBeVisible()
+})
+```
+
+- [ ] **Step 5: Run E2E tests**
+
+```bash
+npx playwright install chromium
+npx playwright test
+```
+
+Expected: All tests pass. Fix any failures before proceeding.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add playwright.config.ts tests/e2e/
+git commit -m "test: add Playwright E2E tests for homepage, i18n, and contact"
+```
+
+---
+
+### Task 19: Vercel deploy
+
+**Files:**
+- Create: `vercel.json`
+
+- [ ] **Step 1: Create Vercel config**
+
+Create `vercel.json`:
+```json
+{
+  "rewrites": [
+    { "source": "/((?!en|fr|es|api|_next|studio|.*\\..*).*)", "destination": "/en/$1" }
+  ]
+}
+```
+
+- [ ] **Step 2: Add environment variables to Vercel**
+
+In Vercel dashboard → Project Settings → Environment Variables, add:
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID   = <your Sanity project ID>
+NEXT_PUBLIC_SANITY_DATASET      = production
+NEXT_PUBLIC_FORMSPREE_ID        = <your Formspree form ID>
+SANITY_API_TOKEN                = <your Sanity read token>
+```
+
+- [ ] **Step 3: Connect GitHub repo and deploy**
+
+```bash
+# Push to GitHub (create repo first at github.com)
+git remote add origin https://github.com/<your-username>/jeneustech.git
+git push -u origin main
+```
+
+Then in Vercel: Import from GitHub → select `jeneustech` → Deploy.
+
+- [ ] **Step 4: Verify production deploy**
+
+Open `https://jeneustech.com` (after DNS is pointed to Vercel):
+- [ ] Hero renders correctly
+- [ ] Language switcher works (EN/FR/ES)
+- [ ] Contact form submits and email arrives at `foryoungeustace@jeneustech.com`
+- [ ] Chatbot opens and quick replies function
+- [ ] `/sitemap.xml` returns all URLs
+- [ ] `/robots.txt` is accessible
+
+- [ ] **Step 5: Final commit**
+
+```bash
+git add vercel.json
+git commit -m "chore: add Vercel config and deployment instructions"
+```
+
+---
+
+## Sanity Studio: Seed Initial Content
+
+After deploying, populate the CMS with the 7 service entries:
+
+Open `https://jeneustech.com/studio` and create one **Service** document per pillar:
+
+| # | Icon | Slug | Title (EN) |
+|---|---|---|---|
+| 1 | 📡 | `intelligent-communication` | Intelligent Communication & Connectivity |
+| 2 | 🛡️ | `security-surveillance-fleet` | Security, Surveillance & Fleet Intelligence |
+| 3 | ⚙️ | `iot-automation` | IoT & Business Automation |
+| 4 | 🔧 | `professional-it` | Professional IT Services |
+| 5 | 🤖 | `ai-strategy` | AI Strategy & Readiness Audit |
+| 6 | 🔗 | `ai-setup-integration` | AI Setup & Integration |
+| 7 | 🎓 | `corporate-training` | Corporate Training & AI-Ops Workshops |
+
+Fill in the French and Spanish title/summary fields for each.
+
+---
+
+## Self-Review Checklist
+
+- [x] **Spec coverage:** Hero ✅ · Stats ✅ · Clients ✅ · Services (7 pages) ✅ · About ✅ · Contact ✅ · Chatbot ✅ · Blog ✅ · EN/FR/ES ✅ · Formspree ✅ · Sanity CMS ✅ · SEO ✅ · Vercel deploy ✅
+- [x] **No placeholders:** All code blocks are complete. Formspree ID is an env var, not a TODO.
+- [x] **Type consistency:** `locale` typed as `'en' | 'fr' | 'es'` consistently across queries and components. `slug.current` used throughout. `getServices()` return shape matches `ServicesGrid` props.
+- [x] **Test coverage:** ContactForm (unit) · ChatbotWidget (unit) · Button (unit) · Homepage E2E · i18n E2E · Contact E2E

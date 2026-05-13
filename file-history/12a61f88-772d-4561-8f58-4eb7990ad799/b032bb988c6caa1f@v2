@@ -1,0 +1,32 @@
+from ncclient import manager
+
+SW1 = "192.168.1.1"
+USER = "netauto"
+PASS = "Aut0Lab!"
+
+with manager.connect(
+    host=SW1,
+    port=830,
+    username=USER,
+    password=PASS,
+    hostkey_verify=False,
+    device_params={"name": "nexus"}
+) as device:
+
+    print(f"Connected to: {SW1}")
+    print(f"Session ID  : {device.session_id}\n")
+
+    capabilities = list(device.server_capabilities)
+    print(f"Total capabilities: {len(capabilities)}\n")
+
+    print("--- Cisco NX-OS YANG Models ---")
+    for cap in capabilities:
+        if "cisco" in cap.lower() or "nx-os" in cap.lower():
+            model_name = cap.split("module=")[-1].split("&")[0] if "module=" in cap else cap
+            print(f"  {model_name}")
+
+    print("\n--- IETF Standard Models ---")
+    for cap in capabilities:
+        if "ietf" in cap.lower():
+            model_name = cap.split("module=")[-1].split("&")[0] if "module=" in cap else cap
+            print(f"  {model_name}")

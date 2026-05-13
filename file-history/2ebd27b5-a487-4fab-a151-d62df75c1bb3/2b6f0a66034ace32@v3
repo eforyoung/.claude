@@ -1,0 +1,177 @@
+# Network Diagram Skill Design
+**Date:** 2026-04-19
+**Author:** FORYOUNG EUSTACE
+**Status:** Approved
+
+---
+
+## Purpose
+
+A Claude skill that guides users through building network diagrams for Draw.io (diagrams.net). It combines:
+1. **Pre-built XML templates** for each diagram type — importable directly into Draw.io
+2. **An embedded style guide** — naming conventions, layout rules, legend, and title block enforced on every generated diagram
+
+The skill is interactive: Claude asks structured questions, then outputs ready-to-import Draw.io XML.
+
+---
+
+## Diagram Types Covered
+
+| Template Key | Use Case |
+|---|---|
+| `PHY` | Physical topology — full port-level detail |
+| `HLD` | High Level Design — existing or target state |
+| `L2-POP` | Layer 2 POP design |
+| `LOGICAL` | Logical / IP design |
+| `MPLS-PRE` | MPLS client pre-migration |
+| `MPLS-POST` | MPLS client post-migration |
+| `TRANSMISSION` | Transmission / WAN links |
+
+Out of scope: IP addressing plans, device configuration, routing tables.
+
+---
+
+## Style Guide
+
+### Title Block
+Every diagram includes a title block in the bottom-left corner with these fields:
+
+```
+TITLE:       [DIAGRAM TITLE IN CAPS]
+DATE:        [DD-MM-YYYY]
+CREATED BY:  FORYOUNG EUSTACE
+VERSION:     01
+DESCRIPTION: [SERVICES COVERED]
+LOCATION:    [CITY/SITE]
+CLIENT:      [CLIENT NAME]
+```
+
+### Device Naming Conventions
+
+| Pattern | Format | Examples |
+|---|---|---|
+| Core / WAN devices | `FUNCTION-LOCATION` | `FORTIGATE-CORE`, `DOUALA-IGW`, `BRAS-PPPOE` |
+| Distribution / Access switches | `TYPE_LOCATION` | `SWITCH_YASSA`, `CORE_SWITCH_YDE` |
+| Vendor-prefixed devices | `VENDOR-LOCATION-ROLE` | `MIKROTIK-AKWA-MPLS-TEST1`, `OLT-AKWA` |
+
+### Port Labeling
+- Use Cisco interface abbreviations: `G` (GigabitEthernet), `Te` (TenGigabit), `Fa` (FastEthernet), `SFP`, `ETHER`
+- Label both ends of every connector line with the interface identifier (e.g., `G1/0/14` on one end, `G2/0/38` on the other)
+
+### Legend
+Every diagram includes a legend with these shape types:
+- ISR Router
+- BRAS Device
+- Core ISP Router
+- Firewall
+- CE Router
+- L3 Switch
+- Ethernet cable
+
+### Layout Hierarchy
+Diagrams are laid out top-to-bottom:
+
+```
+ISP / WAN
+  └── Core (Firewall → Core Router → BRAS)
+        └── Distribution Switches
+              └── Access Switches / OLT / CPE
+```
+
+---
+
+## Skill Interaction Flow
+
+### Step 1 — Identify diagram type
+Claude asks which template to use: `PHY`, `HLD`, `L2-POP`, `LOGICAL`, `MPLS-PRE`, `MPLS-POST`, or `TRANSMISSION`.
+
+### Step 2 — Gather metadata (title block)
+Claude asks for: title, date, location, client, description, version.
+
+### Step 3 — Gather topology (template-specific questions)
+
+| Template | Questions asked |
+|---|---|
+| `PHY` | Device list (name, type, location) → connection list (device A + port, device B + port) |
+| `HLD` | Site/node list → interconnect list (no port detail needed) |
+| `L2-POP` | POP location → access switches → uplinks |
+| `LOGICAL` | Subnet/VLAN list → device list → routing relationships |
+| `MPLS-PRE` | CE routers → PE peers → VRFs → services carried |
+| `MPLS-POST` | Same as PRE plus new PE/CE assignments post-migration |
+| `TRANSMISSION` | WAN endpoints → link types (fibre/microwave/etc.) → capacities |
+
+### Step 4 — Generate Draw.io XML
+Claude outputs a complete XML file that includes:
+- Correct Draw.io shape per device type (router, switch, firewall, OLT, etc.)
+- Device labels following naming conventions
+- Port labels on both ends of every connector
+- Title block pre-filled from metadata
+- Legend block
+- Hierarchical top-to-bottom layout
+
+### Step 5 — Import instructions
+Claude provides: *Draw.io → Extras → Edit Diagram → paste XML* or *File → Import from → Device*.
+
+---
+
+## Cisco 16 Stencil Setup (one-time, per Draw.io installation)
+
+The skill uses the **Cisco 16** flat icon set, not the older 3D Cisco classic icons. The user must enable this library once before importing any generated XML.
+
+**Setup steps:**
+1. Open Draw.io (app.diagrams.net or desktop app)
+2. Click **View → Shapes** (or the "+" at the bottom of the shape panel)
+3. Scroll to the **Networking** section → enable **Cisco 16** (or search "Cisco 16")
+4. Click Apply — the Cisco 16 shape panel appears on the left
+
+**Finding a shape's exact style string** (use this to verify any shape):
+Right-click the shape on canvas → **Edit Style** — the style string appears in the dialog.
+
+---
+
+## XML Template Structure
+
+Each generated XML follows this skeleton:
+
+```xml
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Legend block -->
+    <!-- Title block -->
+    <!-- Device shapes (positioned top-to-bottom by hierarchy tier) -->
+    <!-- Connector lines with port labels -->
+
+  </root>
+</mxGraphModel>
+```
+
+Shape style mappings (Cisco 16 stencil library):
+
+| Device Type | Draw.io Style |
+|---|---|
+| Router (ISR/CE/Core) | `shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| Firewall | `shape=mxgraph.cisco_16.firewalls.firewall;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| L3 Switch / Distribution | `shape=mxgraph.cisco_16.switches.layer_3_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| L2 Switch / Access | `shape=mxgraph.cisco_16.switches.workgroup_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| BRAS | `shape=mxgraph.cisco_16.routers.broadband_router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| OLT | `shape=mxgraph.cisco_16.optical.optical_amplifier;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+| MikroTik Router | `shape=mxgraph.cisco_16.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#AE4132;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;` |
+
+> **Note:** If a shape renders as a plain rectangle after import, the Cisco 16 library is not enabled. Enable it via View → Shapes → Networking → Cisco 16, then refresh.
+
+---
+
+## File Output
+
+The skill outputs the XML inline in the conversation as a fenced code block so the user can copy-paste directly into Draw.io. No file is written to disk automatically.
+
+---
+
+## Success Criteria
+
+- A new diagram can be started and XML generated within a single conversation turn after answering the topology questions
+- Every generated diagram passes the style guide: correct naming, port labels on both ends, title block complete, legend present
+- Templates cover all 7 diagram types used in SWECOM network documentation

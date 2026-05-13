@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Title Block -->
+    <mxCell id="title-bg" value="" style="rectangle;fillColor=#ffffff;strokeColor:#000000;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="20" y="480" width="380" height="140" as="geometry"/>
+    </mxCell>
+    <mxCell id="title" value="TITLE:       LAB 6D KUBERNETES NETWORKING" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="490" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="510" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="530" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="version" value="VERSION:     01" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="550" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="desc" value="DESCRIPTION: K8s cluster with master, workers, CNI, and service networking" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="570" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="location" value="LOCATION:    CCIE LAB" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="590" width="360" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="client" value="CLIENT:      INTERNAL SWECOM" style="text;fontSize=9;align=left;fontFamily=monospace;" vertex="1" parent="1">
+      <mxGeometry x="30" y="610" width="360" height="15" as="geometry"/>
+    </mxCell>
+
+    <!-- Control Plane -->
+    <mxCell id="cp-label" value="CONTROL PLANE" style="text;fontSize=11;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="150" y="20" width="120" height="20" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="k8s-master" value="K8S-MASTER" style="shape=rectangle;fillColor=#FFB6C1;strokeColor=#000000;strokeWidth=2;fontSize=10;fontStyle=bold;" vertex="1" parent="1">
+      <mxGeometry x="150" y="50" width="120" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Data Plane -->
+    <mxCell id="dp-label" value="DATA PLANE (WORKER NODES)" style="text;fontSize=10;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="80" y="140" width="200" height="20" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="k8s-worker-1" value="K8S-WORKER-1" style="shape=rectangle;fillColor=#90EE90;strokeColor=#000000;strokeWidth=2;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="60" y="180" width="100" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="k8s-worker-2" value="K8S-WORKER-2" style="shape=rectangle;fillColor=#90EE90;strokeColor=#000000;strokeWidth=2;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="220" y="180" width="100" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Master to Workers -->
+    <mxCell id="master-w1" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="k8s-master" target="k8s-worker-1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="master-w1-label" value="kubelet API" style="text;fontSize=8;align=center;" vertex="1" parent="1">
+      <mxGeometry x="100" y="120" width="50" height="15" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="master-w2" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="k8s-master" target="k8s-worker-2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="master-w2-label" value="kubelet API" style="text;fontSize=8;align=center;" vertex="1" parent="1">
+      <mxGeometry x="230" y="120" width="50" height="15" as="geometry"/>
+    </mxCell>
+
+    <!-- Pod Networking -->
+    <mxCell id="cni-label" value="CNI (CALICO)" style="text;fontSize=9;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="80" y="260" width="200" height="15" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="calico-overlay" value="" style="shape=rectangle;fillColor=none;strokeColor=#FF6347;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="285" width="280" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="calico-label" value="Pod Network Overlay" style="text;fontSize=8;align=left;" vertex="1" parent="1">
+      <mxGeometry x="45" y="290" width="100" height="12" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pod-w1" value="POD-1.1 / POD-1.2" style="shape=rectangle;fillColor=#87CEEB;strokeColor=#000000;strokeWidth=1;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="65" y="310" width="70" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pod-w2" value="POD-2.1 / POD-2.2" style="shape=rectangle;fillColor=#87CEEB;strokeColor=#000000;strokeWidth=1;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="225" y="310" width="70" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pod-link" value="" style="connector;endArrow=none;endSize=12;html=1;strokeColor=#FF6347;strokeWidth=1;dashed=1;" edge="1" parent="1" source="pod-w1" target="pod-w2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pod-link-label" value="Pod-to-Pod" style="text;fontSize=8;align=center;" vertex="1" parent="1">
+      <mxGeometry x="150" y="325" width="50" height="12" as="geometry"/>
+    </mxCell>
+
+    <!-- Services -->
+    <mxCell id="svc-label" value="KUBERNETES SERVICES" style="text;fontSize=9;fontStyle=bold;align=center;" vertex="1" parent="1">
+      <mxGeometry x="80" y="390" width="200" height="15" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="svc-clusterip" value="ClusterIP Service" style="shape=rectangle;fillColor=#FFD700;strokeColor=#000000;strokeWidth=1;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="80" y="420" width="80" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="svc-nodeport" value="NodePort Service" style="shape=rectangle;fillColor=#FFD700;strokeColor=#000000;strokeWidth=1;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="220" y="420" width="80" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="svc-to-pods" value="" style="connector;endArrow=none;endSize=10;html=1;strokeColor=#FFD700;strokeWidth=1;" edge="1" parent="1" source="svc-clusterip" target="pod-w1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="svc-to-pods2" value="" style="connector;endArrow=none;endSize=10;html=1;strokeColor=#FFD700;strokeWidth=1;" edge="1" parent="1" source="svc-nodeport" target="pod-w2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Underlying Fabric -->
+    <mxCell id="fabric-label" value="UNDERLYING FABRIC (LAB 3)" style="text;fontSize=8;align=center;color=#666666;" vertex="1" parent="1">
+      <mxGeometry x="80" y="460" width="200" height="12" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

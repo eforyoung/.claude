@@ -1,0 +1,196 @@
+# ISP Bandwidth Management Solution — Comparison Report
+
+**Date:** 2026-04-19
+**Audience:** ISP engineering and management
+**Scope:** Evaluating per-subscriber bandwidth management solutions for a small-to-mid-size ISP (up to 5,000 subscribers, up to 10 Gbps uplink) — cost vs. features analysis
+
+---
+
+## 1. Executive Summary
+
+Per-subscriber rate limiting is a core requirement for any ISP offering tiered service plans. Four solution categories are evaluated: **Azotel SIMPLer** (enterprise ISP management SaaS), **Splynx + MikroTik CHR** (integrated billing + BWM platform), **Preseem** (SaaS bandwidth management layer), and **UISP + FreeRADIUS** (open-source, low-cost stack).
+
+**Primary recommendation: Splynx + MikroTik CHR.** It delivers the same core feature set as Azotel at a significantly lower per-subscriber cost, with native MikroTik RADIUS integration and a large community in African ISP markets.
+
+**Azotel** is the premium alternative — more polished, fully managed, stronger support — but at a cost premium that is difficult to justify at small-to-mid scale.
+
+**Preseem** suits ISPs that already have a billing platform and want best-in-class latency management.
+
+**UISP + FreeRADIUS** is viable only when budget is near-zero and engineering capacity is high.
+
+---
+
+## 2. Solution Overview
+
+### 2.1 Azotel SIMPLer
+
+**What it is:** Azotel's SIMPLer is a fully managed, cloud-hosted ISP management platform purpose-built for WISPs and fixed wireless ISPs. It covers the full BSS/OSS stack — billing, CRM, subscriber management, RADIUS, network monitoring, and bandwidth enforcement — in a single SaaS product.
+
+**How it works:**
+1. Subscribers and service plans are configured in the Azotel web portal.
+2. Azotel's hosted RADIUS pushes rate-limit attributes to MikroTik or other CPE on authentication.
+3. Invoicing, payment collection, and dunning are handled automatically.
+4. Network monitoring and usage reporting are built in.
+
+**Key strengths:**
+- Fully managed SaaS — no server to maintain
+- Comprehensive feature set out of the box
+- Strong vendor support (direct from Azotel)
+- Designed specifically for WISPs; good documentation for MikroTik integration
+- Customer portal, usage alerts, payment gateway integrations included
+
+**Limitations:**
+- Higher per-subscriber cost than Splynx — the primary reason many ISPs at small scale move away from it
+- SaaS dependency: if Azotel has an outage, your RADIUS and billing are affected
+- Less flexibility for custom workflows compared to self-hosted Splynx
+
+---
+
+### 2.2 Splynx + MikroTik CHR
+
+**What it is:** Splynx is a self-hosted ISP billing and management platform with native MikroTik RADIUS integration. Bandwidth enforcement is delivered by a MikroTik Cloud Hosted Router (CHR) that creates per-subscriber queues from Splynx RADIUS attributes.
+
+**How it works:**
+1. Subscriber created in Splynx with a service plan (e.g., 20 Mbps / 10 Mbps).
+2. On authentication, Splynx RADIUS responds with MikroTik attributes that create a dynamic queue on the CHR.
+3. Splynx handles invoicing, payment collection, customer portal, and usage reporting.
+
+**Key strengths:**
+- One platform for billing, RADIUS, and bandwidth management
+- Significantly cheaper than Azotel per subscriber
+- Deep MikroTik integration (API + RADIUS)
+- Large community in Africa and Eastern Europe
+- Self-hosted — full control over data and customisation
+
+**Limitations:**
+- Requires a server/VM to host Splynx
+- Rate limiting uses HTB/PCQ — enforces speed caps but does not manage latency under load
+- MikroTik CHR needs a license above 1 Gbps throughput
+
+---
+
+### 2.3 Preseem
+
+**What it is:** A SaaS bandwidth management system deployed as a transparent in-line appliance between the uplink and subscribers. Uses FQ-CoDel for active latency management, not just hard rate-capping.
+
+**Key strengths:**
+- Best subscriber experience under congestion (FQ-CoDel latency management)
+- Works alongside existing RADIUS — no billing migration required
+- Excellent per-subscriber, per-tower analytics
+- SaaS — no maintenance overhead
+
+**Limitations:**
+- No billing or invoicing — requires a separate billing platform
+- Flat pricing is expensive per-subscriber at small scale; better value at 1,000+ subscribers
+
+---
+
+### 2.4 UISP + FreeRADIUS
+
+**What it is:** Ubiquiti's free UISP platform combined with open-source FreeRADIUS for subscriber authentication and rate limiting.
+
+**Key strengths:** Near-zero software cost; extends existing custom RADIUS setup naturally.
+
+**Limitations:** No integrated billing; high manual overhead; not suitable as a primary ISP management platform beyond a few hundred subscribers.
+
+---
+
+## 3. Feature Comparison
+
+| Feature | Azotel SIMPLer | Splynx + MikroTik CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|---|
+| Per-subscriber rate limiting | Yes — via RADIUS attributes | Yes — HTB/PCQ queues on CHR | Yes — FQ-CoDel in-line | Yes — RADIUS attributes |
+| Latency management (FQ-CoDel) | No | No | Yes (core feature) | No |
+| Integrated billing & invoicing | Yes — full billing | Yes — full billing | No | No — minimal |
+| Customer self-service portal | Yes | Yes | No | No |
+| RADIUS server | Yes — hosted by Azotel | Yes — native Splynx RADIUS | No (uses existing) | Yes — FreeRADIUS (manual) |
+| Subscriber analytics | Good | Good | Excellent | Basic |
+| Automated provisioning | Yes | Yes | Yes (via billing API) | No — manual |
+| MikroTik integration | Good (RADIUS + portal) | Deep (API + RADIUS) | RADIUS only | RADIUS only |
+| Network monitoring | Yes — built in | Partial (via integrations) | Yes (BWM-focused) | Basic |
+| Setup complexity | Very low (fully managed) | Medium | Low | High |
+| Maintenance overhead | Very low (SaaS) | Low | Very low (SaaS) | High |
+| Deployment model | Fully hosted SaaS | Self-hosted VM | SaaS + in-line agent | Self-hosted |
+| Vendor support | Direct Azotel support | Community + paid tiers | SaaS vendor support | Community only |
+| Migration from custom RADIUS | Easy — redirect to Azotel RADIUS | Moderate — import subs | Easy — RADIUS unchanged | Easy — extend config |
+
+---
+
+## 4. Cost Analysis
+
+### 4.1 Monthly recurring cost
+
+| Subscriber Scale | Azotel SIMPLer | Splynx + MikroTik CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|---|
+| 250 subscribers | ~$500–1,000/mo | ~$125–200/mo + $45 CHR | ~$250–375/mo flat | ~$0 + staff time |
+| 500 subscribers | ~$1,000–2,000/mo | ~$250–500/mo + $45 CHR | ~$250–500/mo flat | ~$0 + staff time |
+| 1,000 subscribers | ~$2,000–4,000/mo | ~$500–1,000/mo + $45 CHR | ~$375–500/mo flat | ~$0 + staff time |
+| 2,000 subscribers | ~$4,000–8,000/mo | ~$1,000–2,000/mo + $45 CHR | ~$500–800/mo flat | ~$0 + staff time |
+
+> **Note:** Azotel pricing varies by plan and region — contact Azotel directly for a quote. Estimates above are indicative based on published tiers. Splynx pricing: verify at splynx.com. Preseem: per-site or per-throughput tier.
+
+### 4.2 Hidden costs
+
+| Cost Item | Azotel | Splynx + CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|---|
+| Dedicated VM / server | No — fully hosted | Yes (Splynx server) | Yes (Preseem agent VM) | Yes |
+| Staff training | Low | Low (good docs) | Very low | Medium–High |
+| Custom scripting / integration | Minimal | Minimal | Minimal | Significant |
+| Separate billing system needed | No — included | No — included | Yes | Yes |
+| Vendor lock-in risk | Medium (SaaS dependency) | Low (self-hosted) | Medium | None |
+
+---
+
+## 5. Migration from Existing Custom RADIUS
+
+| Migration Step | Azotel | Splynx + CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|---|
+| RADIUS changes needed | Replace with Azotel-hosted RADIUS | Replace with Splynx RADIUS | None — existing RADIUS unchanged | Extend / replace FreeRADIUS |
+| Subscriber data migration | Import via Azotel portal | Import via CSV or API | Sync via billing API | Manual entry or scripting |
+| Traffic path changes | MikroTik points to Azotel RADIUS | MikroTik CHR inserted in path | Preseem agent deployed in-line | MikroTik or equivalent |
+| Rollback risk | Low | Medium | Low | Medium |
+| Overall cutover complexity | Low | Medium | Low | High |
+
+---
+
+## 6. Head-to-Head: Azotel vs. Splynx + CHR
+
+Since Azotel and Splynx are the two most comparable full-stack platforms, this section provides a direct comparison.
+
+| Criterion | Azotel SIMPLer | Splynx + MikroTik CHR | Winner |
+|---|---|---|---|
+| Monthly cost (500 subs) | ~$1,000–2,000/mo | ~$295–545/mo | Splynx |
+| Monthly cost (2,000 subs) | ~$4,000–8,000/mo | ~$1,045–2,045/mo | Splynx |
+| Setup effort | Very low (SaaS onboarding) | Medium (server setup) | Azotel |
+| Maintenance | None (managed) | Low (server patching) | Azotel |
+| Feature depth | High | High (comparable) | Tie |
+| MikroTik integration | Good | Excellent | Splynx |
+| Data ownership / control | Hosted by Azotel | Self-hosted | Splynx |
+| Vendor support quality | Dedicated support team | Community + paid | Azotel |
+| Customisation flexibility | Limited | High | Splynx |
+| Community / documentation | Good | Large (esp. Africa) | Splynx |
+
+**Verdict:** Azotel is a better product for an ISP that wants zero infrastructure responsibility and is willing to pay the premium. Splynx + CHR delivers near-identical features at roughly one-quarter to one-third the cost, with more flexibility — the right choice for most small-to-mid ISPs where cost is a constraint.
+
+---
+
+## 7. Recommendation Summary
+
+| Priority | Solution | Best For | Key Condition |
+|---|---|---|---|
+| 1st — Primary | Splynx + MikroTik CHR | ISP needing full billing + BWM at lowest cost | No existing billing; MikroTik in path or planned |
+| 2nd — Secondary | Preseem | ISP with existing billing; wants best subscriber QoE | Billing already mature; flat SaaS fee acceptable |
+| 3rd — Premium alt. | Azotel SIMPLer | ISP that prioritises managed SaaS and support over cost | Budget allows $2–5+/subscriber/month |
+| 4th — Last resort | UISP + FreeRADIUS | Near-zero budget; strong in-house engineering | Accepts high manual ops overhead |
+
+---
+
+## 8. Open Questions Before Committing
+
+| # | Question | Why It Matters |
+|---|---|---|
+| 1 | How is billing currently handled? | Determines if Splynx/Azotel billing adds real value or duplicates existing work |
+| 2 | Is a MikroTik device already on the traffic path? | May eliminate the need for a new CHR VM |
+| 3 | What is current aggregate uplink throughput? | Determines CHR license tier and Preseem agent sizing |
+| 4 | How fast is the subscriber base expected to grow? | Rapid growth makes Preseem flat pricing more competitive sooner |
+| 5 | What level of in-house engineering capacity is available? | Low capacity favours Azotel or Preseem (managed); high capacity favours Splynx |

@@ -1,0 +1,260 @@
+---
+name: network-diagram
+description: Build network diagrams for Draw.io. Guides through topology questions then outputs ready-to-import .drawio XML following SWECOM naming conventions, Cisco 19 icons, location zones, port/IP annotations, loopback/OSPF/BGP info boxes, legend, and title block.
+---
+
+# Network Diagram Skill
+
+When invoked, follow the 5-step process at the bottom of this file. Apply every Global Standard below to every diagram — no exceptions.
+
+---
+
+## GLOBAL STANDARDS
+
+### 1. File Format
+- Output: native Google Draw.io (`.drawio`)
+- `mxfile` opening tag MUST include `libs="cisco"` so the Cisco shape library auto-loads
+- Save to `C:\Network Studies\diagrams\` with a descriptive kebab-case filename
+
+### 2. Page Setup
+- Paper: **A4 Landscape** — `pageWidth="1169" pageHeight="827"`
+- `background="none"` `grid="1"` `gridSize="10"` `guides="1"`
+
+---
+
+### 3. Title Banner
+- Full-width red rectangle spanning the top of the canvas (`x=0 y=0 width=1169 height=50`)
+- Fill: `#CC0000` (deep red), stroke: none
+- Text: diagram title in **ALL CAPS**, font **Cambria**, size **24**, bold, white, centred
+- Style: `fillColor=#CC0000;strokeColor=none;fontFamily=Cambria;fontSize=24;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;`
+
+---
+
+### 4. Location Zone Containers
+Each physical site or POP is enclosed in a **coloured rounded-rectangle container**.
+
+- `rounded=1` `arcSize=3` `fillColor=<zone colour>` `strokeColor=<darker shade>` `strokeWidth=2` `opacity=40`
+- Location name: bold, Cambria 14pt, centred, placed **inside the container near the bottom**
+- Zone colours (rotate through these; assign consistently per site):
+
+| Zone colour | Fill | Stroke |
+|---|---|---|
+| Orange (default DC) | `#FFD4A3` | `#E8A060` |
+| Light blue (core POP) | `#C8E0F4` | `#7AADCC` |
+| Yellow (remote POP) | `#FFFFCC` | `#CCCC00` |
+| Purple (access POP) | `#E8D0E8` | `#AA80AA` |
+| Light green (customer) | `#D4EED4` | `#80B880` |
+| Salmon/pink (external) | `#FFD0C0` | `#E09070` |
+
+---
+
+### 5. Equipment Icons — Cisco 19 (`mxgraph.cisco`)
+ALL network and server devices MUST use a Cisco 19 shape. Never use plain rectangles for devices.
+
+| Device type | Cisco 19 shape |
+|---|---|
+| Core / Spine L3 switch | `mxgraph.cisco.switches.multilayer_switch` |
+| Distribution / Leaf switch | `mxgraph.cisco.switches.workgroup_switch` |
+| Access switch | `mxgraph.cisco.switches.workgroup_switch` |
+| Router (CE / PE / WAN) | `mxgraph.cisco.routers.router` |
+| MPLS PE router | `mxgraph.cisco.routers.router` (add "PE" badge label) |
+| Controller / APIC / K8s master | `mxgraph.cisco.servers.application_server` |
+| Standard server / worker node | `mxgraph.cisco.servers.standard_server` |
+| End host / PC | `mxgraph.cisco.computers_and_peripherals.pc` |
+| WAN / Internet cloud | `mxgraph.cisco.cloud.cloud` |
+| Firewall | `mxgraph.cisco.security.firewall` |
+| Microwave / wireless antenna | `mxgraph.cisco.wireless.access_point` |
+| VSAT / satellite | `mxgraph.cisco.wireless.satellite_dish` |
+
+Icon style template (copy and fill in XXX.YYY and COLOR):
+```
+shape=mxgraph.cisco.XXX.YYY;html=1;pointerEvents=1;
+fillColor=<COLOR>;strokeColor=#ffffff;strokeWidth=2;
+verticalLabelPosition=bottom;verticalAlign=top;
+align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=<COLOR>;
+```
+- Device **hostname label goes ABOVE the icon** (use a separate `text` cell positioned above)
+- `verticalLabelPosition=bottom` is only used when the label is the device type/model suffix
+
+#### Device colour coding
+| Role | Colour |
+|---|---|
+| Core / Spine | `#1F77B4` |
+| Distribution / Leaf | `#2E86AB` |
+| WAN / PE router | `#005073` (dark teal) |
+| CE / customer router | `#2E86AB` |
+| Controller / management | `#F57C00` |
+| Server / worker | `#1976D2` |
+| End host | `#06A77D` |
+| K8s master | `#7B1FA2` |
+| Firewall | `#B71C1C` |
+
+---
+
+### 6. Port Labels
+- Port name (e.g. `G0/1`, `Eth1/1`, `S0/0/0`, `G0/0/0.302`) placed **directly adjacent to the icon** at the point where the link exits
+- Font: size 8, bold, black
+- Use a `text` cell positioned just inside the icon boundary on the link side
+- For sub-interfaces (e.g. `G0/0.60`) show the full sub-interface name
+
+---
+
+### 7. Link IP Annotations
+For every link between two devices show three pieces of information:
+
+1. **Network address** — centred on the link line itself (e.g. `10.214.45.6/31`)  
+   Style: `fontSize=8;fontColor=#333333;align=center;`
+
+2. **Host-end IP octet** — abbreviated last octet (e.g. `.6`) placed near the port on each device  
+   Style: `fontSize=8;fontColor=#333333;`
+   When the subnet is /30 or /31 use just the last octet; for longer prefixes use full IP.
+
+3. Full IP (e.g. `192.168.23.16/30`) shown on the link when the subnet itself needs to be fully visible.
+
+All three labels are separate `text` cells — do NOT embed IP info inside edge labels that are hard to position.
+
+---
+
+### 8. Trunk and VLAN Badges
+Placed directly on the link, centred between the two ports.
+
+**TRUNK badge:**
+- Shape: `rounded=1;arcSize=50` (pill/oval)
+- Fill: `#ffffff` Stroke: `#0066CC` strokeWidth=2
+- Text: `TRUNK` — font size 9, bold, `#0066CC`
+- Size: approx `width=60 height=22`
+
+**VLAN badge:**
+- Shape: `rounded=1;arcSize=50`
+- Fill: `#00AA00` Stroke: `#007700` strokeWidth=2
+- Text: e.g. `VLAN 108` — font size 9, bold, white
+- Size: approx `width=70 height=22`
+
+One badge per link. If both trunk AND vlan apply, stack two badges.
+
+---
+
+### 9. Device Info Box (Loopbacks / OSPF / BGP)
+Each routing device gets a **white info box** adjacent to (below or beside) its icon.
+
+- Shape: `rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1;align=left;`
+- Font: Courier New, size 8
+- Width: ~160px, height: auto
+
+Contents (include only what applies to that device):
+```
+Lo0:  <ip>/32
+Lo1:  <ip>/32
+Lo50: <ip>/32
+Ospf id: <ip>/32
+BGP id:  <ip>/32
+G0/0.60: <ip>/29
+Vlan 1:  <ip>/24
+```
+- Special routing roles (Route-Reflector-Client, ASBR, etc.) shown in **orange** `fontColor=#E65100;fontStyle=3` (italic) on a separate line inside the box.
+
+---
+
+### 10. Title Block (Bottom of Canvas)
+Positioned bottom-left, `x=0 y=727` (leaving ~100px for title block height).  
+White bordered box divided into rows:
+
+| Row | Content |
+|---|---|
+| Row 1 | `TITLE:` — diagram title in ALL CAPS, bold |
+| Row 2 | `CLIENT:` value &nbsp;&nbsp;&nbsp; `LOCATION:` value |
+| Row 3 | `DESCRIPTION:` value |
+| Row 4 | `VERSION:` nn &nbsp;&nbsp;&nbsp; `DATE:` DD/MM/YYYY &nbsp;&nbsp;&nbsp; `CREATED BY:` or `MODIFIED BY:` name |
+
+**Version logic:**
+- Version 01 → label is `CREATED BY:`
+- Version 02+ → label is `MODIFIED BY:` (not CREATED BY)
+
+Font: Courier New 10pt. Row dividers: thin horizontal lines (`strokeColor=#000000;strokeWidth=1`).
+
+---
+
+### 11. Legend (Bottom — right of title block)
+Two columns side by side:
+- **Left column:** Device icon thumbnails with text descriptions (e.g. "PE — MPLS Router", "Customer router", "VSAT Antenna")
+- **Right column:** Link type samples with descriptions (e.g. solid black = Ethernet, red solid = Undersea cable, black dashed = GRE Tunnel, zigzag = Wireless link, dot-dash = Satellite link)
+
+Use small (20×20) versions of the same Cisco 19 icons for device samples in the legend.
+
+---
+
+### 12. Company / Client Logo
+- Placed in the **bottom-left corner** of the canvas, outside or overlapping the title block left edge
+- If the user has provided a logo image file, embed it using `shape=image;image=<path>`
+- If no logo is available, **ask the user** before generating the XML:  
+  > "Do you have a company or client logo file to include? If yes, provide the path. If not I will leave a placeholder."
+- Placeholder style: `rounded=1;fillColor=#f0f0f0;strokeColor=#999999;` with text "CLIENT LOGO" centred
+
+---
+
+### 13. Link Styles by Type
+| Link type | Draw.io style |
+|---|---|
+| Standard Ethernet | `endArrow=none;strokeColor=#000000;strokeWidth=2;` |
+| Trunk / VLAN uplink | Same as Ethernet + TRUNK badge |
+| WAN / Serial | `endArrow=none;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 4;` |
+| GRE Tunnel | `endArrow=none;strokeColor=#000000;strokeWidth=1;dashed=1;` |
+| Wireless | `endArrow=none;strokeColor=#000000;strokeWidth=1;curved=1;` with zigzag shape or wireless style |
+| Undersea cable | `endArrow=none;strokeColor=#CC0000;strokeWidth=2;` |
+| Satellite link | `endArrow=none;strokeColor=#333333;strokeWidth=1;dashed=1;dashPattern=2 4;` |
+| MPLS inter-POP | `endArrow=none;strokeColor=#FF6F00;strokeWidth=3;dashed=1;` |
+| Management / OOB | `endArrow=none;strokeColor=#F57C00;strokeWidth=1;dashed=1;` |
+
+---
+
+## 5-STEP PROCESS
+
+When invoked, follow these steps in order. Do not skip or combine steps.
+
+### Step 1 — Identify diagram type
+
+Ask:
+> "Which diagram type are you building?
+> - PHY — Physical topology (full port-level detail)
+> - HLD — High Level Design (existing or target state)
+> - L2-POP — Layer 2 POP design
+> - LOGICAL — Logical / IP design
+> - MPLS-PRE — MPLS client pre-migration
+> - MPLS-POST — MPLS client post-migration
+> - TRANSMISSION — Transmission / WAN links"
+
+Wait for the answer.
+
+### Step 2 — Gather metadata (one question at a time)
+
+1. Diagram title (will be ALL-CAPSED in the banner)
+2. Date (DD/MM/YYYY — default today)
+3. Location(s) / site name(s)
+4. Client name (e.g. VODACOM, INTERNAL SWECOM)
+5. Description / services covered
+6. Version number (default 01)
+7. Is this a new diagram (CREATED BY) or a revision (MODIFIED BY)?
+8. Author / engineer name
+9. Company or client logo file path? (or "none" for placeholder)
+
+### Step 3 — Gather topology
+
+Ask about:
+- Number of sites / locations and their names
+- Devices at each site (hostname, type, model)
+- Links between devices (port names both ends, link type)
+- IP addresses: link network, interface IPs
+- Loopback IPs (Lo0, Lo1, Lo50, etc.)
+- OSPF Router-ID, BGP Router-ID
+- Any special roles (Route-Reflector, ASBR, etc.)
+- VLANs or trunk links
+
+### Step 4 — Generate XML
+
+Output the complete `.drawio` XML in a fenced code block.  
+Always include: title banner, location zone containers, Cisco 19 icons with hostname labels, port labels, link annotations (network + host octets), TRUNK/VLAN badges, device info boxes, title block, legend, client logo placeholder.
+
+### Step 5 — Import instructions
+
+> **To import:** Open Draw.io → Extras → Edit Diagram → select all → paste XML → OK.  
+> Or: File → Import from → Device → select the saved `.drawio` file.

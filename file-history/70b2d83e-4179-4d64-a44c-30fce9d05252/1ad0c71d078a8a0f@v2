@@ -1,0 +1,181 @@
+# ISP Bandwidth Management Solution — Comparison Report
+
+**Date:** 2026-04-19
+**Audience:** ISP engineering and management
+**Scope:** Evaluating per-subscriber bandwidth management solutions for a small-to-mid-size ISP (up to 5,000 subscribers, up to 10 Gbps uplink) — cost vs. features analysis
+
+---
+
+## 1. Executive Summary
+
+Per-subscriber rate limiting is a core requirement for any ISP offering tiered service plans. Three distinct solution categories are evaluated here: **Splynx + MikroTik CHR** (integrated billing + BWM platform), **Preseem** (SaaS bandwidth management layer), and **UISP + FreeRADIUS** (open-source, low-cost stack).
+
+**Primary recommendation: Splynx + MikroTik CHR.** It is the most complete platform for a small-to-mid ISP — billing, RADIUS, and bandwidth management in a single system — at a price that scales with the subscriber base. It has wide deployment in African ISP markets and integrates natively with MikroTik hardware already common in the region.
+
+**Secondary recommendation: Preseem**, for ISPs that already have a mature billing platform and want better subscriber experience under congestion (FQ-CoDel latency management).
+
+**UISP + FreeRADIUS** is suitable only when engineering capacity is available to maintain a manual configuration stack and budget is near-zero.
+
+---
+
+## 2. Solution Overview
+
+### 2.1 Splynx + MikroTik CHR
+
+**What it is:** Splynx is a full ISP billing and network management platform. It includes its own RADIUS server and natively integrates with MikroTik routers to enforce per-subscriber speed policies as simple queues on a MikroTik Cloud Hosted Router (CHR).
+
+**How it works:**
+1. Subscriber is created in Splynx with a service plan (e.g., 20 Mbps / 10 Mbps).
+2. On authentication, Splynx RADIUS responds with MikroTik-specific attributes that create a dynamic queue on the CHR.
+3. All subscriber traffic passes through the CHR; queues enforce the rate limit in real time.
+4. Splynx handles invoicing, payment collection, customer portal, and usage reporting.
+
+**Key strengths:**
+- One platform for billing, subscriber management, RADIUS, and bandwidth management
+- No need for a separate billing system
+- Customer self-service portal included
+- API for integration with third-party systems
+- Large community in Africa / Eastern Europe; well-documented
+
+**Limitations:**
+- Rate limiting uses HTB/PCQ — enforces speed caps but does not actively manage latency under load
+- Splynx monthly cost grows with subscriber count
+- MikroTik CHR needs a license above 1 Gbps throughput ($45/month for unlimited)
+
+---
+
+### 2.2 Preseem
+
+**What it is:** A SaaS bandwidth management system designed specifically for WISPs and small ISPs. Deployed as a transparent in-line appliance (VM or physical) that sits between the uplink and subscribers.
+
+**How it works:**
+1. Preseem agent sits in-line on the network path.
+2. It applies FQ-CoDel (Fair Queuing with Controlled Delay) per subscriber flow — this actively manages latency and fairness, not just a hard rate cap.
+3. Speed plans are pushed from your existing billing/RADIUS system; Preseem reads subscriber metadata via API integrations.
+4. Preseem cloud dashboard provides per-subscriber, per-tower, and per-plan analytics.
+
+**Key strengths:**
+- FQ-CoDel is demonstrably better than HTB for subscriber experience under congestion — lower latency, less bufferbloat
+- Excellent analytics: identify which subscribers or towers are most congested
+- SaaS model means no maintenance overhead on your side
+- Works alongside your existing RADIUS — does not replace it
+
+**Limitations:**
+- Does NOT include billing or invoicing — requires a separate billing platform
+- Monthly cost is flat (not per-subscriber) which makes it expensive per-subscriber at small scale, but cost-effective at mid-scale
+- Less control than on-premise for custom policies
+
+---
+
+### 2.3 UISP + FreeRADIUS
+
+**What it is:** Ubiquiti's UISP (Ubiquiti ISP Platform, formerly UNMS) is a free network and subscriber management tool. Combined with FreeRADIUS (open-source), it provides a low-cost stack for subscriber authentication and basic rate limiting.
+
+**How it works:**
+1. FreeRADIUS handles authentication and rate-limit attribute delivery (via `Mikrotik-Rate-Limit` or vendor-specific attributes).
+2. UISP provides device management, network topology, and basic subscriber records.
+3. Rate limiting is enforced on MikroTik equipment (or equivalent) based on RADIUS attributes.
+4. Billing and invoicing must be handled separately (custom scripts, spreadsheets, or third-party tools).
+
+**Key strengths:**
+- Near-zero software cost
+- Extends your existing custom RADIUS setup naturally
+- Large community for both FreeRADIUS and MikroTik
+
+**Limitations:**
+- UISP billing module is immature — not suitable as a primary billing platform
+- High manual overhead: every subscriber change requires manual config or custom scripting
+- No integrated customer portal or automated dunning
+- Significant engineering investment to maintain reliably
+
+---
+
+## 3. Feature Comparison
+
+| Feature | Splynx + MikroTik CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|
+| Per-subscriber rate limiting | ✅ HTB/PCQ queues on CHR | ✅ FQ-CoDel in-line | ✅ RADIUS attributes |
+| Latency management (FQ-CoDel) | ❌ | ✅ | ❌ (unless manually configured) |
+| Integrated billing & invoicing | ✅ Full | ❌ None | ❌ Minimal |
+| Customer self-service portal | ✅ | ❌ | ❌ |
+| RADIUS server included | ✅ Native | ❌ (uses existing) | ✅ FreeRADIUS (manual) |
+| Subscriber analytics | ✅ Good | ✅ Excellent | ❌ Basic |
+| Automated provisioning | ✅ | ✅ (via billing API) | ❌ Manual |
+| MikroTik integration | ✅ Deep (API + RADIUS) | ✅ (RADIUS only) | ✅ (RADIUS only) |
+| Setup complexity | Medium | Low | High |
+| Maintenance overhead | Low | Very low | High |
+| SaaS vs. self-hosted | Self-hosted (Splynx server) | SaaS | Self-hosted |
+| Community / support | Large, paid tiers | Vendor SaaS support | Large open-source community |
+
+---
+
+## 4. Cost Analysis
+
+### 4.1 Monthly recurring cost
+
+| Scale | Splynx + MikroTik CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|
+| 250 subscribers | ~$125–200/mo + $45 CHR | ~$250–375/mo | ~$0 (+ ops time) |
+| 500 subscribers | ~$250–500/mo + $45 CHR | ~$250–500/mo | ~$0 (+ ops time) |
+| 1,000 subscribers | ~$500–1,000/mo + $45 CHR | ~$375–500/mo | ~$0 (+ ops time) |
+| 2,000 subscribers | ~$1,000–2,000/mo + $45 CHR | ~$500–800/mo | ~$0 (+ ops time) |
+
+> **Note:** Splynx pricing varies by plan and region; verify current pricing at splynx.com. Preseem pricing is per-site or per-throughput tier, not per-subscriber — this makes it increasingly cost-competitive at higher subscriber counts.
+
+### 4.2 Hidden costs to factor in
+
+| Cost item | Splynx + CHR | Preseem | UISP + FreeRADIUS |
+|---|---|---|---|
+| Dedicated VM/server | Yes (Splynx) | Yes (Preseem agent) | Yes (FreeRADIUS + UISP) |
+| Staff training | Low (good docs) | Very low | Medium-high |
+| Custom scripting / integration | Minimal | Minimal | Significant |
+| Billing system (if not included) | Included | Required separately | Required separately |
+
+---
+
+## 5. Migration from Existing Custom RADIUS
+
+All three options can coexist with or replace a custom RADIUS setup, but the transition path differs:
+
+**Splynx:** Import existing subscribers via CSV or API. Configure Splynx RADIUS as the primary authentication source. MikroTik equipment points to Splynx RADIUS. Existing custom RADIUS can be decommissioned after validation.
+
+**Preseem:** No RADIUS migration needed. Preseem sits in-line on the data path. Your existing RADIUS continues to operate unchanged. The Preseem agent reads subscriber metadata from your billing API. Lowest migration risk of the three.
+
+**UISP + FreeRADIUS:** Extend or replace the existing FreeRADIUS config. Subscriber records must be migrated manually or via scripting into FreeRADIUS and UISP. No simplified migration path exists.
+
+---
+
+## 6. Recommendation
+
+### Primary — Splynx + MikroTik CHR
+
+**Choose this if:** You want a single platform that handles billing, subscriber management, RADIUS authentication, and bandwidth enforcement without stitching together separate tools. This is the most operationally complete solution at the target scale and the most widely proven in African ISP deployments.
+
+**Implementation path:**
+1. Deploy Splynx on a dedicated VM (minimum 4 vCPU, 8 GB RAM recommended).
+2. Deploy MikroTik CHR on the same or a separate VM on the traffic path; license for throughput needed above 1 Gbps.
+3. Import existing subscribers and configure service plans.
+4. Point MikroTik authentication to Splynx RADIUS.
+5. Validate per-subscriber queuing with a test account before cutover.
+
+### Secondary — Preseem
+
+**Choose this if:** Billing is already handled by another system and the primary concern is subscriber quality of experience (latency under load). Preseem is also the right choice at 1,000+ subscribers where its flat pricing becomes more competitive than Splynx's per-subscriber model.
+
+**Implementation path:**
+1. Deploy Preseem agent VM in-line between your core router and subscriber-facing interfaces.
+2. Connect Preseem cloud dashboard to your billing system API for subscriber metadata.
+3. Validate that FQ-CoDel policies are applying correctly per subscriber.
+
+### Not recommended as primary — UISP + FreeRADIUS
+
+Viable only for an ISP where engineering hours are cheap and cash is extremely constrained. The lack of integrated billing and the manual operational overhead make it difficult to scale beyond a few hundred subscribers without significant custom development.
+
+---
+
+## 7. Open Questions Before Committing
+
+1. **Current billing workflow:** Is billing currently done manually, via a custom system, or via a third-party? This determines whether Splynx's integrated billing adds real value or is redundant.
+2. **MikroTik hardware in the path:** Is there already a MikroTik device on the traffic path that could act as the CHR, or would a new VM be required?
+3. **Throughput headroom:** What is the current aggregate uplink capacity? This determines the CHR license cost and Preseem agent sizing.
+4. **Growth trajectory:** If subscriber count is expected to grow rapidly (doubling within 12 months), Preseem's flat pricing may become more cost-effective sooner than the comparison above suggests.

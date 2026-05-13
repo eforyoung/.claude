@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Get in Touch"
+  },
+  "hero": {
+    "tag": "Africa's AI-Powered Tech Partner",
+    "headline1": "Intelligent",
+    "headline2": "Infrastructure.",
+    "headline3": "Limitless Growth.",
+    "sub": "Expert-led innovation across IP Networking, Cybersecurity, AI Automation, and PBX — built for businesses that refuse to stand still.",
+    "cta1": "Explore Our Services",
+    "cta2": "View Our Work"
+  },
+  "stats": {
+    "clients": "Enterprise Clients",
+    "pillars": "Service Pillars",
+    "languages": "Languages Supported",
+    "support": "Emergency Support",
+    "founded": "Founded · Douala, CM"
+  },
+  "clients": { "label": "Trusted by businesses across Africa & beyond" },
+  "contact": {
+    "label": "Get in Touch",
+    "title": "Let's Solve Your Next Challenge",
+    "sub": "Tell us what you're trying to solve. Our team will analyse your situation and propose the right solution — no obligation, no jargon.",
+    "name": "Full Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "service": "Service of Interest",
+    "message": "Describe Your Challenge",
+    "submit": "Send Message",
+    "note": "We typically respond within 4 business hours.",
+    "success": "Message Sent!",
+    "successSub": "Thank you for reaching out. We'll respond to you within 4 business hours.",
+    "services": [
+      "Intelligent Communication & Connectivity",
+      "Security, Surveillance & Fleet Intelligence",
+      "IoT & Business Automation",
+      "Professional IT Services",
+      "AI Strategy & Readiness Audit",
+      "AI Setup & Integration",
+      "Corporate Training & AI-Ops Workshops",
+      "General Enquiry"
+    ]
+  },
+  "footer": {
+    "tagline": "Africa's leading architect of intelligent infrastructure — delivering AI-powered networking, security, and automation since 2022.",
+    "services": "Services",
+    "company": "Company",
+    "getInTouch": "Get in Touch",
+    "rights": "All rights reserved."
+  },
+  "chatbot": {
+    "title": "JENEUS Assistant",
+    "status": "Online — ready to help",
+    "greeting": "Hello! 👋 Welcome to JENEUS Co. Ltd. I'm here to help you find the right solution. What can I help you with today?",
+    "placeholder": "Type your question…",
+    "contactPrompt": "To get back to you quickly — please share your name and email or phone, and I'll log this for our team.",
+    "emailCapture": "Thanks! I've sent your conversation to our team. foryoungeustace@jeneustech.com will follow up with you shortly."
+  }
+}

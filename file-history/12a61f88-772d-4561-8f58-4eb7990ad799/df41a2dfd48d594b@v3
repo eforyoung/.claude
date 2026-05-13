@@ -1,0 +1,26 @@
+import requests
+import urllib3
+
+urllib3.disable_warnings()
+
+LEAF1 = "192.168.1.10"
+AUTH = ("admin", "Cisco123")
+HEADERS = {
+    "Accept": "application/yang-data+json",
+    "Content-Type": "application/yang-data+json"
+}
+BASE = f"https://{LEAF1}/restconf/data"
+
+# Delete the loopback0 interface created in Lab 1
+path = "Cisco-NX-OS-device:System/intf-items/lb-items/LbRtdIf-list=lo0"
+
+print("Deleting loopback0 on LEAF-1 via RESTCONF DELETE...")
+r = requests.delete(f"{BASE}/{path}", headers=HEADERS, auth=AUTH, verify=False)
+
+print(f"HTTP Status: {r.status_code}")
+if r.status_code == 204:
+    print("Deleted successfully (204 No Content)")
+elif r.status_code == 404:
+    print("Interface not found (already deleted or never created)")
+else:
+    print(f"Response: {r.text}")

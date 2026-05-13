@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Nous contacter"
+  },
+  "hero": {
+    "tag": "Partenaire Technologique IA de l'Afrique",
+    "headline1": "Infrastructure",
+    "headline2": "Intelligente.",
+    "headline3": "Croissance Illimitée.",
+    "sub": "Innovation experte en Réseaux IP, Cybersécurité, Automatisation IA et PBX — conçue pour les entreprises qui refusent de stagner.",
+    "cta1": "Découvrir nos services",
+    "cta2": "Voir nos réalisations"
+  },
+  "stats": {
+    "clients": "Clients Entreprises",
+    "pillars": "Piliers de Service",
+    "languages": "Langues Supportées",
+    "support": "Support d'Urgence",
+    "founded": "Fondée · Douala, CM"
+  },
+  "clients": { "label": "Approuvé par des entreprises à travers l'Afrique et au-delà" },
+  "contact": {
+    "label": "Contactez-nous",
+    "title": "Résolvons Votre Prochain Défi",
+    "sub": "Dites-nous ce que vous cherchez à résoudre. Notre équipe analysera votre situation et proposera la bonne solution.",
+    "name": "Nom complet",
+    "company": "Entreprise",
+    "email": "Email",
+    "phone": "Téléphone",
+    "service": "Service d'intérêt",
+    "message": "Décrivez votre défi",
+    "submit": "Envoyer le message",
+    "note": "Nous répondons généralement dans les 4 heures ouvrables.",
+    "success": "Message envoyé!",
+    "successSub": "Merci de nous avoir contactés. Nous vous répondrons dans les 4 heures ouvrables.",
+    "services": [
+      "Communication & Connectivité Intelligente",
+      "Sécurité, Surveillance & Intelligence de Flotte",
+      "IoT & Automatisation des Affaires",
+      "Services IT Professionnels",
+      "Stratégie IA & Audit de Préparation",
+      "Configuration & Intégration IA",
+      "Formation Entreprise & Ateliers AI-Ops",
+      "Demande générale"
+    ]
+  },
+  "footer": {
+    "tagline": "Principal architecte africain d'infrastructure intelligente — livrant réseaux, sécurité et automatisation IA depuis 2022.",
+    "services": "Services",
+    "company": "Entreprise",
+    "getInTouch": "Contactez-nous",
+    "rights": "Tous droits réservés."
+  },
+  "chatbot": {
+    "title": "Assistant JENEUS",
+    "status": "En ligne — prêt à aider",
+    "greeting": "Bonjour! 👋 Bienvenue chez JENEUS Co. Ltd. Je suis ici pour vous aider à trouver la bonne solution. Comment puis-je vous aider aujourd'hui?",
+    "placeholder": "Tapez votre question…",
+    "contactPrompt": "Pour vous répondre rapidement — partagez votre nom et email ou téléphone.",
+    "emailCapture": "Merci! J'ai transmis votre conversation à notre équipe. foryoungeustace@jeneustech.com vous contactera sous peu."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "5",
+  "subject": "Write design doc",
+  "description": "Save to docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md and commit",
+  "activeForm": "Writing design doc",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

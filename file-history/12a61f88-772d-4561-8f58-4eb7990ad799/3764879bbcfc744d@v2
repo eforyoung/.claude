@@ -1,0 +1,43 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+SW1 = "192.168.1.1"
+AUTH = ("netauto", "Aut0Lab!")
+HEADERS = {
+    "Accept": "application/yang-data+json",
+    "Content-Type": "application/yang-data+json"
+}
+BASE = f"https://{SW1}/restconf/data"
+
+
+def restconf_get(path):
+    url = f"{BASE}/{path}"
+    r = requests.get(url, headers=HEADERS, auth=AUTH, verify=False)
+    if r.status_code == 200:
+        return r.json()
+    print(f"  [ERROR] HTTP {r.status_code}: {r.text}")
+    return None
+
+
+# 1. Get system hostname
+print("--- Hostname ---")
+data = restconf_get("Cisco-NX-OS-device:System/name")
+print(f"  {data}")
+
+# 2. Get all physical interfaces
+print("\n--- Physical Interfaces ---")
+data = restconf_get("Cisco-NX-OS-device:System/intf-items/phys-items")
+if data:
+    interfaces = data.get("Cisco-NX-OS-device:phys-items", {}).get("PhysIf-list", [])
+    for intf in interfaces:
+        print(f"  {intf.get('id'):15} admin={intf.get('adminSt'):4}  descr={intf.get('descr', 'none')}")
+
+# 3. Get a specific interface (/ in name becomes %2F in URL)
+print("\n--- Ethernet1/1 Detail ---")
+data = restconf_get("Cisco-NX-OS-device:System/intf-items/phys-items/PhysIf-list=eth1%2F1")
+if data:
+    intf = data.get("Cisco-NX-OS-device:PhysIf-list", {})
+    print(json.dumps(intf, indent=2))

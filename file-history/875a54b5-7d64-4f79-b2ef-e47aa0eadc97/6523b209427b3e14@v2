@@ -1,0 +1,20 @@
+from PIL import Image
+import numpy as np
+
+t = Image.open(r'C:\DESIGNS\masha-e-o-urso-convite-digital-pastel-masha-design-template2.jpg').convert('RGBA')
+arr = np.array(t)
+
+# Scan for dark red text pixels in broad ribbon area (left and right sides)
+for label, x1, x2 in [('LEFT', 30, 130), ('RIGHT', 610, 710)]:
+    region = arr[520:720, x1:x2]
+    # Dark red: high R, low G, low B
+    mask = (region[:,:,0] > 140) & (region[:,:,1] < 90) & (region[:,:,2] < 90)
+    ys, xs = np.where(mask)
+    if len(ys):
+        abs_ys = sorted(set((520 + ys).tolist()))
+        print(f'{label} dark-red text pixels: y={abs_ys[0]} to y={abs_ys[-1]}')
+    else:
+        print(f'{label}: no dark red pixels found — checking what is there:')
+        for dy in range(0, 200, 25):
+            px = region[dy, (x2-x1)//2, :]
+            print(f'  y={520+dy}: RGBA={tuple(px)}')

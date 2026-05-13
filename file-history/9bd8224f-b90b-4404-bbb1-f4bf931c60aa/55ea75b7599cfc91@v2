@@ -1,0 +1,129 @@
+import { createClient } from '@sanity/client'
+
+const client = createClient({
+  projectId: 'tvf435am',
+  dataset:   'production',
+  apiVersion: '2024-01-01',
+  token: process.env.SANITY_TOKEN,
+  useCdn: false,
+})
+
+const services = [
+  {
+    pillarNumber: 1,
+    icon: '📡',
+    slug: { _type: 'slug', current: 'smart-communication-connectivity' },
+    title: {
+      en: 'Smart Communication & Connectivity',
+      fr: 'Communication Intelligente & Connectivité',
+      es: 'Comunicación Inteligente & Conectividad',
+    },
+    summary: {
+      en: 'Enterprise IP networks, PBX telephony, and unified communications engineered for Africa\'s demanding environments. We design, deploy, and maintain resilient connectivity from head office to last-mile branch.',
+      fr: 'Réseaux IP d\'entreprise, téléphonie PBX et communications unifiées conçus pour les environnements exigeants d\'Afrique. Nous concevons, déployons et maintenons une connectivité résiliente du siège social à la dernière agence.',
+      es: 'Redes IP empresariales, telefonía PBX y comunicaciones unificadas diseñadas para los exigentes entornos de África. Diseñamos, desplegamos y mantenemos conectividad resiliente desde la sede hasta la última sucursal.',
+    },
+  },
+  {
+    pillarNumber: 2,
+    icon: '🔒',
+    slug: { _type: 'slug', current: 'security-surveillance-fleet-intelligence' },
+    title: {
+      en: 'Security, Surveillance & Fleet Intelligence',
+      fr: 'Sécurité, Surveillance & Intelligence de Flotte',
+      es: 'Seguridad, Vigilancia & Inteligencia de Flota',
+    },
+    summary: {
+      en: 'AI-powered CCTV, access control, and real-time fleet tracking that protect your assets 24/7. From a single site to multi-country operations, our systems give you full visibility and instant alerts.',
+      fr: 'CCTV alimenté par IA, contrôle d\'accès et suivi de flotte en temps réel qui protègent vos actifs 24h/24. D\'un seul site aux opérations multi-pays, nos systèmes vous donnent une visibilité totale.',
+      es: 'CCTV con IA, control de acceso y seguimiento de flota en tiempo real que protegen sus activos las 24 horas. Desde un solo sitio hasta operaciones multinacionales, nuestros sistemas le dan visibilidad total.',
+    },
+  },
+  {
+    pillarNumber: 3,
+    icon: '⚙️',
+    slug: { _type: 'slug', current: 'iot-enterprise-automation' },
+    title: {
+      en: 'IoT & Enterprise Automation',
+      fr: 'IoT & Automatisation d\'Entreprise',
+      es: 'IoT & Automatización Empresarial',
+    },
+    summary: {
+      en: 'Connect your physical infrastructure to intelligent software. We deploy IoT sensors, build automation workflows, and integrate operational data into dashboards that drive faster, smarter decisions.',
+      fr: 'Connectez votre infrastructure physique à des logiciels intelligents. Nous déployons des capteurs IoT, construisons des flux de travail automatisés et intégrons les données opérationnelles.',
+      es: 'Conecte su infraestructura física con software inteligente. Desplegamos sensores IoT, construimos flujos de trabajo automatizados e integramos datos operativos en paneles de control.',
+    },
+  },
+  {
+    pillarNumber: 4,
+    icon: '🖥️',
+    slug: { _type: 'slug', current: 'professional-it-services' },
+    title: {
+      en: 'Professional IT Services',
+      fr: 'Services Informatiques Professionnels',
+      es: 'Servicios de TI Profesionales',
+    },
+    summary: {
+      en: 'End-to-end IT management: infrastructure design, server deployment, cloud migration, helpdesk, and ongoing support. Your technology backbone, fully managed so your team can focus on growth.',
+      fr: 'Gestion informatique de bout en bout: conception d\'infrastructure, déploiement de serveurs, migration cloud, helpdesk et support continu. Votre épine dorsale technologique, entièrement gérée.',
+      es: 'Gestión de TI de extremo a extremo: diseño de infraestructura, despliegue de servidores, migración a la nube, helpdesk y soporte continuo. Su columna vertebral tecnológica, totalmente gestionada.',
+    },
+  },
+  {
+    pillarNumber: 5,
+    icon: '🧠',
+    slug: { _type: 'slug', current: 'ai-strategy-readiness-audit' },
+    title: {
+      en: 'AI Strategy & Readiness Audit',
+      fr: 'Stratégie IA & Audit de Préparation',
+      es: 'Estrategia de IA & Auditoría de Preparación',
+    },
+    summary: {
+      en: 'Before you invest in AI, know exactly where you stand. We audit your data, processes, and infrastructure, then deliver a clear roadmap showing which AI capabilities will deliver the highest ROI for your business.',
+      fr: 'Avant d\'investir dans l\'IA, sachez exactement où vous en êtes. Nous auditons vos données, processus et infrastructure, puis livrons une feuille de route claire.',
+      es: 'Antes de invertir en IA, sepa exactamente dónde está. Auditamos sus datos, procesos e infraestructura, luego entregamos una hoja de ruta clara que muestra qué capacidades de IA darán el mayor ROI.',
+    },
+  },
+  {
+    pillarNumber: 6,
+    icon: '🤖',
+    slug: { _type: 'slug', current: 'ai-configuration-integration' },
+    title: {
+      en: 'AI Configuration & Integration',
+      fr: 'Configuration & Intégration IA',
+      es: 'Configuración e Integración de IA',
+    },
+    summary: {
+      en: 'We implement and integrate AI tools — from LLMs and automation pipelines to predictive analytics — directly into your existing workflows. No disruption, just measurable uplift from day one.',
+      fr: 'Nous implémentons et intégrons des outils IA — des LLM et pipelines d\'automatisation aux analyses prédictives — directement dans vos flux de travail existants.',
+      es: 'Implementamos e integramos herramientas de IA — desde LLMs y pipelines de automatización hasta análisis predictivo — directamente en sus flujos de trabajo existentes.',
+    },
+  },
+  {
+    pillarNumber: 7,
+    icon: '🎓',
+    slug: { _type: 'slug', current: 'corporate-training-ai-ops-workshops' },
+    title: {
+      en: 'Corporate Training & AI-Ops Workshops',
+      fr: 'Formation d\'Entreprise & Ateliers AI-Ops',
+      es: 'Capacitación Corporativa & Talleres AI-Ops',
+    },
+    summary: {
+      en: 'Equip your team to operate in an AI-first world. Our hands-on workshops cover prompt engineering, AI tool adoption, and operational best practices — delivered on-site across Cameroon and West Africa.',
+      fr: 'Équipez votre équipe pour opérer dans un monde centré sur l\'IA. Nos ateliers pratiques couvrent l\'ingénierie des prompts, l\'adoption des outils IA et les meilleures pratiques opérationnelles.',
+      es: 'Equipe a su equipo para operar en un mundo centrado en IA. Nuestros talleres prácticos cubren ingeniería de prompts, adopción de herramientas IA y mejores prácticas operativas.',
+    },
+  },
+]
+
+async function seed() {
+  console.log(`Seeding ${services.length} services to project tvf435am…`)
+  for (const svc of services) {
+    const doc = { _type: 'service', ...svc }
+    const result = await client.create(doc)
+    console.log(`✓ Created: [${svc.pillarNumber}] ${svc.title.en} (${result._id})`)
+  }
+  console.log('\nAll services seeded successfully.')
+}
+
+seed().catch(err => { console.error(err); process.exit(1) })

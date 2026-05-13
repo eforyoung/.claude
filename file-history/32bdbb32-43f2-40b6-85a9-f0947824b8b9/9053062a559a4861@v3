@@ -1,0 +1,141 @@
+<mxfile host="Google Drive" modified="2026-04-29T00:00:00.000Z" agent="Mozilla/5.0" version="24.2.0" type="google">
+  <diagram name="Lab 6A - ACI Fabric" id="lab-6a">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== TITLE BLOCK ===== -->
+        <mxCell id="title-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="450" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="TITLE:       LAB 6A ACI FABRIC DESIGN" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="665" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="date" value="DATE:        29-04-2026" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="690" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="creator" value="CREATED BY:  FORYOUNG EUSTACE" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="715" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="version" value="VERSION:     01" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="740" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="desc" value="DESCRIPTION: ACI fabric with APIC controller and policy infrastructure" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="765" width="420" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="location" value="LOCATION:    CCIE LAB" style="text;fontSize=10;align=left;fontFamily=Courier New;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="35" y="790" width="420" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="legend-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="650" width="310" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;fontSize=11;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="505" y="662" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-apic-icon" value="" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;fillColor=#F57C00;strokeColor=#ffffff;strokeWidth=2;pointerEvents=1;" vertex="1" parent="1">
+          <mxGeometry x="505" y="688" width="20" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-apic-lbl" value="APIC Controller (Management)" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="532" y="690" width="240" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-spine-icon" value="" style="shape=mxgraph.cisco.switches.multilayer_switch;sketch=0;html=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;pointerEvents=1;" vertex="1" parent="1">
+          <mxGeometry x="505" y="716" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-spine-lbl" value="ACI Spine — Nexus 9000v" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="532" y="718" width="240" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-leaf-icon" value="" style="shape=mxgraph.cisco.switches.workgroup_switch;sketch=0;html=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;pointerEvents=1;" vertex="1" parent="1">
+          <mxGeometry x="505" y="744" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-leaf-lbl" value="ACI Leaf — Nexus 9000v" style="text;fontSize=10;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="532" y="746" width="240" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-epg-lbl" value="■ Endpoint Groups (EPGs / Tenants)" style="text;fontSize=10;align=left;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="505" y="774" width="270" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== CONTROL PLANE BAND ===== -->
+        <mxCell id="ctrl-band" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F57C00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="400" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctrl-label" value="CONTROL PLANE (APIC POLICY)" style="text;fontSize=12;fontStyle=1;align=center;fontColor=#F57C00;" vertex="1" parent="1">
+          <mxGeometry x="210" y="38" width="380" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="apic" value="APIC-CONTROLLER&#xa;v5.2.x" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#F57C00;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=10;fontColor=#F57C00;" vertex="1" parent="1">
+          <mxGeometry x="365" y="68" width="50" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== DATA PLANE BAND ===== -->
+        <mxCell id="data-band" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1F77B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="230" width="600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="data-label" value="FABRIC — SPINE LAYER (DATA PLANE)" style="text;fontSize=12;fontStyle=1;align=center;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="238" width="580" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="aci-spine-1" value="ACI-SPINE-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="185" y="268" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="aci-spine-2" value="ACI-SPINE-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="550" y="268" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEAF LAYER BAND ===== -->
+        <mxCell id="leaf-band" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#2E86AB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="430" width="600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf-label" value="FABRIC — LEAF LAYER" style="text;fontSize=12;fontStyle=1;align=center;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="110" y="438" width="580" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="aci-leaf-1" value="ACI-LEAF-1&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="185" y="468" width="65" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="aci-leaf-2" value="ACI-LEAF-2&#xa;Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="550" y="468" width="65" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== APIC MANAGEMENT LINKS (DASHED) ===== -->
+        <mxCell id="apic-s1" value="Mgmt" style="endArrow=none;html=1;rounded=0;strokeColor=#F57C00;strokeWidth=2;dashed=1;fontSize=8;fontColor=#F57C00;" edge="1" parent="1" source="apic" target="aci-spine-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="apic-s2" value="Mgmt" style="endArrow=none;html=1;rounded=0;strokeColor=#F57C00;strokeWidth=2;dashed=1;fontSize=8;fontColor=#F57C00;" edge="1" parent="1" source="apic" target="aci-spine-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SPINE-TO-LEAF DATA LINKS (SOLID) ===== -->
+        <mxCell id="s1-l1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="aci-spine-1" target="aci-leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1-l2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="aci-spine-1" target="aci-leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2-l1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="aci-spine-2" target="aci-leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2-l2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="aci-spine-2" target="aci-leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== ENDPOINT GROUPS (EPGs) ===== -->
+        <mxCell id="epg-label" value="TENANTS / ENDPOINT GROUPS (EPGs)" style="text;fontSize=12;fontStyle=1;align=center;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="100" y="610" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="epg-1" value="TENANT-1&#xa;VRF-1 / EPG-APP" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="200" y="640" width="45" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="epg-2" value="TENANT-2&#xa;VRF-2 / EPG-DB" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=1;fontSize=9;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="555" y="640" width="45" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1-epg1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="aci-leaf-1" target="epg-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2-epg2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#888888;strokeWidth=1;" edge="1" parent="1" source="aci-leaf-2" target="epg-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

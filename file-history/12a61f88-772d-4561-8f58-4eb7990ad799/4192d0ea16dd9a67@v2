@@ -1,0 +1,49 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+SW1 = "192.168.1.1"
+USER = "netauto"
+PASS = "Aut0Lab!"
+
+
+def nxapi(host, command, cmd_type="cli_show"):
+    url = f"https://{host}/ins"
+    headers = {"Content-Type": "application/json"}
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": cmd_type,
+            "chunk": "0",
+            "sid": "1",
+            "input": command,
+            "output_format": "json"
+        }
+    }
+    r = requests.post(url, headers=headers, data=json.dumps(payload),
+                      auth=(USER, PASS), verify=False)
+    return r.json()
+
+
+# 1. Get hostname and NX-OS version
+result = nxapi(SW1, "show version")
+body = result["ins_api"]["outputs"]["output"]["body"]
+print(f"Hostname   : {body['host_name']}")
+print(f"NX-OS Ver  : {body['nxos_ver_str']}")
+print(f"Uptime     : {body['kern_uptm_days']}d {body['kern_uptm_hrs']}h")
+
+# 2. Get all interfaces
+result = nxapi(SW1, "show interface brief")
+body = result["ins_api"]["outputs"]["output"]["body"]
+print("\n--- Interfaces ---")
+for intf in body["TABLE_interface"]["ROW_interface"]:
+    print(f"  {intf['interface']:20} state: {intf.get('state', 'N/A')}")
+
+# 3. Get IP addresses
+result = nxapi(SW1, "show ip interface brief vrf all")
+body = result["ins_api"]["outputs"]["output"]["body"]
+print("\n--- IP Addresses ---")
+for row in body["TABLE_intf"]["ROW_intf"]:
+    print(f"  {row['intf-name']:20} {row.get('prefix', 'no ip')}")

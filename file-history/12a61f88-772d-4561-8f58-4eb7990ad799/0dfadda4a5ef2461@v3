@@ -1,0 +1,140 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+USER = "admin"
+PASS = "Cisco123"
+
+DEVICES = [
+    {
+        "name": "LEAF-1",
+        "host": "192.168.1.10",
+        "interface": "Ethernet1/1",
+        "ip_address": "10.45.22.1/30",
+        "description": "P2P-TO-LEAF-2"
+    },
+    {
+        "name": "LEAF-2",
+        "host": "192.168.1.20",
+        "interface": "Ethernet1/1",
+        "ip_address": "10.45.22.2/30",
+        "description": "P2P-TO-LEAF-1"
+    }
+]
+
+
+def nxapi(host, commands, cmd_type="cli_conf"):
+    url = f"https://{host}/ins"
+    payload = {
+        "ins_api": {
+            "version": "1.0",
+            "type": cmd_type,
+            "chunk": "0",
+            "sid": "1",
+            "input": " ; ".join(commands),
+            "output_format": "json"
+        }
+    }
+    try:
+        r = requests.post(url, headers={"Content-Type": "application/json"},
+                          data=json.dumps(payload),
+                          auth=(USER, PASS),
+                          verify=False, timeout=10)
+        r.raise_for_status()
+        return True, r.json()
+    except requests.exceptions.ConnectionError:
+        return False, "Cannot reach device"
+    except requests.exceptions.Timeout:
+        return False, "Connection timed out"
+    except Exception as e:
+        return False, str(e)
+
+
+def get_interface_state(host, interface):
+    ok, result = nxapi(host, [f"show interface {interface} brief"], cmd_type="cli_show")
+    if not ok:
+        return None
+    try:
+        row = result["ins_api"]["outputs"]["output"]["body"]["TABLE_interface"]["ROW_interface"]
+        return {
+            "state":       row.get("state", "unknown"),
+            "ip_address":  row.get("prefix", "no ip"),
+            "description": row.get("name", "none")
+        }
+    except (KeyError, TypeError):
+        return None
+
+
+print("=" * 55)
+print("  P2P LINK CONFIGURATION — 10.45.22.0/30")
+print("=" * 55)
+
+for device in DEVICES:
+    name      = device["name"]
+    host      = device["host"]
+    interface = device["interface"]
+    ip        = device["ip_address"]
+    descr     = device["description"]
+
+    print(f"\n[{name}] {host}")
+
+    pre = get_interface_state(host, interface)
+    if pre:
+        print(f"  PRE  — state: {pre['state']:8}  ip: {pre['ip_address']}")
+    else:
+        print(f"  PRE  — could not read state")
+
+    commands = [
+        f"interface {interface}",
+        "no switchport",
+        f"ip address {ip}",
+        f"description {descr}",
+        "no shutdown"
+    ]
+
+    ok, result = nxapi(host, commands)
+
+    if not ok:
+        print(f"  CONFIG — FAILED: {result}")
+        continue
+
+    outputs = result["ins_api"]["outputs"]["output"]
+    if isinstance(outputs, list):
+        errors = [o for o in outputs if o.get("code") != "200"]
+        if errors:
+            for e in errors:
+                print(f"  CONFIG — ERROR: {e.get('msg')}")
+            continue
+
+    print(f"  CONFIG — pushed: no switchport | ip {ip} | no shutdown")
+
+    post = get_interface_state(host, interface)
+    if post:
+        print(f"  POST — state: {post['state']:8}  ip: {post['ip_address']}")
+    else:
+        print(f"  POST — could not read state")
+
+    if post and post["state"] == "up":
+        print(f"  RESULT — OK  {interface} is UP with {ip}")
+    else:
+        print(f"  RESULT — WARN  {interface} state: {post['state'] if post else 'unknown'}")
+
+print("\n" + "=" * 55)
+print("  VERIFICATION — P2P Reachability")
+print("=" * 55)
+
+ok, result = nxapi("192.168.1.10", ["ping 10.45.22.2 count 3 vrf default"], cmd_type="cli_show_ascii")
+if ok:
+    try:
+        output = result["ins_api"]["outputs"]["output"]["body"]
+        lines = [l for l in output.splitlines() if "packet" in l or "success" in l.lower()]
+        for line in lines:
+            print(f"  PING LEAF-1→LEAF-2: {line.strip()}")
+    except Exception:
+        print("  PING — could not parse result")
+else:
+    print(f"  PING — failed: {result}")
+
+print("=" * 55)

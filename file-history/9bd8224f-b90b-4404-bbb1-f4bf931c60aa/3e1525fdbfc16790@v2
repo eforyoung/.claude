@@ -1,0 +1,73 @@
+import Link from 'next/link'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { Button } from '@/components/ui/Button'
+
+type Service = {
+  pillarNumber: number
+  icon: string
+  slug: { current: string }
+  title: { en: string; fr: string; es: string }
+  summary: { en: string; fr: string; es: string }
+}
+
+export function ServicesGrid({ services, locale }: { services: Service[]; locale: string }) {
+  const loc = locale as 'en' | 'fr' | 'es'
+
+  return (
+    <section className="bg-dark px-14 py-24 max-md:px-5 max-md:py-16">
+      <div className="flex justify-between items-end mb-12 flex-wrap gap-5 max-md:flex-col max-md:items-start">
+        <div>
+          <SectionLabel>What We Do</SectionLabel>
+          <h2 className="font-display font-extrabold leading-[1.12] tracking-tight"
+              style={{ fontSize: 'clamp(28px, 3vw, 44px)' }}>
+            Seven Pillars of<br />Intelligent Service
+          </h2>
+        </div>
+        <Button href={`/${locale}/services`} variant="ghost">All Services →</Button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-px bg-white/[0.07] border border-white/[0.07] max-md:grid-cols-1">
+        {services.slice(0, 6).map(s => {
+          const title   = s.title[loc]   ?? s.title.en
+          const summary = s.summary[loc] ?? s.summary.en
+          return (
+            <Link key={s.slug.current}
+                  href={`/${locale}/services/${s.slug.current}`}
+                  className="group bg-dark p-8 hover:bg-teal/[0.04] transition-colors relative overflow-hidden block">
+              <div className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-teal to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-4">
+                {String(s.pillarNumber).padStart(2, '0')}
+              </div>
+              <span className="text-[26px] mb-3.5 block">{s.icon}</span>
+              <h3 className="font-display font-bold text-[16px] leading-snug mb-2.5">{title}</h3>
+              <p className="text-[13.5px] text-white/45 leading-relaxed">{summary}</p>
+              <div className="mt-5 text-[12px] font-bold text-teal tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                Learn More →
+              </div>
+            </Link>
+          )
+        })}
+        {services[6] && (() => {
+          const s     = services[6]
+          const title   = s.title[loc]   ?? s.title.en
+          const summary = s.summary[loc] ?? s.summary.en
+          return (
+            <Link key={s.slug.current}
+                  href={`/${locale}/services/${s.slug.current}`}
+                  className="col-span-3 max-md:col-span-1 bg-dark p-7 grid grid-cols-[80px_1fr_auto] max-md:grid-cols-1 gap-7 max-md:gap-3 items-center hover:bg-teal/[0.04] transition-colors group">
+              <div>
+                <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-3">07</div>
+                <span className="text-[26px]">{s.icon}</span>
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-[16px] leading-snug mb-2.5">{title}</h3>
+                <p className="text-[13.5px] text-white/45 leading-relaxed">{summary}</p>
+              </div>
+              <span className="text-teal text-xl max-md:hidden">→</span>
+            </Link>
+          )
+        })()}
+      </div>
+    </section>
+  )
+}

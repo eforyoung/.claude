@@ -1,0 +1,9 @@
+{
+  "id": "18",
+  "subject": "Task 2: Hub ASR — Build bridge-domain 1630",
+  "description": "Configure service-instance 1630 on Gi0/0/5 and bridge-domain 1630 with three PW members.",
+  "activeForm": "Configuring hub bridge-domain 1630",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

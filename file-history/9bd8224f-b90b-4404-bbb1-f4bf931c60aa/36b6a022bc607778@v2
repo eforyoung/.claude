@@ -1,0 +1,39 @@
+import { notFound }            from 'next/navigation'
+import { PortableText }        from '@portabletext/react'
+import { SectionLabel }        from '@/components/ui/SectionLabel'
+import { Button }              from '@/components/ui/Button'
+import { getServiceBySlug, getServices } from '@/lib/sanity/queries'
+
+export async function generateStaticParams() {
+  const services = await getServices()
+  return services.flatMap((s: any) =>
+    ['en', 'fr', 'es'].map(locale => ({ locale, slug: s.slug.current }))
+  )
+}
+
+export default async function ServicePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params
+  const service          = await getServiceBySlug(slug)
+  if (!service) notFound()
+
+  const loc   = locale as 'en' | 'fr' | 'es'
+  const title = service.title[loc]  ?? service.title.en
+  const body  = service.body?.[loc] ?? service.body?.en
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24 max-w-[860px] max-md:px-5 max-md:pt-28">
+      <SectionLabel>Service {String(service.pillarNumber).padStart(2, '0')}</SectionLabel>
+      <div className="text-[36px] mb-4">{service.icon}</div>
+      <h1 className="font-display font-extrabold leading-tight tracking-tight mb-8"
+          style={{ fontSize: 'clamp(28px, 3.5vw, 48px)' }}>{title}</h1>
+      {body && (
+        <div className="prose prose-invert prose-lg max-w-none text-white/70">
+          <PortableText value={body} />
+        </div>
+      )}
+      <div className="mt-12">
+        <Button href={`/${locale}/contact`} variant="primary">Discuss This Service →</Button>
+      </div>
+    </div>
+  )
+}

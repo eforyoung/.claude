@@ -1,0 +1,9 @@
+{
+  "id": "6",
+  "subject": "Spec self-review",
+  "description": "Check for placeholders, contradictions, ambiguity, scope issues and fix inline",
+  "activeForm": "Reviewing spec",
+  "status": "pending",
+  "blocks": [],
+  "blockedBy": []
+}

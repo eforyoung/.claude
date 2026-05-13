@@ -1,0 +1,54 @@
+  Step 1 — Create your Sanity project                                                
+  Open your browser and go to https://sanity.io/manage (log in or create a free 
+  account).                                                                             
+  Then:                                                                           1. Click "Create new project"                                                 
+  2. Name it JENEUS
+  3. Choose dataset: production
+  4. Click Create project
+
+  Once created, you'll land on the project dashboard. You'll see your Project ID
+   (a short string like abc12xyz) at the top. Copy it, then reply here with it. 
+
+  ▎ While you do that, I'll create the .env.local template so we're ready the   
+  ▎ moment you have both IDs.
+
+● Write(.env.local)                                  
+  ⎿  Wrote 6 lines to .env.local
+      1 # Sanity CMS
+      2 NEXT_PUBLIC_SANITY_PROJECT_ID=REPLACE_WITH_SANITY_PROJECT_ID
+      3 NEXT_PUBLIC_SANITY_DATASET=production
+      4 
+      5 # Formspree (contact form submissions)
+      6 NEXT_PUBLIC_FORMSPREE_ID=REPLACE_WITH_FORMSPREE_FORM_ID
+                                                                                
+● Also let me verify .env.local is in .gitignore so it's never committed.
+                                                                                
+  Searched for 1 pattern (ctrl+o to expand)                                     
+                                                                                
+● .env.local is gitignored. Here's the full checklist so you can track where we
+  are:                                                                          
+
+  ---
+  Step 1 — Sanity project ← you are here                                          Go to https://sanity.io/manage → Create new project → name it JENEUS, dataset
+  production → copy the Project ID                                                                                                                              
+  Step 2 — Formspree form                                                         Go to https://formspree.io → New form → name it JENEUS Contact → copy the form   ID (looks like xpwzabcd)                                                     
+                                                                                
+  Step 3 — Fill .env.local ← I'll do this the moment you give me both IDs
+
+  Step 4 — Allow Sanity CORS for localhost + vercel domain ← I'll walk you      
+  through it
+
+  Step 5 — Create GitHub repo + push ← I can script this entirely once you have 
+  gh auth
+
+  Step 6 — Deploy on Vercel ← browser, ~3 clicks
+
+  Step 7 — Add env vars to Vercel ← I'll give you the exact values
+
+  Step 8 — Seed Sanity content (7 services) ← I'll build a seed script you run  
+  once
+
+  Step 9 — DNS ← point your domain registrar to Vercel
+
+  Reply with your Sanity Project ID and Formspree Form ID when you have them and
+   we'll move immediately to Step 3.

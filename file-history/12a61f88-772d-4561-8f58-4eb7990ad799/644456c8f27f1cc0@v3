@@ -1,0 +1,47 @@
+from ncclient import manager
+import xmltodict
+import json
+
+LEAF1 = "192.168.1.10"
+USER = "admin"
+PASS = "Cisco123"
+
+get_filter = """
+<filter type="subtree">
+  <System xmlns="http://cisco.com/ns/yang/cisco-nx-os-device">
+    <intf-items>
+      <phys-items>
+        <PhysIf-list/>
+      </phys-items>
+    </intf-items>
+  </System>
+</filter>
+"""
+
+with manager.connect(
+    host=LEAF1,
+    port=830,
+    username=USER,
+    password=PASS,
+    hostkey_verify=False,
+    device_params={"name": "nexus"}
+) as device:
+
+    result = device.get_config(source="running", filter=get_filter)
+    data = xmltodict.parse(result.xml)
+
+    try:
+        interfaces = data["rpc-reply"]["data"]["System"]["intf-items"]["phys-items"]["PhysIf-list"]
+
+        if isinstance(interfaces, dict):
+            interfaces = [interfaces]
+
+        print(f"Found {len(interfaces)} physical interfaces:\n")
+        for intf in interfaces:
+            print(f"  Interface  : {intf.get('id', 'N/A')}")
+            print(f"  Admin      : {intf.get('adminSt', 'N/A')}")
+            print(f"  Description: {intf.get('descr', 'none')}")
+            print()
+    except KeyError:
+        print("Could not parse response. Raw XML:")
+        print(result.xml)

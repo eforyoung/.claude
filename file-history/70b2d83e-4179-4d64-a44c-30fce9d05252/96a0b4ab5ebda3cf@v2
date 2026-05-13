@@ -1,0 +1,194 @@
+# SWECOM Hub-and-Spoke VPLS — Any-to-Any Investigation Report
+
+**Date:** 2026-04-17
+**Author:** Senior SP engineering review
+**Scope:** Determining which IOS-XE platform is required to support any-to-any communication in a hub-and-spoke VPLS topology for the SWECOM Douala network
+**Access method:** Read-only SSH (PuTTY/plink batch mode). No configuration changes made. No `conf t`, no `write`, no `clear`.
+
+---
+
+## 1. Executive Summary
+
+**The current ASR 1001-X at the Akwa hub (IOS-XE 17.9.8, adventerprise license, 20 Gbps throughput) is fully capable of delivering any-to-any communication across a hub-and-spoke VPLS topology. No hardware replacement is required.**
+
+"Split horizon" in VPLS is a protocol behavior designed to prevent bridging loops in a full-mesh of pseudowires — it is not a hardware constraint. The ASR 1000 series (including the 1001-X already deployed) supports three distinct methods that each deliver any-to-any communication without the spoke-to-spoke blackhole that a naive hub-spoke pseudowire setup produces:
+
+1. **H-VPLS with U-PE / N-PE tiers** (RFC 4762) — spoke PWs are treated as attachment circuits at the hub, which is exempt from the split-horizon rule.
+2. **Full-mesh VPLS via VFI** — every PE has a VFI with every other PE as a member; split horizon is the intended loop-prevention mechanism, not a limitation.
+3. **EVPN-VPLS** — BGP control plane with per-MAC advertisements. Supported on ASR 1001-X from IOS-XE 16.6+, so fully available on 17.9.8. **Note:** EVPN over MPLS is well-supported on ASR 1000 edge routers but is not a standard use case on Catalyst 9300 SKUs (which are optimised for EVPN-VXLAN). Any plan that requires EVPN-MPLS at the spoke must be verified against Cisco's feature navigator for the exact C9300 model and software train.
+
+A hardware upgrade to the ASR 1001-HX, ASR 1002-HX, or Catalyst 8500 series would bring higher throughput and newer silicon but would *not* add features needed here. The actual fix is configuration.
+
+---
+
+## 2. Current State (Observed 2026-04-17)
+
+All findings below are from live `show` output captured on `cmr-dla-akw-mpls-asr01.swecom.cm` and from backup running-configs for the three C9300 PE switches.
+
+### 2.1 Hub — ASR 1001-X (Akwa)
+
+| Item | Value |
+|------|-------|
+| Platform / IOS-XE | Cisco ASR 1001-X, IOS-XE 17.9.8 (Cupertino) |
+| Uptime | 3 weeks, 4 days |
+| License | `adventerprise` + `throughput_20g` + `interface_10g` × 2 (all IN USE) |
+| Loopback1 / router-ID | 10.22.255.254 |
+| LDP neighbors | 10.22.255.253 (Deido) `Oper`, 10.22.255.252 (Bonapriso) `Oper`, **10.22.255.251 (Kotto) — no session** |
+| iBGP peers (IPv4 + VPNv4) | All three spokes Established, 2w2d / 1w3d / 2d19h |
+| VPNv4 RIB | 10 prefixes, 2 received from Deido |
+| VFI contexts | **None configured** |
+| l2vpn xconnect contexts | `VPLS-SWECOM-245` with members `pw24500` (to 10.22.255.253) and `pw24501` (to 10.22.255.252) |
+| bridge-domain 245 | AC only: `GigabitEthernet0/0/5 service-instance 245` — **not bound to any VFI or xconnect** |
+| Pseudowire state | pw24500 — **DOWN**, pw24501 — **DOWN** |
+| Akwa CE trunk (Gi0/0/5) | physical `down` / line protocol `down` |
+| Gi0/0/5.245 sub-interface | status `deleted` |
+| EVPN | not configured (`show run \| include evpn` is empty) |
+
+### 2.2 Spokes — C9300 PE Switches
+
+From existing backup running-configs (last captured 2026-03-23). Not verified live today because password-prompted SSH from the ASR jump host cannot be automated in plink batch mode.
+
+| Site | Router-ID | Xconnect config | Target | VC ID |
+|------|-----------|-----------------|--------|-------|
+| Deido (`cmr-dla-dei-mpls-sw01`) | 10.22.255.253 | `interface Vlan1001 / xconnect 10.22.255.252 1001 encapsulation mpls` | Bonapriso | **1001** |
+| Bonapriso (`cmr-dla-bpi-mpls-sw01`) | 10.22.255.252 | `interface Vlan1001 / xconnect 10.22.255.253 1001 encapsulation mpls` | Deido | **1001** |
+| Kotto (`cmr-dla-kot-mpls-sw01`) | 10.22.255.251 | **No xconnect, no VPLS configured** | — | — |
+
+All three C9300s run **Segment Routing MPLS** (SR-MPLS) with global-block 16000–23999. Hub runs LDP. LDP ↔ SR-MPLS label interworking for L2VPN signalling is sensitive to platform support and is likely part of the reason the pseudowires are down.
+
+### 2.3 Why Nothing Is Forwarding Today
+
+Independent of the "any-to-any" question, the current service is completely broken. The root causes — each sufficient on its own to prevent L2 forwarding — are:
+
+1. **VC ID mismatch.** Hub signals VC 245; switches signal VC 1001. Pseudowires cannot come up.
+2. **Hub xconnect not bound to local AC.** `l2vpn xconnect context VPLS-SWECOM-245` has two pseudowire members and no service-instance member, while `bridge-domain 245` has a service-instance member but no VFI / pseudowire. The two constructs are disjoint.
+3. **Akwa local CE trunk (Gi0/0/5) is physically down**, and the `Gi0/0/5.245` sub-interface shows `deleted`.
+4. **Kotto has no L2VPN config at all** and is not reachable via LDP from the hub.
+
+Fixing "any-to-any" requires first fixing these fundamentals.
+
+---
+
+## 3. The Split-Horizon Question, Explained Accurately
+
+In VPLS, a PE learns MAC addresses in the data plane by flooding BUM traffic across all pseudowires in a VFI (similar to a learning bridge). To prevent loops in a **full-mesh of PWs**, the IETF rule (RFC 4761 / 4762) states:
+
+> Traffic received on one pseudowire that is a member of a VFI MUST NOT be forwarded out another pseudowire of that same VFI.
+
+This is **split horizon for VPLS**. It only applies *among members of the same VFI*. It does not prevent forwarding between a VFI member and a local attachment circuit, and it does not prevent forwarding between two pseudowires that are NOT both VFI members (for example, two "spoke PWs" attached to a bridge-domain without a VFI).
+
+In a pure hub-and-spoke VPLS where the hub has a VFI with three spoke-members, split-horizon correctly prevents a frame from Deido being relayed to Bonapriso — but that is precisely what we want in "any-to-any." The solution is not to remove the split-horizon rule (which would create loops in any mesh scenario), it is to choose a topology where spoke traffic is allowed to flow across the hub by design.
+
+---
+
+## 4. Options for Any-to-Any on the Existing Hardware
+
+| # | Option | How it works | Platform support on ASR 1001-X / IOS-XE 17.9.8 | Scales to 4 sites? | Loop risk | Operational complexity |
+|---|--------|--------------|-----------------------------------------------|--------------------|-----------|-----------------------|
+| A | **H-VPLS (U-PE / N-PE)** | Spokes are U-PEs with single "spoke PW" to hub. Hub is N-PE. Hub's bridge-domain has local AC + spoke-PWs (as ACs) + optional VFI to other N-PEs. Spoke-PW ↔ spoke-PW forwarding is allowed because spoke-PWs are not VFI members. | ✅ Native | Yes | Low — hub-local loop containment | Medium |
+| B | **Full-mesh VPLS via VFI** | All 4 PEs host a VFI with 3 members each (to the other 3). Split horizon is the intended mechanism. Frames learnt locally flood to all members, but no PE relays between members. | ✅ Native | Yes (6 PWs total) | Low — mesh is self-contained | Medium |
+| C | **EVPN-VPLS (BGP-signalled)** | MAC learning via BGP EVPN Route Type 2. No data-plane flood-and-learn, no split-horizon issues. Multi-homing and ECMP are first-class. | ✅ from IOS-XE 16.6+ | Yes | Very low | Higher setup, lower steady-state |
+| D | `no split-horizon` on bridge-domain PW member | Overrides the rule for a specific member. Works, but invites loops if topology ever becomes a mesh. | ✅ (syntax supported) | Yes | **High** without explicit mitigation | Low |
+
+### Platform note on C9300 spokes
+
+- The Catalyst 9300 supports MPLS + L2VPN **with the `network-advantage` license and the appropriate SDM template.** The existing configs show `xconnect` statements and SR-MPLS, so point-to-point AToM ("classic xconnect") is confirmed working.
+- **Option A (H-VPLS U-PE/N-PE) does NOT require the C9300 to support `l2vpn vfi context`.** Each spoke runs only a single point-to-point pseudowire to the hub — the same `xconnect` construct already in use. All VFI / bridge-domain complexity lives on the ASR 1001-X N-PE.
+- **Option B (full-mesh VFI)** requires each C9300 to host an `l2vpn vfi context` with multiple PW members. C9300 support for VFI-based VPLS is not universal across SKUs and trains — it must be verified against Cisco's feature navigator for the specific model and IOS-XE release before committing.
+- **Option C (EVPN-VPLS)** on C9300 is best verified carefully: C9300 platforms are primarily optimised for EVPN-VXLAN (campus fabric), and EVPN-MPLS on C9300 is not the standard use case. If Option C is pursued, EVPN-MPLS support must be confirmed on each C9300 SKU and software train, or the spokes need to be replaced with an SKU better suited to SP edge (e.g. ASR 1001-HX, Catalyst 8200/8300).
+- LDP ↔ SR-MPLS interworking for pseudowire signalling is the most likely cause of the current DOWN state. Options A / B would benefit from standardising on either LDP-everywhere or SR-PCE / targeted-LDP across the spokes.
+
+---
+
+## 5. Recommendation
+
+Ranked for SWECOM's current scale (4 PEs, small number of L2 services) **and for what the installed spoke hardware is actually known to support today**:
+
+**1. Primary recommendation — Option A: H-VPLS with the ASR 1001-X as N-PE and each C9300 as a U-PE.** This is the lowest-risk path because each spoke only needs to run a single point-to-point `xconnect` pseudowire to the hub — exactly the construct the C9300s already have in production (`interface Vlan1001 / xconnect 10.22.255.x 1001 encapsulation mpls`). All VPLS complexity (bridge-domain, pseudowire members, optional VFI between multiple N-PEs) lives on the ASR 1001-X, which is designed for it. Split horizon is bypassed at the hub because the spoke-PWs are treated as attachment circuits, not VFI members. This path does not require any new C9300 software feature beyond what is already working.
+
+**2. Secondary recommendation — Option B: full-mesh VPLS via VFI on all four PEs.** This is architecturally cleaner (no hub-spoke asymmetry, split horizon becomes the intended loop-prevention mechanism rather than a problem to bypass), but it requires each C9300 to run `l2vpn vfi context` with three PW members. VFI support on C9300 is not universal across models and IOS-XE trains — choose this option only after confirming VFI-based VPLS is supported on each C9300 SKU with `show license summary` and Cisco Feature Navigator. If any spoke does not support it, plan to upsize that spoke (e.g. to ASR 1001-X or Catalyst 8200/8300) before attempting Option B.
+
+**3. Plan for Option C — EVPN-VPLS — as the 18-month target**, conditional on confirming EVPN-MPLS support on the installed spoke SKUs (see §4 platform note — C9300 is EVPN-VXLAN-oriented, not EVPN-MPLS-oriented). If EVPN becomes a strategic requirement, the likely path is replacing the spoke PEs with ASR 1000-series or Catalyst 8300 and re-platforming to EVPN-MPLS end-to-end.
+
+**Do NOT use Option D** (`no split-horizon` override) as the primary mechanism. It is a last-resort tactical fix, not a design.
+
+### Before any of the above — mandatory fix list
+
+These must be resolved regardless of which option is chosen:
+
+- a. Physically bring up the Akwa CE trunk (`Gi0/0/5`) and recreate the `Gi0/0/5.245` sub-interface.
+- b. Reconcile VC IDs end-to-end (pick one scheme; 245 or 1001).
+- c. Establish LDP (or targeted-LDP) between the hub and Kotto so that pseudowire signalling can reach all three spokes.
+- d. On the hub, bind the `bridge-domain` to either an `l2vpn vfi context` (Option B) or to direct pseudowire members (Option A). The current `l2vpn xconnect context` with two PWs does not implement hub-and-spoke VPLS and should be removed or repurposed.
+
+---
+
+## 6. Hardware Question: Do We Need a New Router?
+
+**No, not for this requirement.**
+
+The ASR 1001-X on IOS-XE 17.9.8 with the `adventerprise` license supports VFI-based VPLS, H-VPLS hierarchical attachment, EVPN-VPLS, and bridge-domain pseudowire members with optional `no split-horizon`. The `show platform hardware throughput level` output confirms 20 Gbps licensed throughput — well above SWECOM's current traffic load.
+
+A hardware swap would be warranted only if:
+- throughput demand grows beyond ~18 Gbps aggregate and begins to saturate the ESP, OR
+- a feature that is explicitly unsupported on the 1001-X (e.g. SR-TE with advanced policies on every interface, certain EVPN-IRB scenarios at scale) becomes a hard requirement, OR
+- the platform reaches end-of-support before the refresh cycle.
+
+**Reference list of later-generation Cisco IOS-XE routers, for context only:**
+
+| Model | Typical fit | Notes |
+|-------|-------------|-------|
+| ASR 1001-HX | 1-RU drop-in upgrade from 1001-X | Same IOS-XE, newer QFP (higher pps) |
+| ASR 1002-HX | Higher throughput per slot | Modular ESP/RP |
+| ASR 1006-X / 1009-X with RP3 / ESP100/200 | Large edge PE | Overkill for SWECOM today |
+| Catalyst 8500-12X / 8500-12X4QC | Next-gen Cisco edge / aggregation | Same IOS-XE family, current generation |
+| Catalyst 8200 / 8300 (branch) | Branch / small edge | Generally smaller than 1001-X |
+
+None of these add an L2VPN capability that the 1001-X lacks for the scenario at hand.
+
+---
+
+## 7. Verification Commands Run (Read-Only)
+
+Captured on `cmr-dla-akw-mpls-asr01.swecom.cm` via plink batch SSH. No changes made; no credentials embedded in any file saved to disk.
+
+```
+show version | include Version|uptime|RELEASE
+show platform hardware throughput level
+show license summary
+show l2vpn vfi
+show bgp l2vpn evpn summary
+show ip bgp summary
+show bgp all summary
+show mpls ldp neighbor | include Peer|State
+show mpls l2transport vc
+show mpls interfaces
+show cdp neighbors
+show interface description
+show run | section l2vpn
+show run | section vfi
+show run | section bridge-domain
+show run | section line vty
+show run | section username
+show run | include feature|evpn|l2vpn
+```
+
+### Command-tree note
+
+On this IOS-XE 17.9.8 image, `show l2vpn xconnect all` and `show bridge-domain brief` return `% Invalid input detected at '^' marker`. The equivalent commands on this train are `show l2vpn service all` and `show bridge-domain` (no `brief` keyword). Worth flagging so that future automation and runbooks use the correct syntax for this image.
+
+### Access limitations encountered
+
+- Direct SSH to the three C9300 spoke loopbacks (10.22.255.251/252/253) was not attempted from the collection host because they are inside the MPLS core.
+- SSH chaining through the ASR using plink batch mode is not supported by the Cisco IOS-XE SSH client (password is read from TTY, not from piped stdin). Four attempts were made; each was rejected by the IOS-XE SSH client before it accepted a password.
+- Spoke device state in this report is therefore sourced from the most recent backup running-configs in the project root (`cmr-dla-*-mpls-sw01*.txt`, dated 2026-03-23). A live re-collection from each spoke via a local collector (Paramiko/Netmiko, sshpass, or NAC-orchestrated jump) is recommended before executing any of Options A / B / C.
+
+---
+
+## 8. Next Steps for the Engineering Team
+
+1. Fix the four mandatory prerequisites in §5.
+2. Choose Option A or B and prepare a change window.
+3. Collect a fresh live state from each spoke (see note in §7) — ideally via an on-premise bastion that can run Netmiko or Ansible.
+4. Stage the new config on one spoke first (recommend Deido, as LDP is already up), verify the data plane, then extend to Bonapriso and Kotto.
+5. Add EVPN-VPLS as a future project once all four nodes are on a recent enough train (verified with `show license summary` and `show version`).

@@ -1,0 +1,18 @@
+from rembg import remove
+from PIL import Image
+import sys
+
+input_path = r"C:\DESIGNS\maya birthday.jpg"
+output_path = r"C:\DESIGNS\maya_cutout.png"
+
+with open(input_path, "rb") as f:
+    input_data = f.read()
+
+output_data = remove(input_data)
+
+with open(output_path, "wb") as f:
+    f.write(output_data)
+
+img = Image.open(output_path)
+print(f"Done! Saved to: {output_path}")
+print(f"Size: {img.size}, Mode: {img.mode}")

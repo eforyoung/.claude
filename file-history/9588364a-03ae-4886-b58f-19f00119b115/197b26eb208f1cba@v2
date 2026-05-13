@@ -1,0 +1,60 @@
+from netmiko import ConnectHandler
+import os
+
+devices = {
+    "leaf1": {
+        "device_type": "cisco_nxos_telnet",
+        "host": "192.168.195.129",
+        "port": 32769,
+        "username": "admin",
+        "password": "Cisco123",
+    },
+    "leaf2": {
+        "device_type": "cisco_nxos_telnet",
+        "host": "192.168.195.129",
+        "port": 32770,
+        "username": "admin",
+        "password": "Cisco123",
+    },
+}
+
+port_map = {32769: "leaf1", 32770: "leaf2", 32771: "leaf1", 32774: "leaf2"}
+
+for name, device in devices.items():
+    print(f"Connecting to {name} on port {device['port']}...")
+    try:
+        conn = ConnectHandler(**device)
+        hostname = conn.send_command("show hostname").strip()
+        print(f"  Connected to: {hostname}")
+        config = conn.send_command("show running-config")
+        conn.disconnect()
+
+        folder = f"configs/{name}"
+        os.makedirs(folder, exist_ok=True)
+        with open(f"{folder}/running-config.txt", "w") as f:
+            f.write(config)
+        print(f"  Saved config to {folder}/running-config.txt")
+    except Exception as e:
+        print(f"  Failed on {name}: {e}")
+        # Try alternate ports
+        for alt_port in [32771, 32774]:
+            if alt_port == device["port"]:
+                continue
+            print(f"  Retrying on port {alt_port}...")
+            try:
+                device["port"] = alt_port
+                conn = ConnectHandler(**device)
+                hostname = conn.send_command("show hostname").strip()
+                print(f"  Connected to: {hostname}")
+                config = conn.send_command("show running-config")
+                conn.disconnect()
+                folder = f"configs/{name}"
+                os.makedirs(folder, exist_ok=True)
+                with open(f"{folder}/running-config.txt", "w") as f:
+                    f.write(config)
+                print(f"  Saved config to {folder}/running-config.txt")
+                break
+            except Exception as e2:
+                print(f"  Port {alt_port} also failed: {e2}")
+
+print("\nDone.")

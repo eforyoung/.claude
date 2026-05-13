@@ -1,0 +1,40 @@
+import Link from 'next/link'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { getServices }  from '@/lib/sanity/queries'
+
+export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const services   = await getServices()
+  const loc        = locale as 'en' | 'fr' | 'es'
+
+  return (
+    <div className="min-h-screen bg-dark px-14 pt-36 pb-24 max-md:px-5 max-md:pt-28">
+      <SectionLabel>Our Services</SectionLabel>
+      <h1 className="font-display font-extrabold leading-tight tracking-tight mb-4"
+          style={{ fontSize: 'clamp(32px, 4vw, 56px)' }}>
+        Seven Pillars of Intelligent Service
+      </h1>
+      <p className="text-[16px] text-white/50 leading-relaxed max-w-[600px] mb-14">
+        From smart connectivity to AI transformation — every solution is built for uninterrupted business growth.
+      </p>
+
+      <div className="grid grid-cols-3 gap-px bg-white/[0.07] border border-white/[0.07] max-md:grid-cols-1">
+        {services.map((s: any) => (
+          <Link key={s.slug.current} href={`/${locale}/services/${s.slug.current}`}
+                className="group bg-dark p-8 hover:bg-teal/[0.04] transition-colors relative overflow-hidden block">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-teal to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+            <div className="text-[10px] font-bold text-teal/45 tracking-[0.18em] uppercase mb-4">
+              {String(s.pillarNumber).padStart(2, '0')}
+            </div>
+            <span className="text-[28px] mb-4 block">{s.icon}</span>
+            <h2 className="font-display font-bold text-[18px] leading-snug mb-3">{s.title[loc] ?? s.title.en}</h2>
+            <p className="text-[14px] text-white/45 leading-relaxed mb-5">{s.summary[loc] ?? s.summary.en}</p>
+            <span className="text-[12px] font-bold text-teal tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+              Learn More →
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}

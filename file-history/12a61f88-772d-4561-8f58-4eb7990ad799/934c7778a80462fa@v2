@@ -1,0 +1,65 @@
+from ncclient import manager
+import xmltodict
+
+SW1 = "192.168.1.1"
+USER = "netauto"
+PASS = "Aut0Lab!"
+
+config_payload = """
+<config>
+  <System xmlns="http://cisco.com/ns/yang/cisco-nx-os-device">
+    <intf-items>
+      <phys-items>
+        <PhysIf-list>
+          <id>eth1/1</id>
+          <descr>NETCONF-MANAGED-LINK</descr>
+          <adminSt>up</adminSt>
+        </PhysIf-list>
+      </phys-items>
+    </intf-items>
+  </System>
+</config>
+"""
+
+verify_filter = """
+<filter type="subtree">
+  <System xmlns="http://cisco.com/ns/yang/cisco-nx-os-device">
+    <intf-items>
+      <phys-items>
+        <PhysIf-list>
+          <id>eth1/1</id>
+        </PhysIf-list>
+      </phys-items>
+    </intf-items>
+  </System>
+</filter>
+"""
+
+with manager.connect(
+    host=SW1,
+    port=830,
+    username=USER,
+    password=PASS,
+    hostkey_verify=False,
+    device_params={"name": "nexus"}
+) as device:
+
+    print("Sending edit-config to SW1...")
+
+    device.lock(target="running")
+    print("  Config locked")
+
+    try:
+        result = device.edit_config(target="running", config=config_payload)
+        print(f"  edit-config result: {result}")
+    finally:
+        device.unlock(target="running")
+        print("  Config unlocked")
+
+    print("\nVerifying — reading back the interface config...")
+    result = device.get_config(source="running", filter=verify_filter)
+    data = xmltodict.parse(result.xml)
+    intf = data["rpc-reply"]["data"]["System"]["intf-items"]["phys-items"]["PhysIf-list"]
+    print(f"  Interface  : {intf.get('id')}")
+    print(f"  Description: {intf.get('descr')}")
+    print(f"  Admin state: {intf.get('adminSt')}")

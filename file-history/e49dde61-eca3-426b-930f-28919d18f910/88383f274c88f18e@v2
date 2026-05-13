@@ -1,0 +1,229 @@
+# SWECOM H-VPLS Design — Client ABN L2 Connectivity
+
+**Date:** 2026-04-20
+**Scope:** Deploy any-to-any H-VPLS service across four MPLS PE sites (Akwa, Deido, Bonapriso, Kotto) to provide flat L2 connectivity for client ABN on subnet 192.168.10.0/24 using VC ID 1630.
+**Reason for H-VPLS over VXLAN EVPN:** C9300-24T switches only expose `access` and `nat` SDM templates — the `advanced` template required for VXLAN NVE hardware tables is not available on this ASIC. H-VPLS reuses the existing targeted-LDP and SR-MPLS infrastructure without hardware constraints.
+
+---
+
+## 1. Architecture
+
+The ASR 1001-X at Akwa (10.22.255.254) acts as N-PE hub. Each C9300 spoke runs a single targeted-LDP pseudowire (`xconnect`) to the hub on VC 1630.
+
+The hub builds a `bridge-domain 1630` containing:
+- Local attachment circuit: `GigabitEthernet0/0/5` via service-instance 1630 (EFP model, dot1q 1630)
+- Three pseudowire members: one to each spoke (Deido, Bonapriso, Kotto)
+
+Because the spoke pseudowires are bridge-domain members (not VFI members), VPLS split horizon does not apply — traffic from any spoke can be forwarded to any other spoke through the hub bridge-domain. All C9300 spokes already have `mpls ldp explicit-null` and `mpls ldp discovery targeted-hello accept`, so targeted-LDP PW signalling coexists with SR-MPLS data-plane forwarding without additional configuration.
+
+No SDM template change is required on any device.
+
+---
+
+## 2. Device Reference
+
+| Device | Hostname | Loopback1 | Role |
+|--------|----------|-----------|------|
+| ASR 1001-X | cmr-dla-akw-mpls-asr01.swecom.cm | 10.22.255.254 | N-PE hub |
+| C9300 Deido | cmr-dla-dei-mpls-sw01.swecom.cm | 10.22.255.253 | U-PE spoke |
+| C9300 Bonapriso | cmr-dla-bpi-mpls-sw01.swecom.cm | 10.22.255.252 | U-PE spoke |
+| C9300 Kotto | cmr-dla-kot-mpls-sw01.swecom.cm | 10.22.255.251 | U-PE spoke |
+
+---
+
+## 3. Pre-conditions
+
+- SR-MPLS backbone is operational and loopback addresses are mutually reachable.
+- Targeted-LDP sessions between the hub and each spoke are already active (inherited from existing VPLS VC 245 deployment). Verify with `show mpls ldp neighbor` on the hub — all three C9300 loopbacks must appear.
+- `GigabitEthernet0/0/5` on the hub ASR must be physically up before the service carries traffic. Configuration can be pushed regardless; the service activates once the physical link is restored.
+- The CE-facing port on each C9300 must be confirmed before applying Block 2–4. The interface placeholder `GigabitEthernet1/0/23` should be replaced with the actual port connecting ABN's CE device at each site.
+
+---
+
+## 4. Configuration Change Blocks
+
+### Block 1 — Hub ASR: Service-Instance and Bridge-Domain
+
+```
+conf t
+interface GigabitEthernet0/0/5
+ no shutdown
+ service instance 1630 ethernet
+  encapsulation dot1q 1630
+  rewrite ingress tag pop 1 symmetric
+  bridge-domain 1630
+ exit
+exit
+bridge-domain 1630
+ member GigabitEthernet0/0/5 service-instance 1630
+ member 10.22.255.253 1630 encapsulation mpls
+ member 10.22.255.252 1630 encapsulation mpls
+ member 10.22.255.251 1630 encapsulation mpls
+end
+write memory
+```
+
+> **CE tagging note:** The above assumes the CE switch at Akwa sends dot1q-tagged frames on VLAN 1630. If the CE sends untagged frames, replace `encapsulation dot1q 1630` with `encapsulation untagged` and omit the `rewrite` line.
+
+> **Coexistence note:** service-instance 1630 is a separate EFP from the existing service-instance 245 on GigabitEthernet0/0/5. Both can coexist on the same physical port.
+
+---
+
+### Block 2 — Deido C9300: VLAN, xconnect, CE Port
+
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+write memory
+```
+
+> Replace `GigabitEthernet1/0/23` with the actual CE-facing port at Deido.
+
+---
+
+### Block 3 — Bonapriso C9300: VLAN, xconnect, CE Port
+
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+write memory
+```
+
+> Replace `GigabitEthernet1/0/23` with the actual CE-facing port at Bonapriso.
+
+---
+
+### Block 4 — Kotto C9300: VLAN, xconnect, CE Port
+
+```
+conf t
+vlan 1630
+ name ABN
+exit
+interface Vlan1630
+ no shutdown
+ xconnect 10.22.255.254 1630 encapsulation mpls
+exit
+interface GigabitEthernet1/0/23
+ description ABN-CE
+ switchport access vlan 1630
+ switchport mode access
+ no shutdown
+end
+write memory
+```
+
+> Replace `GigabitEthernet1/0/23` with the actual CE-facing port at Kotto.
+
+---
+
+## 5. Verification
+
+### After Block 1 (Hub):
+
+```
+show bridge-domain 1630
+show mpls l2transport vc
+```
+
+Expected: bridge-domain 1630 shows `GigabitEthernet0/0/5 service-instance 1630` as AC member and three pseudowire members (10.22.255.253, 10.22.255.252, 10.22.255.251 — all VC 1630). All three PWs will show `DOWN` until spokes are configured — this is expected.
+
+### After Each Spoke Block (Deido, Bonapriso, Kotto):
+
+On the spoke C9300:
+```
+show mpls l2transport vc
+show mpls ldp neighbor
+```
+
+Expected: one entry — peer 10.22.255.254, VC 1630, state `UP`. If `DOWN`, confirm targeted-LDP session to hub is present in `show mpls ldp neighbor`.
+
+On the hub ASR:
+```
+show mpls l2transport vc
+show bridge-domain 1630
+```
+
+Expected: VC 1630 entry toward the just-configured spoke shows `UP`.
+
+### End-to-End (All Spokes Up):
+
+On hub ASR:
+```
+show bridge-domain 1630 detail
+show mpls l2transport vc
+```
+
+Expected: AC and all three PW members show `UP`. MAC address table may be empty until CE traffic flows — normal.
+
+If a CE device is reachable on VLAN 1630 at any site:
+```
+ping <ip-of-CE-at-other-site> source <local-CE-ip>
+show mac address-table bridge-domain 1630
+```
+
+Expected: MAC addresses from at least two sites visible after traffic flows.
+
+---
+
+## 6. Rollback
+
+### Per-Spoke Rollback (C9300):
+
+```
+conf t
+interface Vlan1630
+ no xconnect 10.22.255.254 1630 encapsulation mpls
+end
+write memory
+```
+
+### Hub Rollback:
+
+```
+conf t
+no bridge-domain 1630
+interface GigabitEthernet0/0/5
+ no service instance 1630 ethernet
+end
+write memory
+```
+
+---
+
+## 7. Relationship to Existing VPLS Service
+
+This service (VC 1630, ABN) is independent from the existing H-VPLS service (VC 245). Both use the same GigabitEthernet0/0/5 physical port on the hub via separate service-instances (245 and 1630), and both use the same targeted-LDP sessions — pseudowire VC IDs are unique so there is no conflict.
+
+| Parameter | Existing VPLS | ABN VPLS |
+|-----------|--------------|----------|
+| VC ID | 245 | 1630 |
+| Client | SWECOM internal | ABN |
+| Hub service-instance | 245 | 1630 |
+| Hub bridge-domain | 245 | 1630 |
+| Spoke VLAN | 1001 | 1630 |
+| Spokes | Deido, Bonapriso | Deido, Bonapriso, Kotto |

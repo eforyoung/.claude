@@ -1,0 +1,680 @@
+# Cisco Datacenter & Automation Lab Path Design
+**Date:** 2026-04-29  
+**Author:** FORYOUNG EUSTACE  
+**Status:** Pending User Review
+
+---
+
+## Purpose
+
+Build a progressive, hands-on lab curriculum in EVE-NG that prepares intermediate networking engineers for jobs in Cisco datacenter and automation roles. The path combines:
+1. **Shared foundation** (3 labs, ~3 hours) — Establishes a realistic multi-site fabric
+2. **Five role branches** (5 labs each, ~5–7 hours per branch) — Deep-dive into specific career tracks
+
+The curriculum is interview-focused and job-market-validated (based on Reddit job postings and common datacenter roles).
+
+---
+
+## Scope
+
+### In Scope
+- EVE-NG topology files (.unl format) for all labs
+- Multi-role progression supporting 5 different career paths
+- Minimal-documentation approach (objective cards + success checklists, no step-by-step guides)
+- Interview preparation for 5 job tracks: Network Engineer (DC), Cloud/Infrastructure Engineer, Solutions Architect, Platform Engineer, DevOps/SRE
+- Resource optimization for 64GB RAM, 14-core hardware
+
+### Out of Scope
+- Video tutorials or walkthroughs (bonus, not core)
+- Detailed deployment guides for production environments
+- Cisco certification exam preparation (e.g., CCNP, ACI specialist)
+- Real hardware or cloud lab subscriptions (EVE-NG only)
+
+---
+
+## Learner Profile
+
+- **Starting knowledge:** Intermediate networking (understands VLANs, basic routing, spanning tree, port-channels)
+- **Goal:** Interview readiness + hands-on mastery of datacenter/automation concepts
+- **Time investment:** ~8–10 hours per learner (foundation + one branch)
+- **Environment:** Local EVE-NG instance (64GB RAM, 1TB NVMe, 14 cores)
+
+---
+
+## Equipment Specifications
+
+### Switching & Fabric (Optimized for EVE-NG Resource Constraints)
+
+| Device Role | Model | OS | Version | RAM (EVE-NG) | Notes |
+|---|---|---|---|---|---|
+| **Spine (Foundation)** | Cisco Nexus 9000v (N9Kv) | NX-OS | 9.3.5 | 4–6GB | Virtual image; lighter than physical N9K |
+| **Leaf (Foundation)** | Cisco Nexus 9000v (N9Kv) | NX-OS | 9.3.5 | 4–6GB | Same image as spine; role defined by topology |
+| **Leaf (Access tier, optional)** | Cisco Nexus 3000v (N3Kv) | NX-OS | 9.3.x | 3–4GB | Lighter alternative for access tier if needed |
+| **Legacy/Hierarchical (optional)** | Cisco Catalyst 2960-X | IOS | 15.2 | 2GB | Simplified L2 demo; only if showing traditional design |
+
+**Recommended topology per lab:**
+- **Labs 1–2 (foundation, single site):** 2 spines + 2 leafs (4 switches) = ~20GB RAM
+- **Lab 3 (multi-site):** 2×(2 spines + 2 leafs) + 2 WAN routers = ~45–50GB RAM
+
+### Routing & WAN (Optimized)
+
+| Device Role | Model | OS | Version | RAM (EVE-NG) | Notes |
+|---|---|---|---|---|---|
+| **WAN Router (inter-site)** | Cisco CSR 1000v | IOS-XE | 17.03.04 | 3–4GB | Lightweight, perfect for EVE-NG WAN links |
+| **Core/ISR (if needed)** | Cisco ISRv | IOS-XE | 17.03.04 | 2–3GB | Even lighter; for simple routing labs |
+
+### Control Plane (ACI Only)
+
+| Device | Model | Version | Notes |
+|---|---|---|---|
+| APIC Controller | Cisco APIC | 5.2(x) | Manages ACI fabric; runs as VM in EVE-NG |
+| ACI Fabric Nodes | Nexus 9000 (ACI mode) | APIC 5.2(x) | Same N9K switches as above, running ACI firmware |
+
+### End Hosts & Servers
+
+| Type | OS | Role | Notes |
+|---|---|---|---|
+| Linux Server | Ubuntu 20.04 LTS or CentOS 8 | Host/endpoint | 2–4 per lab; for testing connectivity |
+| Kubernetes Node | Ubuntu 20.04 LTS + K8s 1.25+ | Container runtime | For Platform Engineer & DevOps branches |
+
+### Automation & Management
+
+| Tool | Type | Version | Notes |
+|---|---|---|---|
+| Ansible | Control node | 2.9+ / 2.12+ | Linux VM; manages Nexus/ASR devices |
+| Terraform | IaC tool | 1.4+ | Linux VM; deploys infrastructure |
+| Python SDK | Development | 3.8+ | For REST API scripting and custom tools |
+| Kubernetes | Container orchestration | 1.25+ | For Platform Engineer & DevOps branches |
+
+### Memory & Storage Per Device (EVE-NG Optimized)
+
+| Device | RAM | vCPU | Disk | Notes |
+|---|---|---|---|---|
+| Nexus 9000v (N9Kv) | **4–6GB** | 2–4 | 10GB | Spine or leaf; lighter than physical N9K |
+| Nexus 3000v (N3Kv, optional) | **3–4GB** | 2 | 8GB | If used as access tier |
+| CSR 1000v / ISRv | **3–4GB** | 2 | 6GB | WAN/core router |
+| APIC | **12–16GB** | 8 | 50GB | Shared across sites; can be lighter in EVE-NG than production |
+| Linux (Ansible controller) | **2–3GB** | 2 | 15GB | Single shared instance |
+| Linux (Terraform host) | **2–3GB** | 2 | 15GB | Single shared instance |
+| Linux (k3s master) | **2–3GB** | 2 | 20GB | Lightweight K8s; per cluster |
+| Linux (k3s worker) | **1–2GB** | 2 | 15GB | Per node; 2 workers per cluster |
+| Linux (end host, container-based) | **512MB–1GB** | 1 | 3GB | Per host; use Docker containers instead of full VMs |
+
+---
+
+## Lab Path Architecture
+
+### Foundation (Labs 1–3)
+
+Every learner completes these three labs in order. They establish a shared, realistic multi-site fabric that all branches build upon.
+
+#### Lab 1: Spine-Leaf Fabric (Physical & L2)
+- **Topology:** 2 spines, 2 leafs, 4 end hosts (servers/clients)
+- **Equipment:**
+  - Spines: 2x Cisco Nexus 9000v (NX-OS 9.3.5, 5GB RAM each)
+  - Leafs: 2x Cisco Nexus 9000v (NX-OS 9.3.5, 5GB RAM each)
+  - End hosts: 4x lightweight Linux (Docker containers or minimal VMs, ~0.5GB each)
+- **Objective:** Configure VLANs, trunk ports, port-channels; establish L2 connectivity across the fabric
+- **Success Conditions:**
+  - All trunk ports passing traffic (verify with `show interface trunk`)
+  - Port-channels load-balancing across both spines (verify with `show port-channel summary`)
+  - Any host on one leaf can ping any host on another leaf
+  - No spanning tree blocks (or blocks are intentional; verify with `show spanning-tree`)
+- **Time:** ~45 minutes
+- **Key Concepts:** VLANs, trunking, port-channels, fabric basics
+- **Hardware:** ~11GB RAM (4 switches × 5GB + 4 hosts × 0.5GB), ~40GB SSD
+- **Note:** Smaller than enterprise 2+4 fabric but sufficient for learning; demonstrates spine-leaf principles
+
+#### Lab 2: Routing + Redundancy
+- **Build On:** Lab 1 topology
+- **Equipment:** Same as Lab 1 (2x Nexus 9000v spine, 2x Nexus 9000v leaf, 4 end hosts)
+- **Objective:** Add IP addressing to spine/leaf uplinks; establish dynamic routing (OSPF or BGP); implement virtual port channels (vPC) and HSRP for gateway redundancy
+- **Success Conditions:**
+  - All spines and leafs can ping each other via routed paths (verify with `show ip route`, `ping`)
+  - Host gateways are redundant via HSRP (verify with `show standby brief`)
+  - Traffic between different subnets uses optimal path (verify with `show ip route` + `traceroute`)
+  - Simulate a link failure; verify failover happens transparently
+- **Time:** ~75 minutes
+- **Key Concepts:** Routing (OSPF/BGP), vPC, HSRP, redundancy, multi-tier network design
+- **Hardware:** ~11GB RAM, ~40GB SSD
+
+#### Lab 3: Multi-Site Basics
+- **Build On:** Lab 2 topology
+- **Equipment:**
+  - Site A: 2x Nexus 9000v spine (5GB each), 2x Nexus 9000v leaf (5GB each) — from Lab 2, reused
+  - Site B: 2x Nexus 9000v spine (5GB each), 2x Nexus 9000v leaf (5GB each) — new
+  - WAN Links: 2x Cisco CSR 1000v (IOS-XE 17.03.04, 3.5GB each) as site gateway routers
+  - End hosts: 4x lightweight Linux per site (8 total; ~0.5GB each)
+- **Objective:** Add a second fabric (2 spines, 2 leafs) at a different site; establish inter-site connectivity via WAN link; understand site-local vs inter-site traffic
+- **Success Conditions:**
+  - Both sites are reachable from each other (verify `ping` across sites)
+  - Traffic between sites uses the WAN link; intra-site traffic stays local (verify with `show route`)
+  - Measure convergence time if a site link fails
+  - Can identify which traffic flows between sites vs within sites (verify with `traceroute`, `show ip flow`)
+- **Time:** ~60 minutes
+- **Key Concepts:** Multi-site design, inter-site routing, WAN integration, traffic engineering
+- **Hardware:** ~24GB RAM (8 switches × 5GB + 2 routers × 3.5GB + 8 hosts × 0.5GB), ~70GB SSD
+- **Note:** Reduced from 4 leafs per site to 2; still demonstrates multi-site concepts without resource bloat
+
+**Foundation Total:** ~3 hours, ~25–28GB RAM, ~80GB SSD
+
+---
+
+### Role Branches (Labs 6–10 per branch)
+
+After the foundation, learners pick **one or two branches** based on their target role. Each branch has 5 labs and builds on the Lab 3 (multi-site) foundation.
+
+#### **Branch A: Network Engineer (Datacenter)**
+Focused on enterprise datacenter design, ACI deployment, and advanced Nexus operations.
+
+**Target Roles:** Network Engineer, Datacenter Network Engineer, Nexus Administrator, ACI Engineer
+
+##### Lab 6A: ACI Fundamentals
+- **Equipment:**
+  - APIC Controller: 1x Cisco APIC (v5.2.x) VM running on EVE-NG host
+  - Fabric nodes: Existing Lab 3 N9K switches (re-imaged to ACI mode)
+  - Management network: Separate Linux VM for APIC management access
+- **Objective:** Deploy ACI controller on Lab 3 foundation; configure tenants, VRFs, and application profiles; understand the ACI fabric model
+- **Success Conditions:**
+  - APIC controller operational and discovering the fabric (verify via APIC GUI: Tenants → All Tenants)
+  - Create 2–3 tenants with different VRFs (verify via `show tenant *`)
+  - Configure basic policies and verify traffic isolation
+  - Understand spine/leaf role in ACI context (spines = policy redistribution, leafs = policy enforcement)
+- **Time:** ~70 minutes
+- **Key Concepts:** ACI controller, tenants, VRFs, application profiles, fabric model
+- **Note:** ACI controller deployed once; reused across Labs 6A, 7A, 8A (not torn down between labs). Shared across both Site A and Site B fabrics.
+
+##### Lab 7A: ACI Contracts & Policies
+- **Build On:** Lab 6A topology
+- **Objective:** Configure EPGs, contracts, and security policies; test policy enforcement; simulate policy violations
+- **Success Conditions:**
+  - Create EPGs for different application tiers
+  - Write contracts that allow specific traffic only
+  - Verify non-allowed traffic is blocked
+  - Understand L4–L7 policy implications
+- **Time:** ~75 minutes
+- **Key Concepts:** EPGs, contracts, security policies, policy enforcement
+
+##### Lab 8A: Multi-Site ACI
+- **Build On:** Lab 7A + Lab 3 multi-site foundation
+- **Objective:** Stretch ACI across both sites; understand remote leaf locations, stretched VRF, and controller synchronization
+- **Success Conditions:**
+  - ACI manages both sites from a single controller
+  - Traffic between sites stays within ACI policy scope
+  - Understand how policies are pushed to remote spines/leafs
+  - Simulate a remote leaf failure; verify behavior
+- **Time:** ~80 minutes
+- **Key Concepts:** Multi-site ACI, remote leafs, stretched VRF, controller synchronization
+
+##### Lab 9A: Advanced Nexus (VRF, QoS, Traffic Engineering)
+- **Build On:** Lab 8A topology
+- **Objective:** Configure VRFs for isolation; implement QoS for service levels; understand traffic engineering concepts
+- **Success Conditions:**
+  - Multiple VRFs with isolated routing tables
+  - QoS policies prioritize critical traffic
+  - Can explain ECMP vs per-flow load balancing
+  - Measure and optimize latency across multi-site
+- **Time:** ~75 minutes
+- **Key Concepts:** VRF, QoS, ECMP, traffic engineering
+
+##### Lab 10A: Design & Troubleshooting
+- **Objective:** Debug a deliberately broken multi-site ACI fabric; fix policy conflicts, convergence issues, and misconfigurations
+- **Success Conditions:**
+  - Identify root causes of failures using show commands and logs
+  - Fix policy conflicts and routing issues
+  - Document design decisions
+  - Explain what went wrong and why
+- **Time:** ~70 minutes
+- **Key Concepts:** Troubleshooting methodology, ACI diagnostics, design validation
+
+**Branch A Total:** ~5–6 hours, ~33–35GB RAM (shared ACI controller), ~100GB SSD
+
+---
+
+#### **Branch B: Cloud/Infrastructure Engineer**
+Focused on automation, infrastructure-as-code, and API-first operations.
+
+**Target Roles:** Infrastructure Engineer, Automation Engineer, Cloud Network Engineer, DevOps Engineer (networking focus)
+
+##### Lab 6B: Ansible Basics
+- **Equipment:**
+  - Ansible Controller: 1x Ubuntu 20.04 LTS VM with Ansible 2.12+ installed
+  - Managed nodes: Lab 3 fabric (Nexus switches + CSR routers)
+  - Roles/Collections: Cisco NXOS collection (ansible-galaxy collection install cisco.nxos)
+- **Objective:** Deploy Ansible controller; write playbooks to configure the Lab 3 foundation fabric; practice idempotent configuration management
+- **Success Conditions:**
+  - Ansible can reach all devices via SSH (verify with `ansible all -m ping`)
+  - Write a playbook that configures VLANs, trunks, and port-channels using `cisco.nxos.nxos_vlan`, `nxos_interface`
+  - Run the playbook twice; verify idempotency (no changes on second run)
+  - Understand inventory format, plays, tasks, handlers
+- **Time:** ~70 minutes
+- **Key Concepts:** Ansible, playbooks, idempotency, inventory management, NXOS modules
+
+##### Lab 7B: Terraform & Infrastructure-as-Code
+- **Equipment:**
+  - Terraform Host: 1x Ubuntu 20.04 LTS VM with Terraform 1.4+ installed
+  - Provider: Cisco NXOS provider (terraform-provider-nxos); REST API calls to Nexus devices
+  - Managed nodes: Lab 3 fabric (Nexus switches)
+- **Objective:** Write Terraform modules to describe the fabric; deploy and destroy topologies programmatically; understand state management
+- **Success Conditions:**
+  - Terraform modules represent fabric topology (VLANs, interfaces, port-channels via NXOS resource provider)
+  - Deploy via `terraform apply`; verify `show running-config` on switches
+  - Destroy via `terraform destroy`; verify configs are removed
+  - Modify a module (e.g., add a VLAN) and apply changes incrementally (`terraform plan` shows delta)
+  - Understand state files (terraform.tfstate) and potential conflicts with manual changes
+- **Time:** ~80 minutes
+- **Key Concepts:** Terraform, IaC, state management, modules, providers, API-driven infrastructure
+
+##### Lab 8B: API-First Operations
+- **Objective:** Use REST APIs (NX-API, ACI APIC API) to query and configure devices; build Python scripts for bulk operations
+- **Success Conditions:**
+  - Query fabric topology via REST API
+  - Push configuration changes via API (VLANs, interfaces, policies)
+  - Write a Python script that discovers topology and generates a report
+  - Understand authentication, JSON payloads, and error handling
+- **Time:** ~75 minutes
+- **Key Concepts:** REST APIs, NX-API, APIC API, Python SDK, authentication
+
+##### Lab 9B: Automation in CI/CD Pipelines
+- **Objective:** Integrate Ansible/Terraform into a simulated CI/CD pipeline (GitHub Actions or Jenkins mock); deploy on code commit
+- **Success Conditions:**
+  - Commit a playbook/Terraform code to a repo
+  - CI/CD pipeline automatically validates syntax, runs tests
+  - On merge, pipeline deploys configuration to fabric
+  - Rollback a broken change
+  - Understand GitOps concepts
+- **Time:** ~75 minutes
+- **Key Concepts:** CI/CD, GitOps, pipeline integration, testing automation
+
+##### Lab 10B: Self-Healing Infrastructure
+- **Objective:** Build automation that detects failures and triggers remediation; implement autonomous recovery
+- **Success Conditions:**
+  - Detect a simulated interface failure via monitoring
+  - Trigger an Ansible playbook to reconfigure affected devices
+  - Verify traffic is restored without manual intervention
+  - Document the runbook and recovery logic
+  - Understand monitoring integration (SNMP traps, syslog, polling)
+- **Time:** ~70 minutes
+- **Key Concepts:** Self-healing, runbooks, monitoring integration, autonomous recovery
+
+**Branch B Total:** ~5–6 hours, ~30–35GB RAM (foundation + Ansible/Terraform VMs), ~100GB SSD
+
+---
+
+#### **Branch C: Solutions Architect**
+Focused on design patterns, resilience, scalability, and strategic decision-making.
+
+**Target Roles:** Solutions Architect, Network Architect, Principal Engineer, Design Engineer
+
+##### Lab 6C: Design Patterns
+- **Objective:** Compare spine-leaf vs mesh vs hierarchical designs; document trade-offs in latency, cost, complexity, and scalability
+- **Success Conditions:**
+  - Model three different topologies side-by-side
+  - Measure latency, bandwidth, convergence time for each
+  - Create a decision matrix (cost vs performance vs complexity)
+  - Recommend which design for different use cases
+- **Time:** ~75 minutes
+- **Key Concepts:** Design patterns, trade-off analysis, scalability
+
+##### Lab 7C: Active-Active Multi-Site
+- **Objective:** Design and implement active-active between two sites; understand split-brain scenarios, convergence, and load distribution
+- **Success Conditions:**
+  - Both sites actively serve traffic (not active-passive)
+  - Measure latency to each site; understand geo-distribution
+  - Simulate a site failure; verify traffic shifts to remaining site without major disruption
+  - Document recovery time and traffic loss
+- **Time:** ~80 minutes
+- **Key Concepts:** Active-active design, split-brain, geo-distribution, convergence
+
+##### Lab 8C: Disaster Recovery
+- **Objective:** Design and validate disaster recovery strategies; measure RTO/RPO; document recovery procedures
+- **Success Conditions:**
+  - Define RTO (Recovery Time Objective) and RPO (Recovery Point Objective) for different failure scenarios
+  - Simulate a site-wide outage; measure actual recovery time
+  - Validate backup paths and failover logic
+  - Document runbooks for different failure modes
+- **Time:** ~85 minutes
+- **Key Concepts:** DR planning, RTO/RPO, failover validation, runbooks
+
+##### Lab 9C: Capacity Planning & Scaling
+- **Objective:** Model fabric scaling (add spines/leafs, expand to more sites); measure impact on latency, bandwidth, and convergence
+- **Success Conditions:**
+  - Add devices to the fabric; measure performance impact
+  - Predict when you'll need to scale based on traffic patterns
+  - Calculate cost impact of scaling
+  - Recommend a scaling strategy for 5-year growth
+- **Time:** ~75 minutes
+- **Key Concepts:** Capacity planning, scalability, cost modeling, growth projections
+
+##### Lab 10C: Cost Optimization
+- **Objective:** Analyze hardware/licensing/operational costs for different designs; recommend cost-efficient options
+- **Success Conditions:**
+  - Compare upfront capital costs, license costs, operational overhead
+  - Identify cost-saving opportunities (consolidation, lighter protocols, etc.)
+  - Present a business case for recommended design
+  - Understand CapEx vs OpEx trade-offs
+- **Time:** ~70 minutes
+- **Key Concepts:** Cost analysis, CapEx vs OpEx, business case development, optimization
+
+**Branch C Total:** ~6–7 hours, ~25–30GB RAM (foundation only, mostly documentation/analysis), ~85GB SSD
+
+---
+
+#### **Branch D: Platform Engineer**
+Focused on self-service infrastructure, Kubernetes networking, and modern observability.
+
+**Target Roles:** Platform Engineer, SRE, Infrastructure Architect, Kubernetes Network Engineer
+
+##### Lab 6D: Kubernetes Networking Basics
+- **Equipment:**
+  - Kubernetes Cluster: 1x master node + 3–4 worker nodes (Ubuntu 20.04 LTS each)
+  - K8s version: 1.25+ (kubeadm for setup)
+  - CNI: Calico 3.24+ (initial default for networking)
+  - Underlying fabric: Lab 3 (provides underlay network for pods)
+- **Objective:** Deploy a 3–5 node K8s cluster on top of Lab 3 foundation; configure pods, services, and basic networking
+- **Success Conditions:**
+  - K8s cluster is operational and healthy (verify with `kubectl get nodes`, `kubectl get pods -A`)
+  - Deploy sample pods (nginx, busybox) and services
+  - Pods can communicate with each other across nodes (verify with `kubectl exec <pod> -- ping <other-pod>`)
+  - Services expose pods internally via ClusterIP and externally via NodePort
+  - Understand kube-proxy (verify with `iptables -L` on nodes) and DNS service discovery (`nslookup` within pods)
+- **Time:** ~75 minutes
+- **Key Concepts:** K8s networking, pods, services, kube-proxy, service discovery, CNI integration
+
+##### Lab 7D: Container Network Interface (CNI) & Network Policies
+- **Objective:** Implement a CNI plugin (Calico or Antrea); configure fine-grained network policies for pods
+- **Success Conditions:**
+  - Deploy Calico/Antrea; pods are networked via CNI
+  - Create network policies that allow specific pod-to-pod traffic only
+  - Test policy enforcement (blocked traffic doesn't pass)
+  - Understand egress and ingress policies
+- **Time:** ~80 minutes
+- **Key Concepts:** CNI plugins, Calico/Antrea, network policies, egress/ingress rules
+
+##### Lab 8D: Service Mesh
+- **Equipment:**
+  - Service Mesh: Istio 1.15+ installed on Lab 6D K8s cluster
+  - Observability: Kiali (mesh visualization), Prometheus (metrics), Jaeger (distributed tracing)
+  - Sample apps: Bookinfo application (example Istio app) or custom microservices
+- **Objective:** Deploy a service mesh (Istio); configure traffic management, circuit breakers, observability
+- **Success Conditions:**
+  - Istio control plane operational (verify with `kubectl get pods -n istio-system`)
+  - Deploy sample apps with sidecar injection enabled (verify with `kubectl describe pod <pod> | grep istio-proxy`)
+  - Configure VirtualService and DestinationRule for traffic management
+  - Configure CircuitBreaker to limit concurrent connections
+  - Observe traffic patterns via Kiali UI; view request metrics in Prometheus/Grafana
+  - Verify distributed traces in Jaeger for request flows
+- **Time:** ~80 minutes
+- **Key Concepts:** Service mesh, sidecar injection, VirtualService, DestinationRule, circuit breakers, observability, telemetry
+
+##### Lab 9D: Infrastructure Templating & Self-Service
+- **Objective:** Build Helm charts or Kustomize templates that allow teams to self-serve infrastructure provisioning
+- **Success Conditions:**
+  - Create a Helm chart that deploys a full application stack
+  - Teams can customize values.yaml for their needs
+  - Chart deploys network policies, services, storage, etc.
+  - Understand templating and parameterization
+- **Time:** ~75 minutes
+- **Key Concepts:** Helm, Kustomize, templating, self-service, parameterization
+
+##### Lab 10D: Full-Stack Observability
+- **Objective:** Integrate Prometheus, Grafana, and service mesh observability; monitor and debug network behavior end-to-end
+- **Success Conditions:**
+  - Metrics are collected from K8s, network, and applications
+  - Dashboards visualize traffic, latency, error rates
+  - Logs from all layers are aggregated and searchable
+  - Can debug a performance issue using observability stack
+- **Time:** ~75 minutes
+- **Key Concepts:** Prometheus, Grafana, observability, metrics, logs, traces
+
+**Branch D Total:** ~6–7 hours, ~45–55GB RAM (foundation + K8s cluster + observability; may need tight resource management), ~120GB SSD
+
+---
+
+#### **Branch E: DevOps/SRE**
+Focused on multi-cluster container networking, incident automation, and chaos engineering.
+
+**Target Roles:** DevOps Engineer, Site Reliability Engineer (SRE), Incident Response Engineer, Automation Specialist
+
+##### Lab 6E: Multi-Cluster Container Networking
+- **Objective:** Deploy two K8s clusters across the multi-site fabric; configure inter-cluster communication
+- **Success Conditions:**
+  - Two independent K8s clusters (Site A and Site B)
+  - Pods in Site A can reach pods in Site B
+  - Services are discoverable across clusters
+  - Understand networking plane for multi-cluster scenarios
+- **Time:** ~80 minutes
+- **Key Concepts:** Multi-cluster K8s, inter-cluster communication, federation
+
+##### Lab 7E: Network Policies & Security at Scale
+- **Objective:** Implement fine-grained network policies for two clusters; test isolation and segmentation
+- **Success Conditions:**
+  - Network policies enforce security boundaries between clusters and within
+  - Teams can only communicate with their own namespace/cluster
+  - Egress policies restrict outbound traffic (e.g., to certain domains)
+  - Test policy violations; verify they are blocked
+- **Time:** ~75 minutes
+- **Key Concepts:** Network policies, multi-cluster security, namespace isolation, egress control
+
+##### Lab 8E: CI/CD Integration & Infrastructure Deployment
+- **Objective:** Build a CI/CD pipeline (GitHub Actions or Jenkins) that deploys infrastructure and applications together
+- **Success Conditions:**
+  - Commit infrastructure code + app code to a repo
+  - Pipeline validates, tests, and deploys to K8s across sites
+  - Rollback on failure
+  - Understand relationship between infrastructure and app deployments
+- **Time:** ~80 minutes
+- **Key Concepts:** CI/CD, infrastructure as code, deployments, rollbacks, testing
+
+##### Lab 9E: Incident Response Automation
+- **Objective:** Write runbooks and automation that detect failures and trigger remediation
+- **Success Conditions:**
+  - Monitoring detects a simulated failure (pod crash, network partition, etc.)
+  - Automation (Ansible or similar) runs remediation steps
+  - Incident is resolved without manual intervention
+  - Log the incident; document lessons learned
+- **Time:** ~75 minutes
+- **Key Concepts:** Runbooks, incident automation, monitoring integration, remediation
+
+##### Lab 10E: Chaos Engineering & Resilience Testing
+- **Objective:** Use chaos tools to inject failures; validate system resilience and recovery
+- **Success Conditions:**
+  - Inject network latency, packet loss, or node failures
+  - System continues serving traffic (degraded but functional)
+  - Recovery time is predictable and acceptable
+  - Document resilience test results
+- **Time:** ~75 minutes
+- **Key Concepts:** Chaos engineering, resilience testing, failure injection, validation
+
+**Branch E Total:** ~6–7 hours, ~50–60GB RAM (two K8s clusters + observability; very tight resource management required), ~130GB SSD
+
+---
+
+## Resource Allocation (Optimized for 64GB RAM / 14 Cores)
+
+### Topology Sizes
+
+| Lab Group | Topology | Switches | Routers | K8s Nodes | Total Devices | Est. RAM |
+|-----------|----------|----------|---------|-----------|---------------|----------|
+| **Foundation (Labs 1–3)** | 2 spines + 2 leafs per site | 4 total | 2 CSR | — | 6 | 18–22GB |
+| **Foundation + Branch A (ACI)** | Same fabric + APIC | 4 | 2 CSR | — | 7 | 23–28GB |
+| **Foundation + Branch B (Automation)** | Same fabric + Ansible + Terraform | 4 | 2 CSR | — | 9 | 25–30GB |
+| **Foundation + Branch C (Architect)** | Same fabric (mostly analysis) | 4 | 2 CSR | — | 6 | 18–22GB |
+| **Foundation + Branch D (Platform Eng)** | Same fabric + 1× K8s cluster (k3s) | 4 | 2 CSR | 3 (1 master + 2 workers) | 12 | 28–35GB |
+| **Foundation + Branch E (DevOps/SRE)** | Same fabric + 2× K8s clusters (k3s) | 4 | 2 CSR | 6 (2 clusters × 3 nodes) | 15 | 35–45GB |
+
+### Detailed Resource Breakdown
+
+**Foundation (Labs 1–3) — ~20GB RAM**
+- Lab 1: 2 spines × 5GB + 2 leafs × 5GB + 4 end hosts × 0.5GB = **11GB**
+- Lab 2: Same (add L3 configs) = **11GB**
+- Lab 3: Double fabric (2 sites) + 2 CSR routers = 4×5GB + 2×3.5GB + 8 hosts × 0.5GB = **24GB**
+  - *Recommendation: Run Labs 1–2 together (~11GB), then shut down and start Lab 3 fresh (~24GB)*
+
+**Branch A (ACI) — +8–10GB**
+- Reuse Lab 3 fabric (24GB) + APIC controller (14GB) = **38GB total**
+  - *Tight but manageable. Shut down end hosts to save ~4GB.*
+
+**Branch B (Automation) — +5–7GB**
+- Reuse Lab 3 fabric (24GB) + Ansible (2.5GB) + Terraform (2.5GB) = **29GB total**
+  - *Comfortable. Can run alongside Foundation.*
+
+**Branch C (Architect) — +0GB**
+- Reuse Lab 3 fabric (24GB) + documentation/analysis tools = **24GB total**
+  - *Lightest branch. Can run alongside Foundation.*
+
+**Branch D (Platform Engineer, k3s) — +10–15GB**
+- Reuse Lab 3 fabric (24GB) + k3s cluster (1 master 2.5GB + 2 workers 2×1.5GB = 5.5GB) + observability (5GB) = **34GB total**
+  - *Requires sequential with Foundation. Shut down Lab 3 fabric, deploy k3s cluster.*
+
+**Branch E (DevOps/SRE, 2× k3s) — +15–20GB**
+- Reuse Lab 3 fabric (24GB) + 2× k3s clusters (2×5.5GB = 11GB) + observability (5GB) = **40GB total**
+  - *Very tight. Use ultra-lightweight k3s, minimal observability, or run one cluster at a time.*
+
+### Processor Utilization
+
+**Optimal CPU Allocation (14 cores):**
+- Each Nexus/router takes ~1–2 cores
+- Each K8s node takes ~1 core
+- Linux management VMs take ~1 core each
+- **Lab 1–3:** 6–8 cores active (4 switches + 2 routers + overhead)
+- **With K8s:** 10–12 cores active (fabric + 3+ K8s nodes)
+- **Headroom:** Always maintain 2–3 idle cores for host OS and I/O
+
+### Recommended Execution Strategy
+
+| Scenario | Strategy | Notes |
+|----------|----------|-------|
+| **Labs 1–3 (Foundation)** | Run sequentially: Lab 1+2 (11GB) → shut down → Lab 3 (24GB) | Saves ~13GB; 20 min restart overhead |
+| **Foundation + Branch A** | Shut down Lab 3 hosts → deploy APIC (saves 4GB) → 38GB total | Tight but doable; shut down APIC when done |
+| **Foundation + Branches B + C** | Run in parallel with Lab 3 (29GB + 24GB tracking) | Branches don't need compute nodes; purely tools |
+| **Foundation + Branch D** | Stop Lab 3 → deploy k3s cluster | Can't overlap; 30 min rebuild time |
+| **Foundation + Branch E** | Deploy Branch E in two passes: Cluster 1, then Cluster 2 | Or use k3s with minimal resources (--disable servicelb, etc.) |
+| **All branches completed** | No single point reachable; designed for sequential/on-demand access | Archive old lab .qcow2 files; keep only current |
+
+### Optimization Tactics
+
+1. **Use container-based end hosts** — Replace Ubuntu VMs with Docker containers (~100MB each) instead of full VMs (~1GB)
+2. **k3s over full Kubernetes** — Saves ~3GB per cluster vs kubeadm
+3. **Shared APIC** — Single APIC manages both Site A and Site B (no second controller)
+4. **Snapshot & restore** — Export/import lab snapshots instead of rebuilding (faster, lower overhead)
+5. **Lean images** — Use minimal Linux (Alpine, Debian slim) for supporting VMs (~500MB instead of 1GB)
+6. **Disable observability when not in use** — Prometheus/Grafana stacks can be stopped between sessions (~5GB freed)
+
+---
+
+## Progression & Prerequisites
+
+### Mandatory Order
+- **Labs 1 → 2 → 3:** Foundation must be completed sequentially.
+- **Lab 5 (Operational Fundamentals):** Optional bonus; can be inserted after Lab 3.
+
+### Branch Independence
+- All five branches depend only on Labs 1–3.
+- Branches can be done in any order.
+- **Recommendation:** Pick one branch for focused interview prep; pick two for breadth (sequential or parallel if resources permit).
+
+### Internal Lab Order (per branch)
+- **Branch A:** Labs 6A → 7A → 8A → 9A → 10A (each adds ACI complexity)
+- **Branch B:** Labs 6B → 7B → 8B → 9B → 10B (escalating automation)
+- **Branch C:** Labs 6C → 7C → 8C → 9C → 10C (can be independent, but recommended order)
+- **Branch D:** Labs 6D → 7D → 8D → 9D → 10D (K8s setup first)
+- **Branch E:** Labs 6E → 7E → 8E → 9E → 10E (multi-cluster base required)
+
+---
+
+## Delivery Format
+
+### Per-Lab Deliverables
+1. **EVE-NG topology file (.unl)**
+   - Pre-configured with IP addressing, device names, VLANs, and port-channels
+   - Ready to import and run immediately
+2. **Objective card** (1 paragraph)
+   - What to build or verify
+   - Example: "Ensure all spines and leafs can ping each other; verify vPC port-channels are active."
+3. **Success checklist** (5–10 bullets)
+   - Specific show commands or tests
+   - Examples: `show port-channel summary`, `show vrf all`, `ping -c 5 <destination>`
+   - Not step-by-step; learners figure out how to achieve each checklist item
+
+### Repository Structure
+```
+labs/
+├── foundation/
+│   ├── lab-01-spine-leaf-fabric.unl
+│   ├── lab-01-objective.md
+│   ├── lab-01-checklist.md
+│   ├── lab-02-routing-redundancy.unl
+│   ├── lab-02-objective.md
+│   ├── lab-02-checklist.md
+│   ├── lab-03-multisite-basics.unl
+│   ├── lab-03-objective.md
+│   └── lab-03-checklist.md
+├── branch-a-network-engineer/
+│   ├── lab-6a-aci-fundamentals.unl
+│   ├── lab-6a-objective.md
+│   ├── lab-6a-checklist.md
+│   ├── ... (labs 7a–10a)
+├── branch-b-automation/
+│   ├── lab-6b-ansible-basics.unl
+│   ├── ... (labs 6b–10b)
+├── ... (branches c, d, e)
+└── README.md
+```
+
+### Optional Bonus Materials
+- Video walkthroughs (post-hoc, for learners who get stuck)
+- Troubleshooting tips (common failure patterns and solutions)
+- Sample Ansible playbooks, Terraform modules, Python scripts for reference
+
+---
+
+## Success Criteria
+
+A learner is **interview-ready** when they:
+
+1. **Complete the foundation (Labs 1–3):**
+   - Multi-site fabric is fully operational
+   - All success checklist items pass
+   - Can explain the topology and traffic flow
+
+2. **Complete one branch (5 labs, ~5–7 hours):**
+   - All role-specific labs pass their checklists
+   - Can articulate design decisions and trade-offs
+
+3. **Can discuss the role:**
+   - **Network Engineer:** "How would you troubleshoot an ACI policy issue?" "When would you use vPC vs LACP?"
+   - **Cloud/Infrastructure Engineer:** "How do you manage network config at scale with Ansible?" "What are the risks of GitOps?"
+   - **Solutions Architect:** "Why spine-leaf over hierarchical?" "What's your RTO/RPO strategy?"
+   - **Platform Engineer:** "How do you secure pod-to-pod communication?" "What's the relationship between K8s services and DNS?"
+   - **DevOps/SRE:** "How do you automate incident response?" "What metrics matter for network reliability?"
+
+---
+
+## Out-of-Scope & Limitations
+
+- **Cisco certifications:** This curriculum is not aligned to CCNP, ACI specialist, or other official certifications (though concepts overlap).
+- **Production deployment:** Labs are simplified; real deployments have additional complexity (high availability for controllers, security hardening, change management).
+- **Advanced features:** Not covered: SD-WAN, Segment Routing (SR), segment routing over IPv6 (SRv6), advanced security (Cisco ISE integration), advanced observability (streaming telemetry).
+- **Hardware licensing:** Labs assume trial/unlicensed Nexus/ACI images where possible; some features may be limited.
+
+---
+
+## Success Metrics
+
+- Learner completes foundation + one branch within target time (~8–10 hours)
+- All topology files import cleanly into EVE-NG
+- All success checklists are verifiable and pass
+- Learner can articulate "why" for design decisions, not just "how"
+- Learner reports confidence in interviews for their chosen role
+
+---
+
+## Next Steps
+
+1. ✅ Design approved
+2. ⏳ Write implementation plan (invokes writing-plans skill)
+3. ⏳ Build EVE-NG topologies (.unl files)
+4. ⏳ Write objective cards and success checklists
+5. ⏳ Test all labs end-to-end
+6. ⏳ Package and commit to GitHub repo

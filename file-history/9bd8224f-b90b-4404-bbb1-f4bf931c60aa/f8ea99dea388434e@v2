@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "services": "Servicios",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "cta": "Contáctenos"
+  },
+  "hero": {
+    "tag": "Socio Tecnológico IA de África",
+    "headline1": "Infraestructura",
+    "headline2": "Inteligente.",
+    "headline3": "Crecimiento Ilimitado.",
+    "sub": "Innovación experta en Redes IP, Ciberseguridad, Automatización IA y PBX — construida para empresas que se niegan a quedarse atrás.",
+    "cta1": "Explorar Servicios",
+    "cta2": "Ver Nuestro Trabajo"
+  },
+  "stats": {
+    "clients": "Clientes Empresariales",
+    "pillars": "Pilares de Servicio",
+    "languages": "Idiomas Soportados",
+    "support": "Soporte de Emergencia",
+    "founded": "Fundada · Douala, CM"
+  },
+  "clients": { "label": "Con la confianza de empresas en toda África y más allá" },
+  "contact": {
+    "label": "Contáctenos",
+    "title": "Resolvamos Su Próximo Desafío",
+    "sub": "Cuéntenos qué está tratando de resolver. Nuestro equipo analizará su situación y propondrá la solución correcta.",
+    "name": "Nombre completo",
+    "company": "Empresa",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "service": "Servicio de interés",
+    "message": "Describa su desafío",
+    "submit": "Enviar mensaje",
+    "note": "Generalmente respondemos dentro de las 4 horas hábiles.",
+    "success": "¡Mensaje enviado!",
+    "successSub": "Gracias por contactarnos. Le responderemos dentro de las 4 horas hábiles.",
+    "services": [
+      "Comunicación y Conectividad Inteligente",
+      "Seguridad, Vigilancia e Inteligencia de Flota",
+      "IoT y Automatización Empresarial",
+      "Servicios de TI Profesionales",
+      "Estrategia de IA y Auditoría de Preparación",
+      "Configuración e Integración de IA",
+      "Capacitación Corporativa y Talleres AI-Ops",
+      "Consulta general"
+    ]
+  },
+  "footer": {
+    "tagline": "Principal arquitecto africano de infraestructura inteligente — entregando redes, seguridad y automatización IA desde 2022.",
+    "services": "Servicios",
+    "company": "Empresa",
+    "getInTouch": "Contáctenos",
+    "rights": "Todos los derechos reservados."
+  },
+  "chatbot": {
+    "title": "Asistente JENEUS",
+    "status": "En línea — listo para ayudar",
+    "greeting": "¡Hola! 👋 Bienvenido a JENEUS Co. Ltd. Estoy aquí para ayudarle a encontrar la solución correcta. ¿En qué puedo ayudarle hoy?",
+    "placeholder": "Escriba su pregunta…",
+    "contactPrompt": "Para responderle rápidamente — comparta su nombre y correo o teléfono.",
+    "emailCapture": "¡Gracias! He enviado su conversación a nuestro equipo. foryoungeustace@jeneustech.com le contactará en breve."
+  }
+}

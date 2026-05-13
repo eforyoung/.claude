@@ -1,0 +1,295 @@
+<mxfile host="Google Drive" modified="2026-04-30T00:00:00.000Z" agent="Mozilla/5.0" version="24.2.0" type="google" libs="cisco">
+  <diagram name="Lab 1 - Spine-Leaf Fabric" id="lab-01">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== TITLE BANNER ===== -->
+        <mxCell id="banner-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CC0000;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1169" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="banner-text" value="LAB 1 — SPINE-LEAF FABRIC" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Cambria;fontSize=24;fontStyle=1;fontColor=#ffffff;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1169" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LOCATION ZONE: CCIE LAB ===== -->
+        <mxCell id="zone-ccie" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFD4A3;strokeColor=#E8A060;strokeWidth=2;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="10" y="58" width="1149" height="642" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone-ccie-lbl" value="CCIE LAB" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Cambria;fontSize=14;fontStyle=1;fontColor=#B85000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="665" width="1149" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LAYER LABELS ===== -->
+        <mxCell id="lbl-spine" value="SPINE LAYER (CORE)" style="text;html=1;align=center;fontFamily=Cambria;fontSize=12;fontStyle=1;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="66" width="500" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl-leaf" value="LEAF LAYER (DISTRIBUTION)" style="text;html=1;align=center;fontFamily=Cambria;fontSize=12;fontStyle=1;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="300" y="284" width="500" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl-host" value="ACCESS LAYER (SERVERS / HOSTS)" style="text;html=1;align=center;fontFamily=Cambria;fontSize=12;fontStyle=1;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="300" y="490" width="500" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SPINE-1 ===== -->
+        <mxCell id="sp1-name" value="SPINE-1" style="text;html=1;align=center;fontFamily=Cambria;fontSize=10;fontStyle=1;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="283" y="84" width="70" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine-1" value="Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=8;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="283" y="100" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <!-- SPINE-1 info box -->
+        <mxCell id="sp1-info" value="Lo0: 10.0.255.1/32&#xa;OSPF RID: 10.0.255.1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1;align=left;fontFamily=Courier New;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="220" y="185" width="168" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SPINE-2 ===== -->
+        <mxCell id="sp2-name" value="SPINE-2" style="text;html=1;align=center;fontFamily=Cambria;fontSize=10;fontStyle=1;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="820" y="84" width="70" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="spine-2" value="Nexus 9000v" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;pointerEvents=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=8;fontColor=#1F77B4;" vertex="1" parent="1">
+          <mxGeometry x="820" y="100" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <!-- SPINE-2 info box -->
+        <mxCell id="sp2-info" value="Lo0: 10.0.255.2/32&#xa;OSPF RID: 10.0.255.2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1;align=left;fontFamily=Courier New;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="758" y="185" width="168" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEAF-1 ===== -->
+        <mxCell id="l1-name" value="LEAF-1" style="text;html=1;align=center;fontFamily=Cambria;fontSize=10;fontStyle=1;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="283" y="304" width="70" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf-1" value="Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=8;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="283" y="320" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <!-- LEAF-1 info box -->
+        <mxCell id="l1-info" value="Lo0: 10.0.255.11/32&#xa;OSPF RID: 10.0.255.11&#xa;Vlan 10: 192.168.10.1/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1;align=left;fontFamily=Courier New;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="215" y="405" width="175" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEAF-2 ===== -->
+        <mxCell id="l2-name" value="LEAF-2" style="text;html=1;align=center;fontFamily=Cambria;fontSize=10;fontStyle=1;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="820" y="304" width="70" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaf-2" value="Nexus 9000v" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=8;fontColor=#2E86AB;" vertex="1" parent="1">
+          <mxGeometry x="820" y="320" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <!-- LEAF-2 info box -->
+        <mxCell id="l2-info" value="Lo0: 10.0.255.12/32&#xa;OSPF RID: 10.0.255.12&#xa;Vlan 20: 192.168.20.1/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1;align=left;fontFamily=Courier New;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="752" y="405" width="175" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== HOSTS ===== -->
+        <mxCell id="ha1-name" value="HOST-A1" style="text;html=1;align=center;fontFamily=Cambria;fontSize=9;fontStyle=1;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="88" y="508" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-a1" value="192.168.10.10/24" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;pointerEvents=1;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=7;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="97" y="522" width="42" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ha2-name" value="HOST-A2" style="text;html=1;align=center;fontFamily=Cambria;fontSize=9;fontStyle=1;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="370" y="508" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-a2" value="192.168.10.20/24" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;pointerEvents=1;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=7;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="379" y="522" width="42" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hb1-name" value="HOST-B1" style="text;html=1;align=center;fontFamily=Cambria;fontSize=9;fontStyle=1;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="660" y="508" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-b1" value="192.168.20.10/24" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;pointerEvents=1;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=7;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="669" y="522" width="42" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hb2-name" value="HOST-B2" style="text;html=1;align=center;fontFamily=Cambria;fontSize=9;fontStyle=1;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="940" y="508" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-b2" value="192.168.20.20/24" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;pointerEvents=1;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontStyle=0;fontSize=7;fontColor=#06A77D;" vertex="1" parent="1">
+          <mxGeometry x="949" y="522" width="42" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SPINE-TO-LEAF LINKS ===== -->
+        <!-- S1 → L1 (vertical, left side) -->
+        <mxCell id="s1-l1" value="10.0.0.0/31" style="endArrow=none;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=8;fontColor=#333333;align=center;" edge="1" parent="1" source="spine-1" target="leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Port labels S1→L1 -->
+        <mxCell id="p-s1-l1-s" value="Eth1/1&#xa;.0" style="text;html=1;align=right;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="168" width="55" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s1-l1-l" value="Eth1/1&#xa;.1" style="text;html=1;align=right;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="310" width="55" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- S1 → L2 (diagonal) -->
+        <mxCell id="s1-l2" value="10.0.0.2/31" style="endArrow=none;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=8;fontColor=#333333;align=center;" edge="1" parent="1" source="spine-1" target="leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s1-l2-s" value="Eth1/2 .2" style="text;html=1;align=left;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="168" width="65" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s1-l2-l" value="Eth1/1 .3" style="text;html=1;align=right;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="726" y="310" width="65" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- S2 → L1 (diagonal) -->
+        <mxCell id="s2-l1" value="10.0.0.4/31" style="endArrow=none;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=8;fontColor=#333333;align=center;" edge="1" parent="1" source="spine-2" target="leaf-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s2-l1-s" value="Eth1/1 .4" style="text;html=1;align=right;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="168" width="65" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s2-l1-l" value="Eth1/2 .5" style="text;html=1;align=left;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="310" width="65" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- S2 → L2 (vertical, right side) -->
+        <mxCell id="s2-l2" value="10.0.0.6/31" style="endArrow=none;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=8;fontColor=#333333;align=center;" edge="1" parent="1" source="spine-2" target="leaf-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s2-l2-s" value="Eth1/2&#xa;.6" style="text;html=1;align=left;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="893" y="168" width="55" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-s2-l2-l" value="Eth1/2&#xa;.7" style="text;html=1;align=left;fontFamily=Courier New;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="893" y="310" width="55" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEAF-TO-HOST LINKS ===== -->
+        <!-- L1 → HOST-A1 -->
+        <mxCell id="l1-ha1" value="192.168.10.0/24" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;strokeWidth=1;fontSize=7;fontColor=#555555;" edge="1" parent="1" source="leaf-1" target="host-a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-l1-ha1-l" value="Eth1/3 .1" style="text;html=1;align=center;fontFamily=Courier New;fontSize=7;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="393" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <!-- VLAN 10 badge on L1-HA1 -->
+        <mxCell id="vlan10-ha1" value="VLAN 10" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#00AA00;strokeColor=#007700;strokeWidth=2;fontColor=#ffffff;fontStyle=1;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="170" y="468" width="68" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 → HOST-A2 -->
+        <mxCell id="l1-ha2" value="192.168.10.0/24" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;strokeWidth=1;fontSize=7;fontColor=#555555;" edge="1" parent="1" source="leaf-1" target="host-a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-l1-ha2-l" value="Eth1/4 .1" style="text;html=1;align=center;fontFamily=Courier New;fontSize=7;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="393" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="vlan10-ha2" value="VLAN 10" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#00AA00;strokeColor=#007700;strokeWidth=2;fontColor=#ffffff;fontStyle=1;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="468" width="68" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 → HOST-B1 -->
+        <mxCell id="l2-hb1" value="192.168.20.0/24" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;strokeWidth=1;fontSize=7;fontColor=#555555;" edge="1" parent="1" source="leaf-2" target="host-b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-l2-hb1-l" value="Eth1/3 .1" style="text;html=1;align=center;fontFamily=Courier New;fontSize=7;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="393" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="vlan20-hb1" value="VLAN 20" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#00AA00;strokeColor=#007700;strokeWidth=2;fontColor=#ffffff;fontStyle=1;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="698" y="468" width="68" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 → HOST-B2 -->
+        <mxCell id="l2-hb2" value="192.168.20.0/24" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;strokeWidth=1;fontSize=7;fontColor=#555555;" edge="1" parent="1" source="leaf-2" target="host-b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-l2-hb2-l" value="Eth1/4 .1" style="text;html=1;align=center;fontFamily=Courier New;fontSize=7;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="895" y="393" width="60" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="vlan20-hb2" value="VLAN 20" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#00AA00;strokeColor=#007700;strokeWidth=2;fontColor=#ffffff;fontStyle=1;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="910" y="468" width="68" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== TITLE BLOCK ===== -->
+        <mxCell id="logo-ph" value="CLIENT&#xa;LOGO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;align=center;fontSize=8;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="8" y="718" width="78" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-outer" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="710" width="490" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-title" value="TITLE: LAB 1 SPINE-LEAF FABRIC" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="98" y="716" width="474" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-div1" value="" style="line;strokeColor=#000000;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="736" width="490" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-client" value="CLIENT: INTERNAL SWECOM" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="98" y="739" width="240" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-loc" value="LOCATION: CCIE LAB" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="739" width="235" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-div2" value="" style="line;strokeColor=#000000;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="757" width="490" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-desc" value="DESCRIPTION: Two-tier spine-leaf underlay with OSPF and VLANs" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="98" y="760" width="474" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-div3" value="" style="line;strokeColor=#000000;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="778" width="490" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-ver" value="Version: 01" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="98" y="781" width="110" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-date" value="DATE: 30/04/2026" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="210" y="781" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="tb-created" value="CREATED BY: Foryoung/Fon" style="text;html=1;align=left;fontFamily=Courier New;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="392" y="781" width="180" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="leg-outer" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="585" y="710" width="579" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-hdr" value="LEGEND" style="text;html=1;align=left;fontFamily=Cambria;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="593" y="713" width="100" height="18" as="geometry"/>
+        </mxCell>
+        <!-- Device icons in legend -->
+        <mxCell id="leg-sp-ic" value="" style="shape=mxgraph.cisco.switches.multilayer_switch;html=1;fillColor=#1F77B4;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="593" y="732" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-sp-t" value="Spine — Nexus 9000v (Core)" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="620" y="734" width="180" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lf-ic" value="" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;fillColor=#2E86AB;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="593" y="756" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lf-t" value="Leaf — Nexus 9000v (Access)" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="620" y="758" width="180" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-sv-ic" value="" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;fillColor=#06A77D;strokeColor=#ffffff;strokeWidth=2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="594" y="778" width="18" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-sv-t" value="Server / End Host" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="620" y="782" width="180" height="16" as="geometry"/>
+        </mxCell>
+        <!-- Link types -->
+        <mxCell id="leg-div" value="" style="line;strokeColor=#cccccc;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="812" y="726" width="2" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-eth-line" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry x="820" y="742" width="50" height="10" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="742"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-eth-t" value="Ethernet Link (1G/10G/25G)" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="876" y="736" width="182" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-vlan-b" value="VLAN 10" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#00AA00;strokeColor=#007700;strokeWidth=1;fontColor=#ffffff;fontStyle=1;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="760" width="60" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-vlan-t" value="VLAN Badge" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="886" y="762" width="172" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-ospf-t" value="Lo0 / OSPF RID box shown per device" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="820" y="784" width="340" height="16" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

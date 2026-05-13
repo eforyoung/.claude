@@ -1,0 +1,126 @@
+# SWECOM Network — High-Level Engineering Overview
+
+**Date:** 2026-04-17
+**Audience:** Internal engineering team
+**Scope:** MPLS network infrastructure, Douala, Cameroon
+
+---
+
+## 1. Infrastructure Overview
+
+**Organization:** SWECOM (`swecom.cm`) — ISP/network service provider operating in Douala, Cameroon.
+
+| Parameter | Value |
+|-----------|-------|
+| BGP ASN | 327820 |
+| Domain | swecom.cm |
+| Core platform | Cisco ASR 1001-X (IOS-XE 17.9) |
+| Distribution platform | Cisco Catalyst 9200 / 9300 |
+| CE platform | MikroTik routers |
+| Loopback block | 10.22.255.0/24 (BGP/MPLS router-IDs) |
+| Throughput license | adventerprise RTU @ 20 Gbps |
+
+---
+
+## 2. Site Inventory
+
+| Site Code | Neighborhood | Primary Device(s) | Role |
+|-----------|-------------|-------------------|------|
+| akw | Akwa | cmr-dla-akw-mpls-asr01.swecom.cm (ASR 1001-X) | Hub PE / iBGP peer |
+| akw | Akwa | cmr-dla-akw-mpls-asr02.swecom.cm (ASR 1001-X, Lo1: 10.22.255.254) | Hub PE / iBGP peer |
+| dei | Deido | cmr-dla-dei-mpls-sw01.swecom.cm (C9300, Lo: 10.22.255.253) | PE switch |
+| kot | Kotto | cmr-dla-kot-mpls-sw01.swecom.cm (C9300, Lo: 10.22.255.251) | PE switch |
+| bpi | Bonapriso | cmr-dla-bpi-mpls-sw01.swecom.cm (C9300, Lo: 10.22.255.252) | PE switch |
+
+Akwa is the hub site. All MPLS pseudowires and VPN routes converge there.
+
+---
+
+## 3. Control Plane
+
+### 3.1 IGP — OSPF
+- Single area: backbone (0.0.0.0)
+- Carries loopback prefixes and point-to-point inter-site links
+- MikroTik CE routers run OSPF for PE-CE routing in select VRFs
+
+### 3.2 Label Distribution — MPLS LDP
+- LDP enabled on all inter-site links
+- Labels distributed hop-by-hop for MPLS forwarding
+
+### 3.3 iBGP
+- AS 327820, full-mesh among all PE devices
+- Update source: Loopback1 on each node
+- Peer group: `IBGP-PEERS`
+- Address families active:
+  - `ipv4 unicast` — core reachability
+  - `vpnv4` — L3VPN customer routes (send-community both, next-hop-self)
+
+---
+
+## 4. Services
+
+### 4.1 L3VPN (BGP/MPLS)
+- Enterprise customers isolated in per-VRF routing tables
+- VRF routes redistributed into VPNv4 and carried over iBGP
+- PE-CE routing: OSPF (MikroTik CEs) or static
+- Example VRF observed: `VRF-ABN` (Akwa + Bonaberi sites)
+
+### 4.2 H-VPLS — Layer 2 Transparent LAN
+- Hub-and-spoke VPLS with Akwa ASR as the hub
+- VPN IDs in use: 245, 246, 247 (mapped to VLAN dot1q tags)
+- Attachment circuits: GigabitEthernet0/0/5 on hub ASR (trunk to Akwa CE switch)
+- Pseudowires: MPLS encapsulation to Deido (10.22.255.253) and Bonapriso (10.22.255.252)
+- Bridge-domains tie ACs to VFI contexts per VPN ID
+
+### 4.3 IP Transit
+- Upstream connectivity anchored at Akwa hub
+- BGP used for transit prefix advertisement (details in upstream peering configs)
+
+### 4.4 WiFi Hotspot
+- Access points: TP-Link OMADA
+- Captive portal / billing: Antamedia payment platform
+- BOQ and integration documented separately (`BOQ FOR SWECOM AP PROJECT OMADA ANTAMEDIA INTEGRATION.pdf`)
+
+---
+
+## 5. Auxiliary Systems
+
+### 5.1 RADIUS / AAA
+- RADIUS server: Windows NPS at `192.168.1.10` (auth-port 1812, acct-port 1813)
+- AAA group: `AD-RADIUS` → `AD-LOGIN` authentication list
+- All VTY lines use SSH + RADIUS login; console uses local `CONSOLE` list
+- Break-glass account: `breakglass` (privilege 15, scrypt hash) on each device
+- VSA required on NPS: `cisco-av-pair = shell:priv-lvl=15`
+
+### 5.2 Network Management
+- Device hostnames follow convention: `cmr-dla-<site>-mpls-<model><seq>.swecom.cm`
+- SSH-only VTY access (transport input ssh)
+- Domain lookup disabled (`no ip domain lookup`) on IOS-XE nodes
+
+---
+
+## 6. Key Configuration Files (in project root)
+
+| File | Contents |
+|------|----------|
+| `cmr-dla-akw-mpls-asr01.swecom.cm show run.txt` | Full running config — hub ASR01 |
+| `cmr-dla-akw-mpls-asr02.swecom.cm backup.txt` | Full running config — hub ASR02 |
+| `cmr-dla-dei-mpls-sw01 show run.txt` | Running config — Deido PE switch |
+| `cmr-dla-kot-mpls-sw01.swecom.cm show run.txt` | Running config — Kotto PE switch |
+| `cmr-dla-bpi-mpls-sw01.swecom.cm show run.txt` | Running config — Bonapriso PE switch |
+| `ASR 1001-X H-VPLS configurations.txt` | H-VPLS bridge-domain / VFI snippet |
+| `ASR 1001-X H-VPLS Spoke to Spoke communication.txt` | Spoke-to-spoke xconnect config |
+| `cmr-dla-akw-mpls-asr01.swecom.cm BGP Configurations.txt` | iBGP VPNv4 config snippet |
+| `routing ospf MikroTik.txt` | OSPF PE-CE config for MikroTik CEs |
+| `SWECOM radius server AAA.txt` | RADIUS/AAA template for IOS-XE |
+| `SWECOM NETWORK ARCHITECTURE.xlsx` | Network addressing plan |
+| `MPLS Migration Addressing Plan.png` | Visual addressing diagram |
+
+---
+
+## 7. Open Items / Known State (as of 2026-04-17)
+
+- iBGP peers on ASR02 showing `Active` state (never established) — under investigation
+- Route redistribution corrections applied at Deido and Akwa (`Redistribution correction.txt`)
+- PE-CE show run captures taken post-migration (`SHOW RUN PE-CE.txt`)
+- IGW (Internet Gateway) existing configs documented in `douala_IGW existing onfigurations.txt`

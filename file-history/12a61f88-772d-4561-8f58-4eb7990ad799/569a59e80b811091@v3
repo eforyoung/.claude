@@ -1,0 +1,50 @@
+import requests
+import json
+import urllib3
+
+urllib3.disable_warnings()
+
+LEAF1 = "192.168.1.10"
+AUTH = ("admin", "Cisco123")
+HEADERS = {
+    "Accept": "application/yang-data+json",
+    "Content-Type": "application/yang-data+json"
+}
+BASE = f"https://{LEAF1}/restconf/data"
+
+
+def restconf_patch(path, payload):
+    url = f"{BASE}/{path}"
+    r = requests.patch(url, headers=HEADERS, auth=AUTH,
+                       data=json.dumps(payload), verify=False)
+    return r.status_code, r.text
+
+
+def restconf_get(path):
+    url = f"{BASE}/{path}"
+    r = requests.get(url, headers=HEADERS, auth=AUTH, verify=False)
+    return r.json() if r.status_code == 200 else None
+
+
+path = "Cisco-NX-OS-device:System/intf-items/phys-items/PhysIf-list=eth1%2F1"
+
+payload = {
+    "Cisco-NX-OS-device:PhysIf-list": {
+        "id": "eth1/1",
+        "descr": "RESTCONF-MANAGED"
+    }
+}
+
+print("Sending PATCH to update Ethernet1/1 description on LEAF-1...")
+status, body = restconf_patch(path, payload)
+print(f"  HTTP Status: {status}")
+
+if status in (200, 201, 204):
+    print("  Success — verifying change...")
+    data = restconf_get(path)
+    if data:
+        intf = data.get("Cisco-NX-OS-device:PhysIf-list", {})
+        print(f"  Interface  : {intf.get('id')}")
+        print(f"  Description: {intf.get('descr')}")
+else:
+    print(f"  Failed: {body}")
